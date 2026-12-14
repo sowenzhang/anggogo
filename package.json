@@ -5,6 +5,7 @@
   "scripts": {
     "start": "python -m http.server 4173 --bind 127.0.0.1 --directory site",
     "build:game": "node scripts/build-game.mjs",
-    "build:pages": "node scripts/build-pages.mjs"
+    "build:pages": "node scripts/build-pages.mjs",
+    "build:share": "node scripts/build-share-images.mjs"
   }
 }

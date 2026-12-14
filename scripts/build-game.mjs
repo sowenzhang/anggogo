@@ -20,3 +20,6 @@ await build({
   },
   build: { outDir: resolve(studio, 'site', 'play', 'juan-zhong-ke'), emptyOutDir: true }
 });
+
+// A fresh build replaces the game page and drops its SEO block, so regenerate the studio pages to restore it.
+await import('./build-pages.mjs');

@@ -121,8 +121,8 @@ button,a { -webkit-tap-highlight-color: transparent }
 .lid { top: 0; left: -10%; z-index: 2; width: 120%; height: 60%; background: linear-gradient(#dc9b48 0 86%,#24150f 86%); translate: 0 -102%; transition: translate .09s ease-in }
 .eye::after { content: ""; bottom: 0; left: -10%; z-index: 1; width: 120%; height: 52%; background: var(--under); translate: 0 102%; transition: translate .09s ease-in }
 .blink .lid,.blink .eye::after { translate: 0 0 }
-.page-about { --house: #1a0f14; --chalk: #fff1d7; --apricot: #ffba68; --quiet: #dcc5b4; --rail: #6e4d47; background: var(--house); color: var(--chalk) }
-.page-about .mast { background: var(--house); border-color: var(--rail) }
+:is(.page-about,.page-404) { --house: #1a0f14; --chalk: #fff1d7; --apricot: #ffba68; --quiet: #dcc5b4; --rail: #6e4d47; background: var(--house); color: var(--chalk) }
+:is(.page-about,.page-404) .mast { background: var(--house); border-color: var(--rail) }
 .about-head { position: relative; isolation: isolate; background: linear-gradient(90deg,#1a0f14f7,#1a0f14e8 42%,#1a0f14a6 74%,#1a0f1470),url("media/arena-palace.webp") 50% 74% / cover no-repeat; border-bottom: 3px solid var(--apricot) }
 .about-grid { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 24px; min-height: min(72svh,620px); padding-block: 26px 40px }
 .about-head .eyebrow,.about-head h1 small,.soon-tag { color: var(--apricot) }
@@ -133,7 +133,7 @@ button,a { -webkit-tap-highlight-color: transparent }
 .about-next { margin-top: 26px; color: var(--quiet) }.about-next a { color: var(--chalk); font-weight: bold }
 .about-dog { position: relative; justify-self: center; width: min(100%,340px); rotate: 4deg; filter: drop-shadow(6px 10px 0 #0d06097a) }
 .about-dog img { display: block; width: 100%; height: auto }
-.page-about .foot { color: var(--quiet); border-color: var(--rail) }
+:is(.page-about,.page-404) .foot { color: var(--quiet); border-color: var(--rail) }
 @media(max-width:850px) {
   .bar { min-height: 59px }
 }
@@ -147,7 +147,7 @@ button,a { -webkit-tap-highlight-color: transparent }
   .sport-grid { grid-template-columns: 1fr; min-height: 0; padding-block: 23px 28px }.title-mark { width: min(78%,300px) }
   .rivals { position: absolute; z-index: -1; width: 34%; height: 104px; right: 0; top: 12px; transform: none }.rival-growl { width: 100% }.rival-ribbit { display: none }
   .sport-head::before { background: linear-gradient(90deg,#f6f2e4f2,#f6f2e4dc 63%,#f6f2e480) }
-  .about-grid { grid-template-columns: 1fr; min-height: 0; gap: 0; padding-block: 23px 34px }.about-dog { order: -1; justify-self: end; width: 128px; margin-bottom: -40px }
+  .about-grid { grid-template-columns: 1fr; min-height: 0; gap: 0; padding-block: 23px 34px }.about-dog { order: -1; justify-self: end; width: 128px; margin-bottom: -40px }.page-404 .about-dog { margin-bottom: 0 }
   .theater { width: 96%; padding-top: 22px }.theater>.section-title,.chapter-grid,.transcript,.theater .demo-info,.credit { margin-inline: 2% }
   .commentary { grid-template-columns: 1fr auto; gap: 3px; padding: 10px 12px; min-height: 6.5rem }.commentary .eyebrow { font-size: .65rem }.commentary .expand { grid-column: 2; grid-row: 1 }.commentary #comment { grid-column: 1/-1; grid-row: 2 }
   .chapter-grid { grid-template-columns: 1fr; gap: 20px }.chapter-grid article { display: grid; grid-template-columns: 40% 1fr; gap: 2px 12px; align-content: start }.chapter { align-self: start; grid-row: span 3 }.chapter-grid .eyebrow { margin:0 }
