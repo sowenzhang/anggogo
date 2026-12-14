@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23b8382a'/%3E%3Ctext x='16' y='24' font-size='22' text-anchor='middle' fill='%23f2ead9'%3E卷%3C/text%3E%3C/svg%3E">
+  <title>卷中客 · 画中行路</title>
+  <script type="module" crossorigin src="./assets/index-BrXx6Bzu.js"></script>
+</head>
+<body>
+  <canvas id="world" aria-label="山水长卷"></canvas>
+
+  <section id="title" hidden>
+    <div class="title-art"></div>
+    <div class="title-text">
+      <h1>卷<span>中</span>客</h1>
+      <p class="subtitle">画中行路 · 酒馆奇谭</p>
+      <p class="painted-entry"><small>河街尽头，谁家还留着一盏灯</small></p>
+      <div class="title-actions">
+        <button class="btn primary" data-act="continue" hidden>继续旅程</button>
+        <button class="btn ghost" data-act="new">新的旅程</button>
+        <button class="btn ghost" data-act="arena" hidden>群英会</button>
+        <button class="btn ghost" data-act="arcade" hidden>小游戏</button>
+        <button class="btn ghost" data-act="epilogue" hidden>重看结局</button>
+      </div>
+      <p class="title-foot"><span><kbd>A</kbd><kbd>D</kbd>行走</span><span><kbd>Shift</kbd>奔跑</span><span><kbd>E</kbd>互动</span><span><kbd>P</kbd>伙伴</span><span><kbd>I</kbd>行囊</span><span><kbd>O</kbd>衣装</span><span><kbd>B</kbd>音乐</span><span><kbd>N</kbd>静音</span></p>
+    </div>
+    <section class="identity-picker" data-panel="identity" hidden aria-labelledby="identity-title">
+      <div class="identity-sheet" role="dialog" aria-modal="true" aria-labelledby="identity-title">
+        <p class="identity-kicker">卷首 · 选一个旅人</p>
+        <h2 id="identity-title">从画外，走进画里</h2>
+        <p class="identity-intro">选一位旅人，走进画卷。</p>
+        <div class="identity-options">
+          <button class="identity-option selected" type="button" data-gender="m" aria-pressed="true">
+            <img src="./art/traveler-cut.webp" alt="">
+            <span class="identity-name">小满</span>
+            <span class="identity-note">男主 · 现代行装</span>
+          </button>
+          <button class="identity-option" type="button" data-gender="f" aria-pressed="false">
+            <img src="./art/traveler-f-cut.webp" alt="">
+            <span class="identity-name">小曼</span>
+            <span class="identity-note">女主 · 现代行装</span>
+          </button>
+        </div>
+        <label class="name-field" for="player-name">旅人姓名
+          <input id="player-name" name="player-name" maxlength="12" autocomplete="off" value="小满" aria-describedby="name-error">
+        </label>
+        <p id="name-error" class="name-error" aria-live="polite"></p>
+        <div class="identity-actions">
+          <button class="btn ghost" type="button" data-act="cancel-identity">返回</button>
+          <button class="btn primary" type="button" data-act="begin">落笔，入卷</button>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <header id="hud" hidden>
+    <div class="chapter"><span class="chapter-seal">新</span><span>河岸</span></div>
+    <p class="objective"></p>
+    <nav class="hud-buttons">
+      <div class="pp-companions" aria-hidden="true"></div>
+      <button class="hud-btn" data-act="journal" title="任务簿 (J)" aria-label="任务簿 (J)"><b>簿</b></button>
+      <button class="hud-btn" data-act="party" title="伙伴与本领 (P)" aria-label="伙伴与本领 (P)"><b>伴</b></button>
+      <button class="hud-btn" data-act="bag" title="行囊 (I)" aria-label="行囊 (I)"><b>囊</b></button>
+      <button class="hud-btn wardrobe" data-act="wardrobe" title="衣装 (O)"><b>衣</b></button>
+      <button class="hud-btn" data-act="pigeon" title="飞鸽传书 (L)" aria-label="飞鸽传书 (L)" hidden><b>鸽</b></button>
+      <button class="hud-btn" data-act="burrow" title="穿地 (T)" aria-label="穿地 (T)" hidden><b>穿</b></button>
+    </nav>
+  </header>
+
+  <div id="prompt"></div>
+  <div id="place" aria-live="polite"></div>
+  <div id="battle"></div>
+  <div id="dialogue"></div>
+  <div id="overlay"></div>
+  <div id="sound"><button class="snd-btn" data-snd="music" title="背景音乐开关 (B)">乐</button><button class="snd-btn" data-snd="all" title="全部静音 (N)">音</button><button class="snd-btn" data-snd="settings" title="声音设置" aria-label="设置">设</button></div>
+  <div id="toasts" aria-live="polite"></div>
+  <svg width="0" height="0" style="position:absolute">
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="3"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
+  </svg>
+</body>
+</html>
