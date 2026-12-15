@@ -12,8 +12,8 @@ const game = 'juanzhongke/';
 const scenes = [
   ['street', 'The lights of Tīngcháo Tavern', '听潮酒馆，灯火初上', 'Outside the tiled tavern on River Street.', '河街上，旅人站在听潮酒馆门前。'],
   ['riverbank', '“Another one.”', '「……又来了一个。」', 'The earth god greets a newcomer on the riverbank.', '土地公在河岸迎来一位新旅人。'],
-  ['cellar', 'A guest at the counter', '柜台前的酒客', 'An illustrated guest and dialogue choices inside the tavern.', '酒馆里，酒客讲述往事，等待旅人回应。'],
-  ['spring', 'Tea at Springwater Town', '春水镇的一盏茶', 'A tea pavilion overlooking an open lake at sunset.', '落日下，湖畔亭边的一盏茶。'],
+  ['cellar', 'Learn how to make wine', '柜台前的酒客', 'An illustrated guest and dialogue choices inside the tavern.', '酒馆里，酒客讲述往事，等待旅人回应。'],
+  ['spring', 'Look for new direction at Springwater Town', '春水镇的一盏茶', 'A tea pavilion overlooking an open lake at sunset.', '落日下，湖畔亭边的一盏茶。'],
   ['ferry', 'The ferry in the rain', '雨中的旧渡口', 'The traveler visits the ferry landing from an earlier year.', '旅人来到旧年烟雨中的渡口。'],
   ['snow', 'Wind at the mountain pass', '风口驿站', 'A traveler at the snowy mountain pass.', '旅人沿着雪路来到风口驿站。']
 ];
