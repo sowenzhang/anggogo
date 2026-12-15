@@ -10,6 +10,8 @@ const ABOUT_READY = true;
 const VERIFY = { 'google-site-verification': '', 'baidu-site-verification': '' };
 const game = 'juanzhongke/';
 const demoStore = 'https://apps.microsoft.com/detail/9PP3DX55C31F';
+const fullStore = 'https://apps.microsoft.com/detail/9P90QQRDPPMG';
+const fullPrice = '9.99';
 const scenes = [
   ['street', 'The lights of Tīngcháo Tavern', '听潮酒馆，灯火初上', 'Outside the tiled tavern on River Street.', '河街上，旅人站在听潮酒馆门前。'],
   ['riverbank', '“Another one.”', '「……又来了一个。」', 'The earth god greets a newcomer on the riverbank.', '土地公在河岸迎来一位新旅人。'],
@@ -80,7 +82,8 @@ for (const zh of [false,true]) {
   const studio = l('angGoGo Studio','昂狗狗工作室');
   const play = l('Play free in browser','免费在线玩');
   const action = (href,label,extra='') => `<a class="action" href="${href}" ${extra}>${label} ${arrow}</a>`;
-  const demo = action(demoStore,l('Get the free demo on Microsoft Store','在 Microsoft Store 获取免费试玩版'));
+  const demo = action(demoStore,l('Free Demo','免费试玩版'));
+  const purchase = action(fullStore,l(`Buy full game · US$${fullPrice}`,`购买完整版 · US$${fullPrice}`));
   const dark = id => id === 'home' || id === 'about' || id === '404';
   const studioCard = l('The angGoGo Studio bulldog, head tilted and tongue out','昂狗狗工作室的斗牛犬，歪着头吐着舌头');
   function shell(id,{title,description,keywords = [],card = 'share-studio.jpg',alt = studioCard,schema},content) {
@@ -151,7 +154,7 @@ ${eyes}</span>
 <div class="scene-copy"><p class="show-label"><i aria-hidden="true"></i>${l('Sports comedy · Free Windows demo','运动喜剧 · 免费 Windows 试玩版')} <b aria-hidden="true">/ 01</b></p>
 <h2 id="court-head" tabindex="-1">${l('Fair &amp; Square','公平对决')}<small>${l('Pickleball Tournament','匹克球锦标赛')}</small></h2>
 <p class="pitch">${l('Swing a folding chair. Call in the monkeys. Two bounces win the point.','抡起折叠椅，叫来猴子搅局。让球在对方场地弹两次，就得分。')}</p>
-<div class="scene-actions"><a class="show-cta" href="${url('pickleball')}">${l('Game details &amp; reel','游戏详情与实机演示')} ${arrow}</a>${back}</div></div>
+<div class="scene-actions"><a class="show-cta" href="${demoStore}">${l('Free Demo','免费试玩版')} ${arrow}</a><a class="play-direct" href="${url('pickleball')}">${l('Game details &amp; reel','游戏详情与实机演示')} →</a>${back}</div></div>
 <figure class="screen"><video muted playsinline controls preload="none" poster="media/courtside.webp" src="media/courtside.mp4" aria-label="${l('Fair & Square gameplay preview','公平对决实机演示')}"><track kind="captions" srclang="en" label="English" src="media/reel-en.vtt"><track kind="captions" srclang="zh-CN" label="中文" src="media/reel-zh.vtt"></video><figcaption><span>${l('Gameplay reel','实机演示')}</span><b>00:30</b></figcaption><p class="preview-error" hidden role="status">${l('The reel couldn’t load.','演示视频未能载入。')} <a href="media/courtside.mp4">${l('Open the video file','打开视频文件')}</a></p></figure></div></section>
 <section id="juan" class="scene ink-scene" inert aria-labelledby="ink-head"><div class="stage-inner">
 <div class="scene-copy"><p class="show-label"><i aria-hidden="true"></i>${l('Browser RPG · In Chinese','中文网页游戏 · 水墨轻冒险')} <b aria-hidden="true">/ 02</b></p>
@@ -160,13 +163,29 @@ ${eyes}</span>
 <div class="scene-actions"><a class="show-cta" href="${url('juan-zhong-ke')}">${l('About &amp; screenshots','介绍与实景')} ${arrow}</a><a class="play-direct" href="${game}">${l('Play free','免费开玩')} →</a>${back}</div></div>
 <figure class="screen"><img src="media/scenes/street-960.webp" srcset="media/scenes/street-960.webp 960w, media/scenes/street.webp 2560w" sizes="(max-width:680px) 90vw, 48vw" width="2560" height="1440" alt="${l(scenes[0][3],scenes[0][4])}"><figcaption><span>${l('In-game scene','实机画面')}</span><b>${l('River Street','河街')}</b></figcaption></figure></div></section>
 </div>
-<div class="pick-rail"><div class="pick-inner"><div class="pick-label"><h2 class="show-label">${l('Game previews','游戏预览')} <b>/ 02</b></h2></div>
+<div class="pick-rail"><div class="pick-inner"><div class="pick-label"><h2 class="show-label">${l('Game previews','游戏预览')} <b>/ 02</b></h2><a class="rail-demo" href="${demoStore}" aria-label="${l('Get the free Fair & Square Windows demo on Microsoft Store','在 Microsoft Store 获取《公平对决》免费 Windows 试玩版')}">${l('Free Demo · Fair &amp; Square','免费试玩版 · 公平对决')} ${arrow}</a></div>
 <div class="pick-list" role="group" aria-label="${l('Choose a game preview','选择要预览的游戏')}">
 ${[['pickleball','pickleball','court-thumb',pName,l('01 / Gameplay','01 / 实机演示')],['juan','juan-zhong-ke','river-thumb',jName,l('02 / Inside the scroll','02 / 走进画卷')]].map(([key,id,img,name,label])=>`<a class="pick" data-preview="${key}" href="${url(id)}"><img src="media/${img}.webp" width="432" height="243" alt=""><span><small>${label}</small><strong>${name}</strong></span><i aria-hidden="true">↗</i></a>`).join('')}
 </div></div></div></div></section>`);
 
   const note = l('Full-game recording · Story, Compete & Dojo exhibition','完整版实机录制 · 故事、竞技与道场表演赛');
-  const sportDescription = l('Watch Fair & Square Pickleball Tournament, angGoGo Studio’s sports comedy with folding chairs and sideline monkeys. Get the free Windows demo on Microsoft Store.','昂狗狗工作室的运动喜剧《公平对决：匹克球锦标赛》：折叠椅当球拍，猴子来捣乱。观看实机演示，在 Microsoft Store 获取免费 Windows 试玩版。');
+  const sportDescription = l(`Fair & Square is a Windows pickleball comedy with signature shots, rush supers, Story, Compete and local 2P. Try the free demo or get the full game for US$${fullPrice}.`,`《公平对决：匹克球锦标赛》Windows 运动喜剧：招牌连招、冲阵绝招、故事、竞技与本地双人对战。免费试玩，完整版 US$${fullPrice}。`);
+  const sportFeatures = [
+    ['Win the rally, not the brawl','得分靠球，不靠打架','Two bounces on the rival’s side win the point. Lob, drive, smash and counter; monkeys send stones and dodgeballs into the rally. A knockdown alone scores nothing.','让球在对方场地弹两次，才能得分。高吊、平抽、扣杀与反击，外加猴子扔来的石头和躲避球；只撞倒对手可不算得分。'],
+    ['Stories & unlocks','故事与角色解锁','Four main heroes each have an eight-fight story and their own ending. Finish their routes to earn four guest fighters; Compete wins across the roster unlock June and Grandmaster Chonk’s secret stories.','四位主角各有八场故事赛与独立结局。通关解锁四位客串选手，再用八位选手赢下竞技赛，开启 June 与宗师 Chonk 的隐藏故事。'],
+    ['Compete against distinct rivals','竞技与不同风格的对手','Best-of-three matches on Easy, Standard or Hard. An aggressive bear, calculating frog and relentless penguin demand different answers—not just faster swings.','三局两胜，可选简单、标准或困难。猛攻的熊、精于算计的青蛙、步步紧逼的企鹅，各有打法，不能只靠挥拍更快。'],
+    ['Two players, one keyboard','一个键盘，两人对战','Pick fighters together and face a friend in local 2P Versus, with separate keyboard presets. No online multiplayer.','本地双人对战，同屏选人，双方使用独立按键方案。和朋友共用一个键盘，游戏不含在线多人模式。'],
+    ['Learn in the Practice Dojo','练习道场','Seven guided lessons cover movement, shots, signatures, monkeys, supers and scoring. Stay in free practice to work on your timing.','七步教学涵盖移动、击球、招牌技、猴子、绝招与计分。进入自由练习，继续磨合击球和连招时机。'],
+    ['Keep your own sports page','离线记录与赛后报纸','Earn badges, track combos and long rallies, and read the Pickle Press after a match. Records stay on your PC; save a front-page clipping as an image.','收集徽章，记录连招与长回合，赛后登上 Pickle Press 体育报。记录留在本机，还能把报纸头版保存成图片。']
+  ];
+  const sportFighters = [
+    ['growl','Chairman Growl','熊主席','Demo & full game','试玩版与完整版','Chonk stole his lucky cushion. He brought a folding chair to get it back.','Chonk 偷走了他的幸运坐垫，他抄起折叠椅，要一路打进龙宫。','Topspin','Force a high return, then jump into a mega-smash.','逼出高回球，再跃起打出重扣。','Bear Hug Brigade'],
+    ['ribbit','Sir Ribbit','青蛙骑士','Demo & full game','试玩版与完整版','The Monkey Mafia wants rent. The Golden Cup prize money might cover it.','猴子帮催交房租，他盯上了金杯赛的奖金。','Backspin','Pull the rival to the net, then drive behind them after the scoop.','用下旋把对手拉到网前，等对方挑球后平抽身后。','Lily Pad Leapfrog'],
+    ['cluck','Cluck Fortissimo','Cluck Fortissimo','Full game','完整版','Too loud for the Imperial Opera. The court is his new stage; a morning star is his paddle.','因为嗓门太大被皇家歌剧院赶走，如今拿流星锤当球拍，把球场当舞台。','Knuckle','Let the wobbly return bounce, then hit the Encore Cannon.','让摇晃的回球落地，再击出 Encore Cannon。','Chorus Line'],
+    ['honkenstein','Honkenstein','铁锅鹅','Full game','完整版','No golden invitation? He crashes the Cup with a sizzling skillet.','没有收到金色请柬？他端着热锅，直接闯进金杯赛。','Honk Feint','Chase the rival deep, then answer the flustered return with a short Deadpan Dink.','把对手赶到底线，再将慌乱的回球轻吊到网前。','Right of Honk'],
+    ['rita','Rita Raccoon','Rita Raccoon','Full game · Story unlock','完整版 · 故事解锁','Trash-can lid in hand. Finish Chairman Growl’s story to recruit this scrappy guest.','垃圾桶盖就是她的球拍。通关熊主席的故事，解锁这位顽强的客串选手。','Trash Talk','Provoke an Angry Drive, then guard and hit to turn it into Bin It Back.','激怒对手打出 Angry Drive，再防守挥拍，转成 Bin It Back。','Trash Panda Parade'],
+    ['puck','Puck Penguin','Puck Penguin','Full game · Story unlock','完整版 · 故事解锁','A cafeteria tray and relentless pace. Finish Honkenstein’s story to unlock him.','餐盘当球拍，攻势一刻不停。通关铁锅鹅的故事即可解锁。','Lunch Rush','Slide into the setup, then use your signature again on the pop-up for a Tray Slam.','滑入招牌技的起手，等高回球再用一次招牌技，打出 Tray Slam。','Belly Slide Blitz']
+  ];
   shell('pickleball',{
     title:l('Fair & Square Pickleball Tournament - Comedy PC game','公平对决：匹克球锦标赛 - 运动喜剧游戏'),
     description:sportDescription,
@@ -174,15 +193,17 @@ ${[['pickleball','pickleball','court-thumb',pName,l('01 / Gameplay','01 / 实机
     card:'share-pickleball.jpg',
     alt:l('Fair & Square key art: Chairman Growl swings a folding chair at Sir Ribbit','《公平对决》主视觉：熊主席抡起折叠椅，对面是青蛙骑士'),
     schema:self => ({'@graph':[
-      {'@type':'VideoGame',name:'Fair & Square Pickleball Tournament',alternateName:'公平对决：匹克球锦标赛',url:self,description:sportDescription,image:`${ORIGIN}media/share-pickleball.jpg`,genre:['Sports','Comedy'],gamePlatform:'PC',operatingSystem:'Windows',applicationCategory:'GameApplication',inLanguage:'en',author:organization,trailer:{'@id':`${self}#reel`}},
+      {'@type':'VideoGame',name:'Fair & Square Pickleball Tournament',alternateName:'公平对决：匹克球锦标赛',url:self,description:sportDescription,image:`${ORIGIN}media/share-pickleball.jpg`,genre:['Sports','Comedy'],gamePlatform:'PC',operatingSystem:'Windows',applicationCategory:'GameApplication',inLanguage:'en',offers:{'@type':'Offer',price:fullPrice,priceCurrency:'USD',url:fullStore},author:organization,trailer:{'@id':`${self}#reel`}},
       {'@type':'VideoObject','@id':`${self}#reel`,name:l('Fair & Square Pickleball Tournament gameplay reel','《公平对决：匹克球锦标赛》实机演示'),description:l('Thirty seconds of real rallies from Story, Compete and the Dojo exhibition, starring Chairman Growl, Sir Ribbit and Honkenstein.','30 秒实机回合，涵盖故事、竞技与道场表演赛，熊主席、青蛙骑士和铁锅鹅轮番登场。'),thumbnailUrl:`${ORIGIN}media/courtside.webp`,uploadDate:'2026-12-14T12:06:13-08:00',duration:'PT30S',contentUrl:`${ORIGIN}media/courtside.mp4`}
     ]})
   },`
 <section class="sport-head"><div class="wrap sport-grid"><div><a class="crumb" href="${url('home')}#games">← ${games}</a>
 <p class="eyebrow">01 / ${l('Sports comedy','喜剧运动')}</p><h1><img class="title-mark" src="media/fair-square-logo.webp" width="1100" height="624" alt="Fair &amp; Square Pickleball Tournament"${zh ? ' lang="en"' : ''}><small lang="zh-CN">公平对决：匹克球锦标赛</small></h1>
 <p class="lede">${l('Pickleball, played with folding chairs, backspin, and the odd sideline monkey. Take Chairman Growl or Sir Ribbit onto the court; two bounces on the other side win the point.','折叠椅、下旋球，外加场边捣乱的猴子——这也是匹克球。带上熊主席或青蛙骑士上场，让球在对方场地弹两次，就能得分。')}</p>
-${demo}<small class="play-note">${l('Windows x64 · English','Windows x64 · 英文游戏')}</small></div>
+<div class="store-actions">${demo}${purchase}</div><small class="play-note">${l('Microsoft Store · Windows x64 · English','Microsoft Store · Windows x64 · 英文游戏')}</small></div>
 <div class="rivals" aria-hidden="true"><img class="rival-growl" src="media/growl.webp" width="695" height="394" alt=""><img class="rival-ribbit" src="media/ribbit.webp" width="426" height="460" alt=""></div></div></section>
+<section class="wrap sport-section" aria-labelledby="features-title"><div class="section-title"><h2 id="features-title">${l('A court with character.','球场上，个个都有戏。')}</h2><span class="eyebrow">${l('Full-game features','完整版玩法')}</span></div>
+<div class="sport-features">${sportFeatures.map(([title,cnTitle,copy,cnCopy]) => `<article><h3>${l(title,cnTitle)}</h3><p>${l(copy,cnCopy)}</p></article>`).join('')}</div></section>
 <section class="wrap theater" aria-labelledby="reel-title"><div class="section-title"><h2 id="reel-title">${l('Courtside','场边放映室')}</h2><span class="eyebrow">00:30 / 720p</span></div>
 <figure class="player"><video controls playsinline preload="metadata" poster="media/courtside.webp" aria-label="${l('Gameplay reel','实机演示')}" src="media/courtside.mp4">
 <track kind="captions" srclang="en" label="English" src="media/reel-en.vtt"><track kind="captions" srclang="zh-CN" label="中文" src="media/reel-zh.vtt">
@@ -191,8 +212,13 @@ ${demo}<small class="play-note">${l('Windows x64 · English','Windows x64 · 英
 <div class="chapter-grid">${chapters.map(([sec,mode,cnMode,hero,cnHero,img,text,cnText])=>`<article><a class="chapter" href="media/courtside.mp4#t=${sec}" data-seconds="${sec}" aria-label="${l('Play','播放')}: ${l(mode,cnMode)}"><img src="media/${img}.webp" width="1280" height="720" loading="lazy" alt=""><span>▶ ${time(sec)}</span></a>
 <p class="eyebrow">${l(mode,cnMode)}</p><h3>${l(hero,cnHero)}</h3><p>${l(text,cnText)}</p></article>`).join('')}</div>
 <details class="transcript"><summary>${l('Read the full reel transcript','阅读完整解说词')}</summary><ol>${await transcript(l('en','zh'))}</ol></details>
-<div class="demo-info"><div><p class="eyebrow">${l('Windows demo','Windows 试玩版')}</p><h2>${l('Your serve.','轮到你发球。')}</h2></div><div><p>${l('Play as Chairman Growl or Sir Ribbit: learn the shots in the Practice Dojo, meet your first Story rival, or face a friend in local 2P Versus on one keyboard. Compete Mode, Honkenstein and the rest of the roster are in the full game.','选熊主席或青蛙骑士：在练习道场学招，在故事模式挑战第一位对手，或和朋友共用一个键盘打本地双人对战。竞技模式、铁锅鹅和其他角色收录在完整版中。')}</p>
-${demo}</div></div>
+<section class="sport-section" aria-labelledby="fighters-title"><div class="section-title"><h2 id="fighters-title">${l('Meet the troublemakers.','认识这些搅局高手。')}</h2><span class="eyebrow">${l('Fighters & power moves','选手与绝招')}</span></div>
+<p class="fighter-intro">${l('Signature shots set up a follow-up without spending Power. Fill the Power bar to call your squad onto the court.','招牌技不耗能量，能制造连招机会；蓄满 Power 能量条，就能召来队伍冲阵。')}</p>
+<div class="sport-fighters">${sportFighters.map(([id,name,cnName,availability,cnAvailability,bio,cnBio,signature,effect,cnEffect,superName]) => `<article class="sport-fighter"><img src="media/pickleball-characters/${id}.webp" width="320" height="320" loading="lazy" alt="${l(name,cnName)}"><div><p class="eyebrow">${l(availability,cnAvailability)}</p><h3>${l(name,cnName)}</h3><p>${l(bio,cnBio)}</p><dl><dt>${l('Signature','招牌技')} · <span lang="en">${signature}</span></dt><dd>${l(effect,cnEffect)}</dd><dt>${l('Super','绝招')}</dt><dd lang="en">${superName}</dd></dl></div></article>`).join('')}</div>
+<p class="fighter-more">${l('Maestro Sloth, Dolly Alpaca, June and Grandmaster Chonk bring more tricks to discover in the full game.','完整版还有 Maestro Sloth、Dolly Alpaca、June 与宗师 Chonk，各有招式等你发现。')}</p></section>
+<div class="demo-info"><div><p class="eyebrow">${l('Windows PC · Microsoft Store','Windows PC · Microsoft Store')}</p><h2>${l('Your serve.','轮到你发球。')}</h2></div><div class="edition-grid">
+<article><h3>${l('Free demo','免费试玩版')}</h3><p>${l('Chairman Growl and Sir Ribbit, their first Story encounters, the Practice Dojo and local 2P Versus on one keyboard.','熊主席与青蛙骑士、各自的首场故事赛、练习道场，以及共用一个键盘的本地双人对战。')}</p>${demo}</article>
+<article><h3>${l('Full game','完整版')}</h3><p>${l('Complete main-hero stories, unlockable guests and secret stories, Compete Mode, the Dojo and local 2P Versus.','完整主角故事、可解锁的客串选手与隐藏故事、竞技模式、道场与本地双人对战。')}</p>${purchase}</article></div></div>
 <p class="credit">${l('Reel music: “Game Emulation” by iamoneabe (CC0).','演示配乐：《Game Emulation》，iamoneabe 作曲（CC0）。')}</p></section>`);
 
   const scrollDescription = l('Explore Juan Zhong Ke, a free Chinese ink-wash browser RPG: reopen a tavern, trace six lost travelers, recruit companions and collect characters for battles against the computer in 群英会.','《卷中客》免费水墨冒险网页 RPG：经营听潮酒馆、酿酒迎客，追寻六位前客，结识伙伴、学习本领，收集群英谱人物并在群英会挑战电脑。免注册，本机存档。');
