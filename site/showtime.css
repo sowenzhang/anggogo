@@ -27,7 +27,7 @@
 }
 .court,.ink { opacity: 0 }
 .court { background: linear-gradient(90deg,#0d1a15f5,#10211ac9 32%,#10211abd 50%,#10211ac9 68%,#0d1a15f5),#173226 url("media/bamboo-court.webp") 50% 60% / cover no-repeat }
-.ink { background: linear-gradient(90deg,#191514f5,#211c1acc 32%,#211c1ac0 50%,#211c1acc 68%,#191514f5),#2a2523 url("juanzhongke/art/title.webp") 50% 45% / cover no-repeat }
+.ink { background: linear-gradient(90deg,#191514f5,#211c1acc 32%,#211c1ac0 50%,#211c1acc 68%,#191514f5),#2a2523 url("media/title.webp") 50% 45% / cover no-repeat }
 [data-scene=pickleball] .court,[data-scene=juan] .ink { opacity: 1 }
 .rays {
   inset: 0 0 16%; opacity: .75; transform-origin: 50% 0; transition: opacity .9s ease;
