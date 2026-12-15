@@ -59,7 +59,7 @@ body { background: #171622 }
 <div class="copy"><img class="logo" src="media/fair-square-logo.webp" alt=""><p class="cn">公平对决：匹克球锦标赛</p><p class="kicker">SPORTS COMEDY · WINDOWS PC · 运动喜剧</p></div>${chip}`,
   'share-juan.jpg': `
 body { background: #ebe3d3; color: #231d18 }
-.art { background-image: url(juanzhongke/art/title.webp); background-position: center 40% }
+.art { background-image: url(media/title.webp); background-position: center 40% }
 .shade { position: absolute; inset: 0; background: linear-gradient(90deg, #efe8d9f5 0 36%, #efe8d9b8 54%, #efe8d900 76%) }
 .traveler { position: absolute; right: 96px; bottom: -150px; height: 760px; filter: drop-shadow(0 16px 22px #2a211a55) }
 .copy { gap: 10px; padding-bottom: 40px }

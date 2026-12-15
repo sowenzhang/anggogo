@@ -91,7 +91,7 @@ button,a { -webkit-tap-highlight-color: transparent }
 .demo-info { display: grid; grid-template-columns: .85fr 1.15fr; gap: 25px; padding-block: clamp(28px,4.4vw,66px); border-top: 1px solid var(--rule) }.transcript+.demo-info { border: 0 }
 .demo-info .eyebrow { margin-bottom: 9px }.demo-info p:not(.eyebrow) { max-width: 65ch; margin-bottom: 12px }.demo-info .action { margin-top: 6px }.demo-info code { overflow-wrap: anywhere }.credit { font-size: .8rem; color: var(--muted) }
 .page-juan-zhong-ke { color-scheme: light; background: #f4efe4; color: #292d26; --rule: #b8b2a1 }
-.scroll-head { position: relative; isolation: isolate; background: #e9e3d6 url("juanzhongke/art/title.webp") 50% 54% / cover no-repeat; border-bottom: 3px solid #696851 }
+.scroll-head { position: relative; isolation: isolate; background: #e9e3d6 url("media/title.webp") 50% 54% / cover no-repeat; border-bottom: 3px solid #696851 }
 .scroll-head::before { content: ""; position: absolute; inset: 0; z-index:-1; background: linear-gradient(90deg,#f7eddbf5 4%,#f7eddbea 34%,#f7eddb61 65%,transparent) }
 .scroll-grid { position: relative; display: grid; grid-template-columns: 1.25fr 1fr; align-items: end; padding-block: 22px 35px; min-height: 355px }
 .scroll-head h1 { margin: 10px 0 15px; line-height: 1 }.scroll-head h1 span { display: block; font-size: clamp(64px,6vw,96px); letter-spacing: .09em }.scroll-head h1 small { display: block; font: italic 600 clamp(20px,2vw,32px) Georgia,serif; margin-top: 6px }
