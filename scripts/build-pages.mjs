@@ -207,7 +207,7 @@ ${soon}<small class="play-note">${l('Windows x64 · English','Windows x64 · 英
 <section class="scroll-head"><div class="wrap scroll-grid"><div><a class="crumb" href="${url('home')}#games">← ${games}</a>
 <p class="eyebrow">02 / ${l('Ink-wash adventure','水墨轻冒险')}</p><h1><span lang="zh-CN">卷中客</span><small lang="en">Juan Zhong Ke</small></h1>
 <p class="lede">${l('“Another one.” Wake on the banks of a painted river, reopen a tavern, and follow the trail of six travelers who came before you.','「……又来了一个。」在水墨河岸醒来，重开听潮酒馆，沿着前客留下的线索，寻找六位旅人的去向。')}</p>
-${action(game,play)}<small class="play-note">${l('No account · Local saves · Game in Chinese','免注册 · 本机存档 · 中文游戏')}</small></div><img class="traveler" src="${game}art/traveler-f-cut.webp" alt="" width="760" height="1140"></div></section>
+${action(game,play)}<small class="play-note">${l('No account · Local saves · Game in Chinese','免注册 · 本机存档 · 中文游戏')}</small></div><img class="traveler" src="media/traveler-f-cut.webp" alt="" width="760" height="1140"></div></section>
 <section class="wrap journal" aria-labelledby="gallery-title"><div class="section-title"><h2 id="gallery-title">${l('Inside the scroll','画卷实景')}</h2><span class="eyebrow">${l('06 in-game captures','六幅实机画面')}</span></div>
 <p class="gallery-help">${l('Open any scene for the full-resolution view.','点开任意画面，即可查看高清原图。')}</p>
 <div class="plates">${scenes.map(([id,en,cn,alt,cnAlt],i)=>`<figure class="plate"><a href="media/scenes/${id}.webp" class="scene-link" aria-label="${l('Enlarge','放大')} · ${l(en,cn)}">
