@@ -12,9 +12,11 @@ const { chromium } = require('@playwright/test');
 const sharp = require('sharp');
 
 // The cards borrow the RPG's own calligraphy and serif faces from the shipped game stylesheet.
-const assets = 'play/juan-zhong-ke/assets/';
-const gameCss = (await readdir(resolve(site, assets))).find(name => /^main-.*\.css$/.test(name));
-const inkFaces = (await readFile(resolve(site, assets, gameCss), 'utf8'))
+const gameDirectory = resolve(process.env.JUANZHONGKE_DIST ?? resolve(root, 'dist'));
+const assets = 'juanzhongke/assets/';
+const gameCss = (await readdir(resolve(gameDirectory, 'assets'))).find(name => /^main-.*\.css$/.test(name));
+if (!gameCss) throw new Error('Build the juanzhongke repo first: its dist/assets stylesheet is missing.');
+const inkFaces = (await readFile(resolve(gameDirectory, 'assets', gameCss), 'utf8'))
   .match(/@font-face\{[^}]*\}/g).filter(rule => /Ma Shan Zheng|Noto Serif SC/.test(rule))
   .map(rule => rule.replaceAll('url(./', `url(${assets}`)).join('');
 
@@ -57,7 +59,7 @@ body { background: #171622 }
 <div class="copy"><img class="logo" src="media/fair-square-logo.webp" alt=""><p class="cn">公平对决：匹克球锦标赛</p><p class="kicker">SPORTS COMEDY · WINDOWS PC · 运动喜剧</p></div>${chip}`,
   'share-juan.jpg': `
 body { background: #ebe3d3; color: #231d18 }
-.art { background-image: url(play/juan-zhong-ke/art/title.webp); background-position: center 40% }
+.art { background-image: url(juanzhongke/art/title.webp); background-position: center 40% }
 .shade { position: absolute; inset: 0; background: linear-gradient(90deg, #efe8d9f5 0 36%, #efe8d9b8 54%, #efe8d900 76%) }
 .traveler { position: absolute; right: 96px; bottom: -150px; height: 760px; filter: drop-shadow(0 16px 22px #2a211a55) }
 .copy { gap: 10px; padding-bottom: 40px }
@@ -67,7 +69,7 @@ h1 { font: 400 168px/1 "Ma Shan Zheng", serif; letter-spacing: .04em; color: #1d
 .line { font: 600 24px/1.35 "Noto Serif SC", serif; color: #4b4037 }
 .kicker { color: #a33a22 }
 .chip span { color: #5d5046 }
-</style><div class="art"></div><div class="shade"></div><img class="traveler" src="play/juan-zhong-ke/art/traveler-f-cut.webp" alt="">
+</style><div class="art"></div><div class="shade"></div><img class="traveler" src="juanzhongke/art/traveler-f-cut.webp" alt="">
 <div class="copy"><p class="kicker">FREE · BROWSER RPG · 免费网页游戏</p><h1>卷中客</h1><p class="en">Juan Zhong Ke</p><p class="cn">免费水墨冒险网页游戏</p><p class="line">Free ink-wash RPG in your browser<br>No account · Progress saved on your device</p></div>${chip}`
 };
 
@@ -78,7 +80,8 @@ try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   await page.route(`${origin}**`, route => {
     const path = decodeURIComponent(new URL(route.request().url()).pathname.slice(1));
-    return path === 'card.html' ? route.fulfill({ body: html, contentType: 'text/html; charset=utf-8' }) : route.fulfill({ path: resolve(site, path) });
+    const file = path.startsWith('juanzhongke/') ? resolve(gameDirectory, path.slice('juanzhongke/'.length)) : resolve(site, path);
+    return path === 'card.html' ? route.fulfill({ body: html, contentType: 'text/html; charset=utf-8' }) : route.fulfill({ path: file });
   });
   for (const [file, body] of Object.entries(cards)) {
     html = `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><style>${base}${body}`;

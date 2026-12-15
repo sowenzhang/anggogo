@@ -4,11 +4,11 @@ import { readFile, writeFile } from 'node:fs/promises';
 const site = new URL('../site/', import.meta.url);
 // Public address of the site. Canonical links, hreflang, social cards, structured data, robots.txt and the sitemap all derive from it.
 const ORIGIN = 'https://anggogo.com/';
-// The About pages are placeholders. Until this is true they carry noindex, stay out of the sitemap and are disallowed for Baiduspider.
-const ABOUT_READY = false;
+// Set false to keep the About pages out of search while revising their content.
+const ABOUT_READY = true;
 // Optional ownership checks: paste a code from Google Search Console or 百度搜索资源平台 to add its meta tag to the English home page.
 const VERIFY = { 'google-site-verification': '', 'baidu-site-verification': '' };
-const game = 'play/juan-zhong-ke/';
+const game = 'juanzhongke/';
 const scenes = [
   ['street', 'The lights of Tīngcháo Tavern', '听潮酒馆，灯火初上', 'Outside the tiled tavern on River Street.', '河街上，旅人站在听潮酒馆门前。'],
   ['riverbank', '“Another one.”', '「……又来了一个。」', 'The earth god greets a newcomer on the riverbank.', '土地公在河岸迎来一位新旅人。'],
@@ -114,7 +114,8 @@ ${id === 'home' ? `<span class="house-sign">${l('Independent game studio','独�
 <div class="language" role="group" aria-label="${l('Language','页面语言')}">${[false,true].map(c=>`<a href="${href(id === '404' ? 'home' : id,c,root)}" lang="${c?'zh-CN':'en'}" hreflang="${c?'zh-Hans':'en'}"${id !== '404' && c===zh?' aria-current="page"':''}>${c?'中文':'EN'}</a>`).join('')}</div>
 </div></header><main id="main">${content}</main>
 <footer><div class="wrap foot"><span><strong>angGoGo Studio</strong> <span lang="zh-CN">昂狗狗工作室</span></span>
-<a href="${id === 'home' ? '#top' : go('home')+'#games'}">${id === 'home' ? l('Back to top ↑','回到顶部 ↑') : l('← Back to our games','← 返回工作室游戏')}</a></div></footer></body></html>`});
+<nav class="footer-links" aria-label="${l('Footer links','页脚链接')}"><a href="https://minibreaks.io/" rel="noreferrer">minibreaks.io</a><a href="https://nearbygame.com/" rel="noreferrer">nearbygame.com</a>
+<a href="${id === 'home' ? '#top' : go('home')+'#games'}">${id === 'home' ? l('Back to top ↑','回到顶部 ↑') : l('← Back to our games','← 返回工作室游戏')}</a></nav></div></footer></body></html>`});
   }
   const back = `<button type="button" class="back-dog" data-home>← ${l('Back to the dog','回到狗狗身边')}</button>`;
   const dogAlt = l('The studio bulldog, head tilted and tongue out','歪着头、吐着舌头的工作室斗牛犬');
@@ -216,13 +217,14 @@ ${action(game,play)}<small class="play-note">${l('No account · Local saves · G
 <dialog class="viewer" aria-labelledby="viewer-label"><header><strong id="viewer-label"></strong><button class="close" type="button">${l('Close','关闭')} ×</button></header><img class="enlarged" alt=""><div class="viewer-nav"><button type="button" data-step="-1">← ${l('Previous','上一幅')}</button><a class="original-file">${l('Open original','打开原图')} ↗</a><button type="button" data-step="1">${l('Next','下一幅')} →</button></div></dialog>`);
   shell('about',{
     title:l('About angGoGo Studio','关于我们'),
-    description:l('About angGoGo Studio. This page is still being written.','关于昂狗狗工作室。这一页正在撰写中。'),
+    description:l('The goal at angGoGo Studio is simple: make people happy and give them something fun to play.','昂狗狗工作室的愿望很简单：让大家开心，有好玩的游戏可以玩。'),
     keywords:l(['angGoGo Studio','昂狗狗工作室','indie game studio'],['昂狗狗工作室','独立游戏工作室','angGoGo Studio'])
   },`
 <section class="about-head"><div class="wrap about-grid"><div><a class="crumb" href="${url('home')}">← ${games}</a>
 <p class="eyebrow">${l('About the studio','关于工作室')}</p><h1>${l('angGoGo Studio','昂狗狗工作室')}<small lang="${zh ? 'en' : 'zh-CN'}">${l('昂狗狗工作室','angGoGo Studio')}</small></h1>
-<p class="lede">${l('This page is still being written. Check back soon.','这一页还在撰写中，敬请期待。')}</p><p class="soon-tag">${l('Coming soon','即将上线')}</p>
-<p class="about-next">${l('Meanwhile, the games are open:','先去玩玩看：')} <a href="${url('pickleball')}">${pName}</a> <span aria-hidden="true">·</span> <a href="${url('juan-zhong-ke')}">${jName}</a></p></div>
+<p class="lede">${l('The goal is simple: make people happy and give them something fun to play.','愿望很简单：让大家开心，有好玩的游戏可以玩。')}</p>
+<p class="about-note">${l('A laugh, a little adventure, or a welcome break. We hope you leave with a smile.','笑一笑，来一场小冒险，或者轻松歇一会儿。希望你玩过之后，能带着笑意离开。')}</p>
+<p class="about-next">${l('Find something fun to play:','找个游戏，开心玩一会儿：')} <a href="${url('pickleball')}">${pName}</a> <span aria-hidden="true">·</span> <a href="${url('juan-zhong-ke')}">${jName}</a></p></div>
 <div class="about-dog"><img src="media/bulldog-eyeless.webp" width="639" height="800" alt="${dogAlt}">${eyes}</div></div></section>`);
   if (!zh) shell('404',{title:'Page not found · 页面不存在',description:'This page doesn’t exist. 页面不存在。'},`
 <section class="about-head"><div class="wrap about-grid"><div><p class="eyebrow">404 · <span lang="zh-CN">页面不存在</span></p>
@@ -233,23 +235,10 @@ ${action(game,play)}<small class="play-note">${l('No account · Local saves · G
 <div class="about-dog"><img src="/media/bulldog-eyeless.webp" width="639" height="800" alt="${dogAlt}">${eyes}</div></div></section>`);
 }
 
-// The game build owns its page. Only the marked block is rewritten and the game's own <title> dropped, so this re-applies after every game build.
-const playFile = `${game}index.html`;
-const gamePage = (await readFile(new URL(playFile,site),'utf8')).replace(/\s*<!-- studio-seo -->[\s\S]*?<!-- \/studio-seo -->/,'').replace(/\s*<title>[\s\S]*?<\/title>/,'');
-const viewport = /<meta name="viewport"[^>]*>/;
-if (!viewport.test(gamePage)) throw new Error(`${playFile} has no viewport meta to anchor the SEO block`);
-const playMeta = {title:'卷中客 · 画中行路 - 免费在线玩',description:'《卷中客》网页版：在浏览器里直接开始的水墨冒险游戏，免注册，进度自动保存在本机。昂狗狗工作室出品。',keywords:['卷中客','卷中客在线玩','水墨冒险','免费网页游戏']};
-pages.push({file:playFile,index:true,held:false,hash:digest(playMeta.title,playMeta.description,gamePage),render:({published,updated}) => gamePage.replace(viewport,tag => `${tag}
-  <!-- studio-seo -->
-${[`<title>${escape(playMeta.title)} - 昂狗狗工作室</title><meta name="description" content="${text(playMeta.description)}"><meta name="keywords" content="${text(playMeta.keywords.join(','))}">`,
-  `<link rel="canonical" href="${address(playFile)}">${crawl}`,
-  social({url:address(playFile),title:playMeta.title,description:playMeta.description,card:'share-juan.jpg',alt:'《卷中客》：年轻旅人站在水墨山水前',zh:true}),
-  baidu(address(playFile),playMeta.title,playMeta.description,published,updated)].join('\n')}
-  <!-- /studio-seo -->`)});
-
 // page-dates.json keeps each page's first publication and its last content change (title, description or body), in UTC.
 const datesFile = new URL('page-dates.json',import.meta.url);
 const dates = JSON.parse(await readFile(datesFile,'utf8').catch(() => '{}'));
+delete dates['play/juan-zhong-ke/index.html'];
 const now = new Date().toISOString().replace(/\.\d+Z$/,'Z');
 for (const {file,hash} of pages) {
   const entry = dates[file] ??= {hash:'',published:now,updated:now};
