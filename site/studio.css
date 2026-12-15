@@ -102,8 +102,35 @@ button,a { -webkit-tap-highlight-color: transparent }
 .traveler { width: 100%; height: clamp(275px,24vw,365px); object-fit: contain; transform: translateY(22px) }
 .journal { padding-block: 32px 0 }.journal .section-title { margin-bottom: 6px }.journal .section-title h2,.journal .demo-info h2 { font: 700 clamp(32px,3.8vw,60px)/1.07 Georgia, KaiTi, STKaiti, serif; letter-spacing: -.025em }.journal .section-title .eyebrow,.page-juan-zhong-ke .foot>span span { color: #605d50 }
 .gallery-help { margin-bottom: 22px; color: #57574d }
-.plates { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: clamp(18px,2.6vw,42px); row-gap: 24px; margin-bottom: 40px }
-.plate:first-child,.plate:last-child { grid-column: 1/-1 }.scene-link { display:block;position:relative;background:#e1dbcd;cursor:zoom-in }
+.scroll-contents { display: flex; flex-wrap: wrap; gap: 8px 28px; padding-bottom: 24px }
+.scroll-contents a { display: inline-flex; align-items: center; min-height: 44px; color: #76352d; font-weight: bold }
+.scroll-chapter { border-top: 1px solid var(--rule); padding-block: clamp(28px,4vw,56px) }
+.scroll-chapter>h2 { margin: 10px 0 24px; max-width: 30ch; font: 700 clamp(30px,3.4vw,48px)/1.15 Georgia,KaiTi,STKaiti,serif }
+.story-columns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(24px,5vw,72px) }
+.story-columns p,.character-profile p:not(.eyebrow) { margin-top: 12px; max-width: 65ch; line-height: 1.8; text-wrap: pretty }
+.story-columns h3,.character-profile h3 { font: 700 1.4rem/1.3 Georgia,KaiTi,STKaiti,serif }
+.character-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px 40px }
+.character-profile { display: grid; grid-template-columns: 120px minmax(0,1fr); gap: 20px; border-top: 1px solid var(--rule); padding-top: 24px; align-items: start }
+.character-profile img { width: 100%; height: 180px; object-fit: contain; object-position: top }
+.character-profile .eyebrow { color: #76352d; letter-spacing: .02em; margin-bottom: 8px }
+.character-profile h3 span { font-size: .85em }
+.character-profile dl { margin: 16px 0 0; line-height: 1.7 }
+.character-profile dt { color: #76352d; font-weight: bold }
+.character-profile dd { margin: 4px 0 0 }
+.character-more { margin-top: 24px; color: #76352d }
+.arena-story>h2 { max-width: 38ch }
+.arena-capture { max-width: 960px; margin: 28px auto 0 }
+.arena-capture .scene-link img { aspect-ratio: auto }
+.page-juan-zhong-ke .floating-play { position: fixed; right: max(20px,env(safe-area-inset-right)); bottom: max(20px,env(safe-area-inset-bottom)); z-index: 5; max-width: calc(100vw - 40px); min-height: 56px; padding: 14px 24px; background: #ffd05a; color: #292d26; border: 2px solid #76352d; box-shadow: 0 6px 24px #292d2640; font-size: 1.1rem }
+.page-juan-zhong-ke .floating-play:hover { background: #ffe599 }
+.page-juan-zhong-ke .floating-play[hidden] { display: none }
+.page-juan-zhong-ke .floating-play { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 1s linear,visibility 0s linear 1s,background .16s,transform .16s }
+.page-juan-zhong-ke .floating-play.is-visible { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s }
+.page-juan-zhong-ke footer { padding-bottom: calc(92px + env(safe-area-inset-bottom)) }
+body:has(.viewer[open]) .floating-play { visibility: hidden }
+.content-source { font-size: .85rem; color: #57574d }
+.plates { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: clamp(18px,2.6vw,42px); row-gap: 24px; margin-top: 22px }
+.scene-link { display:block;position:relative;background:#e1dbcd;cursor:zoom-in }
 .scene-link img { display: block; width: 100%; height: auto; aspect-ratio: 16/9 }
 .scene-link>span { position:absolute;bottom:8px;right:8px;background:#282c25;color:#fff4db;font-size:1.45rem;line-height:1;padding:5px 8px }
 .plate figcaption { display: flex; gap: 12px; align-items: baseline; margin-top: 9px; font-family: Georgia,KaiTi,serif; font-size: 1.12rem }
@@ -143,6 +170,9 @@ button,a { -webkit-tap-highlight-color: transparent }
 }
 @media(max-width:760px) {
   .plates { grid-template-columns: 1fr }.plate { grid-column: 1/-1 }
+  .story-columns,.character-list { grid-template-columns: 1fr }
+  .character-profile { grid-template-columns: 100px minmax(0,1fr); gap: 16px }
+  .character-profile img { height: 150px }
   .chapter-grid { gap: 14px }.chapter-grid p:not(.eyebrow) { font-size: .9rem }
 }
 @media(max-width:630px) {
