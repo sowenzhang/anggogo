@@ -4,8 +4,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 const site = new URL('../site/', import.meta.url);
 // Public address of the site. Canonical links, hreflang, social cards, structured data, robots.txt and the sitemap all derive from it.
 const ORIGIN = 'https://anggogo.com/';
-// The About pages are placeholders. Until this is true they carry noindex, stay out of the sitemap and are disallowed for Baiduspider.
-const ABOUT_READY = false;
+// Set false to keep the About pages out of search while revising their content.
+const ABOUT_READY = true;
 // Optional ownership checks: paste a code from Google Search Console or 百度搜索资源平台 to add its meta tag to the English home page.
 const VERIFY = { 'google-site-verification': '', 'baidu-site-verification': '' };
 const tagManager = `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -13,12 +13,15 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-MCJ6MBZF');</script>`;
-const game = 'play/juan-zhong-ke/';
+const game = 'juanzhongke/';
+const demoStore = 'https://apps.microsoft.com/detail/9PP3DX55C31F';
+const fullStore = 'https://apps.microsoft.com/detail/9P90QQRDPPMG';
+const fullPrice = '9.99';
 const scenes = [
   ['street', 'The lights of Tīngcháo Tavern', '听潮酒馆，灯火初上', 'Outside the tiled tavern on River Street.', '河街上，旅人站在听潮酒馆门前。'],
   ['riverbank', '“Another one.”', '「……又来了一个。」', 'The earth god greets a newcomer on the riverbank.', '土地公在河岸迎来一位新旅人。'],
-  ['cellar', 'A guest at the counter', '柜台前的酒客', 'An illustrated guest and dialogue choices inside the tavern.', '酒馆里，酒客讲述往事，等待旅人回应。'],
-  ['spring', 'Tea at Springwater Town', '春水镇的一盏茶', 'A tea pavilion overlooking an open lake at sunset.', '落日下，湖畔亭边的一盏茶。'],
+  ['cellar', 'Learn how to make wine', '柜台前的酒客', 'An illustrated guest and dialogue choices inside the tavern.', '酒馆里，酒客讲述往事，等待旅人回应。'],
+  ['spring', 'Look for new direction at Springwater Town', '春水镇的一盏茶', 'A tea pavilion overlooking an open lake at sunset.', '落日下，湖畔亭边的一盏茶。'],
   ['ferry', 'The ferry in the rain', '雨中的旧渡口', 'The traveler visits the ferry landing from an earlier year.', '旅人来到旧年烟雨中的渡口。'],
   ['snow', 'Wind at the mountain pass', '风口驿站', 'A traveler at the snowy mountain pass.', '旅人沿着雪路来到风口驿站。']
 ];
@@ -82,10 +85,10 @@ for (const zh of [false,true]) {
   const jName = l('Juan Zhong Ke','卷中客');
   const games = l('Our games','工作室游戏');
   const studio = l('angGoGo Studio','昂狗狗工作室');
-  // Swap for an action() link to the Store listing once it is live.
-  const soon = `<p class="soon">${l('Free Windows demo · Coming soon to Microsoft Store','免费 Windows 试玩版 · 即将登陆 Microsoft Store')}</p>`;
   const play = l('Play free in browser','免费在线玩');
   const action = (href,label,extra='') => `<a class="action" href="${href}" ${extra}>${label} ${arrow}</a>`;
+  const demo = action(demoStore,l('Free Demo','免费试玩版'));
+  const purchase = action(fullStore,l(`Buy full game · US$${fullPrice}`,`购买完整版 · US$${fullPrice}`));
   const dark = id => id === 'home' || id === 'about' || id === '404';
   const studioCard = l('The angGoGo Studio bulldog, head tilted and tongue out','昂狗狗工作室的斗牛犬，歪着头吐着舌头');
   function shell(id,{title,description,keywords = [],card = 'share-studio.jpg',alt = studioCard,schema},content) {
@@ -120,7 +123,8 @@ ${id === 'home' ? `<span class="house-sign">${l('Independent game studio','独�
 <div class="language" role="group" aria-label="${l('Language','页面语言')}">${[false,true].map(c=>`<a href="${href(id === '404' ? 'home' : id,c,root)}" lang="${c?'zh-CN':'en'}" hreflang="${c?'zh-Hans':'en'}"${id !== '404' && c===zh?' aria-current="page"':''}>${c?'中文':'EN'}</a>`).join('')}</div>
 </div></header><main id="main">${content}</main>
 <footer><div class="wrap foot"><span><strong>angGoGo Studio</strong> <span lang="zh-CN">昂狗狗工作室</span></span>
-<a href="${id === 'home' ? '#top' : go('home')+'#games'}">${id === 'home' ? l('Back to top ↑','回到顶部 ↑') : l('← Back to our games','← 返回工作室游戏')}</a></div></footer></body></html>`});
+<nav class="footer-links" aria-label="${l('Footer links','页脚链接')}"><a href="https://minibreaks.io/" rel="noreferrer">minibreaks.io</a><a href="https://nearbygame.com/" rel="noreferrer">nearbygame.com</a>
+<a href="${id === 'home' ? '#top' : go('home')+'#games'}">${id === 'home' ? l('Back to top ↑','回到顶部 ↑') : l('← Back to our games','← 返回工作室游戏')}</a></nav></div></footer></body></html>`});
   }
   const back = `<button type="button" class="back-dog" data-home>← ${l('Back to the dog','回到狗狗身边')}</button>`;
   const dogAlt = l('The studio bulldog, head tilted and tongue out','歪着头、吐着舌头的工作室斗牛犬');
@@ -153,10 +157,10 @@ ${eyes}</span>
 <span class="dog-reply" aria-hidden="true">${l('Arf!','汪！')}</span></button>
 <span class="pet-note" aria-hidden="true">${l('Pet me!','摸摸我！')}</span><span class="pet-combo" aria-hidden="true">${l('Combo','连击')} <b>×2</b></span><span id="pet-status" class="sr-only" role="status"></span></div></div></section>
 <section id="pickleball" class="scene court-scene" inert aria-labelledby="court-head"><div class="stage-inner">
-<div class="scene-copy"><p class="show-label"><i aria-hidden="true"></i>${l('Sports comedy · Demo coming soon','运动喜剧 · 试玩版即将推出')} <b aria-hidden="true">/ 01</b></p>
+<div class="scene-copy"><p class="show-label"><i aria-hidden="true"></i>${l('Sports comedy · Free Windows demo','运动喜剧 · 免费 Windows 试玩版')} <b aria-hidden="true">/ 01</b></p>
 <h2 id="court-head" tabindex="-1">${l('Fair &amp; Square','公平对决')}<small>${l('Pickleball Tournament','匹克球锦标赛')}</small></h2>
 <p class="pitch">${l('Swing a folding chair. Call in the monkeys. Two bounces win the point.','抡起折叠椅，叫来猴子搅局。让球在对方场地弹两次，就得分。')}</p>
-<div class="scene-actions"><a class="show-cta" href="${url('pickleball')}">${l('Game details &amp; reel','游戏详情与实机演示')} ${arrow}</a>${back}</div></div>
+<div class="scene-actions"><a class="show-cta" href="${url('pickleball')}">${l('Game details','游戏详情')} →</a><a class="show-secondary" href="${demoStore}" target="_blank" rel="noopener noreferrer" aria-label="${l('Free Demo (opens in a new tab)','免费试玩版（在新标签页打开）')}">${l('Free Demo','免费试玩版')} ${arrow}</a>${back}</div></div>
 <figure class="screen"><video muted playsinline controls preload="none" poster="media/courtside.webp" src="media/courtside.mp4" aria-label="${l('Fair & Square gameplay preview','公平对决实机演示')}"><track kind="captions" srclang="en" label="English" src="media/reel-en.vtt"><track kind="captions" srclang="zh-CN" label="中文" src="media/reel-zh.vtt"></video><figcaption><span>${l('Gameplay reel','实机演示')}</span><b>00:30</b></figcaption><p class="preview-error" hidden role="status">${l('The reel couldn’t load.','演示视频未能载入。')} <a href="media/courtside.mp4">${l('Open the video file','打开视频文件')}</a></p></figure></div></section>
 <section id="juan" class="scene ink-scene" inert aria-labelledby="ink-head"><div class="stage-inner">
 <div class="scene-copy"><p class="show-label"><i aria-hidden="true"></i>${l('Browser RPG · In Chinese','中文网页游戏 · 水墨轻冒险')} <b aria-hidden="true">/ 02</b></p>
@@ -171,7 +175,23 @@ ${[['pickleball','pickleball','court-thumb',pName,l('01 / Gameplay','01 / 实机
 </div></div></div></div></section>`);
 
   const note = l('Full-game recording · Story, Compete & Dojo exhibition','完整版实机录制 · 故事、竞技与道场表演赛');
-  const sportDescription = l('Watch the gameplay reel for Fair & Square Pickleball Tournament, angGoGo Studio’s sports comedy with folding chairs and sideline monkeys. Windows demo coming soon.','昂狗狗工作室的运动喜剧《公平对决：匹克球锦标赛》：折叠椅当球拍，猴子来捣乱。观看实机演示，免费 Windows 试玩版即将登陆 Microsoft Store。');
+  const sportDescription = l(`Fair & Square is a Windows pickleball comedy with signature shots, rush supers, Story, Compete and local 2P. Try the free demo or get the full game for US$${fullPrice}.`,`《公平对决：匹克球锦标赛》Windows 运动喜剧：招牌连招、冲阵绝招、故事、竞技与本地双人对战。免费试玩，完整版 US$${fullPrice}。`);
+  const sportFeatures = [
+    ['Win the rally, not the brawl','得分靠球，不靠打架','Two bounces on the rival’s side win the point. Lob, drive, smash and counter; monkeys send stones and dodgeballs into the rally. A knockdown alone scores nothing.','让球在对方场地弹两次，才能得分。高吊、平抽、扣杀与反击，外加猴子扔来的石头和躲避球；只撞倒对手可不算得分。'],
+    ['Stories & unlocks','故事与角色解锁','Four main heroes each have an eight-fight story and their own ending. Finish their routes to earn four guest fighters; Compete wins across the roster unlock June and Grandmaster Chonk’s secret stories.','四位主角各有八场故事赛与独立结局。通关解锁四位客串选手，再用八位选手赢下竞技赛，开启 June 与宗师 Chonk 的隐藏故事。'],
+    ['Compete against distinct rivals','竞技与不同风格的对手','Best-of-three matches on Easy, Standard or Hard. An aggressive bear, calculating frog and relentless penguin demand different answers—not just faster swings.','三局两胜，可选简单、标准或困难。猛攻的熊、精于算计的青蛙、步步紧逼的企鹅，各有打法，不能只靠挥拍更快。'],
+    ['Two players, one keyboard','一个键盘，两人对战','Pick fighters together and face a friend in local 2P Versus, with separate keyboard presets. No online multiplayer.','本地双人对战，同屏选人，双方使用独立按键方案。和朋友共用一个键盘，游戏不含在线多人模式。'],
+    ['Learn in the Practice Dojo','练习道场','Seven guided lessons cover movement, shots, signatures, monkeys, supers and scoring. Stay in free practice to work on your timing.','七步教学涵盖移动、击球、招牌技、猴子、绝招与计分。进入自由练习，继续磨合击球和连招时机。'],
+    ['Keep your own sports page','离线记录与赛后报纸','Earn badges, track combos and long rallies, and read the Pickle Press after a match. Records stay on your PC; save a front-page clipping as an image.','收集徽章，记录连招与长回合，赛后登上 Pickle Press 体育报。记录留在本机，还能把报纸头版保存成图片。']
+  ];
+  const sportFighters = [
+    ['growl','Chairman Growl','熊主席','Demo & full game','试玩版与完整版','Chonk stole his lucky cushion. He brought a folding chair to get it back.','Chonk 偷走了他的幸运坐垫，他抄起折叠椅，要一路打进龙宫。','Topspin','Force a high return, then jump into a mega-smash.','逼出高回球，再跃起打出重扣。','Bear Hug Brigade'],
+    ['ribbit','Sir Ribbit','青蛙骑士','Demo & full game','试玩版与完整版','The Monkey Mafia wants rent. The Golden Cup prize money might cover it.','猴子帮催交房租，他盯上了金杯赛的奖金。','Backspin','Pull the rival to the net, then drive behind them after the scoop.','用下旋把对手拉到网前，等对方挑球后平抽身后。','Lily Pad Leapfrog'],
+    ['cluck','Cluck Fortissimo','Cluck Fortissimo','Full game','完整版','Too loud for the Imperial Opera. The court is his new stage; a morning star is his paddle.','因为嗓门太大被皇家歌剧院赶走，如今拿流星锤当球拍，把球场当舞台。','Knuckle','Let the wobbly return bounce, then hit the Encore Cannon.','让摇晃的回球落地，再击出 Encore Cannon。','Chorus Line'],
+    ['honkenstein','Honkenstein','铁锅鹅','Full game','完整版','No golden invitation? He crashes the Cup with a sizzling skillet.','没有收到金色请柬？他端着热锅，直接闯进金杯赛。','Honk Feint','Chase the rival deep, then answer the flustered return with a short Deadpan Dink.','把对手赶到底线，再将慌乱的回球轻吊到网前。','Right of Honk'],
+    ['rita','Rita Raccoon','Rita Raccoon','Full game · Story unlock','完整版 · 故事解锁','Trash-can lid in hand. Finish Chairman Growl’s story to recruit this scrappy guest.','垃圾桶盖就是她的球拍。通关熊主席的故事，解锁这位顽强的客串选手。','Trash Talk','Provoke an Angry Drive, then guard and hit to turn it into Bin It Back.','激怒对手打出 Angry Drive，再防守挥拍，转成 Bin It Back。','Trash Panda Parade'],
+    ['puck','Puck Penguin','Puck Penguin','Full game · Story unlock','完整版 · 故事解锁','A cafeteria tray and relentless pace. Finish Honkenstein’s story to unlock him.','餐盘当球拍，攻势一刻不停。通关铁锅鹅的故事即可解锁。','Lunch Rush','Slide into the setup, then use your signature again on the pop-up for a Tray Slam.','滑入招牌技的起手，等高回球再用一次招牌技，打出 Tray Slam。','Belly Slide Blitz']
+  ];
   shell('pickleball',{
     title:l('Fair & Square Pickleball Tournament - Comedy PC game','公平对决：匹克球锦标赛 - 运动喜剧游戏'),
     description:sportDescription,
@@ -179,15 +199,17 @@ ${[['pickleball','pickleball','court-thumb',pName,l('01 / Gameplay','01 / 实机
     card:'share-pickleball.jpg',
     alt:l('Fair & Square key art: Chairman Growl swings a folding chair at Sir Ribbit','《公平对决》主视觉：熊主席抡起折叠椅，对面是青蛙骑士'),
     schema:self => ({'@graph':[
-      {'@type':'VideoGame',name:'Fair & Square Pickleball Tournament',alternateName:'公平对决：匹克球锦标赛',url:self,description:sportDescription,image:`${ORIGIN}media/share-pickleball.jpg`,genre:['Sports','Comedy'],gamePlatform:'PC',operatingSystem:'Windows',applicationCategory:'GameApplication',inLanguage:'en',author:organization,trailer:{'@id':`${self}#reel`}},
+      {'@type':'VideoGame',name:'Fair & Square Pickleball Tournament',alternateName:'公平对决：匹克球锦标赛',url:self,description:sportDescription,image:`${ORIGIN}media/share-pickleball.jpg`,genre:['Sports','Comedy'],gamePlatform:'PC',operatingSystem:'Windows',applicationCategory:'GameApplication',inLanguage:'en',offers:{'@type':'Offer',price:fullPrice,priceCurrency:'USD',url:fullStore},author:organization,trailer:{'@id':`${self}#reel`}},
       {'@type':'VideoObject','@id':`${self}#reel`,name:l('Fair & Square Pickleball Tournament gameplay reel','《公平对决：匹克球锦标赛》实机演示'),description:l('Thirty seconds of real rallies from Story, Compete and the Dojo exhibition, starring Chairman Growl, Sir Ribbit and Honkenstein.','30 秒实机回合，涵盖故事、竞技与道场表演赛，熊主席、青蛙骑士和铁锅鹅轮番登场。'),thumbnailUrl:`${ORIGIN}media/courtside.webp`,uploadDate:'2026-12-14T12:06:13-08:00',duration:'PT30S',contentUrl:`${ORIGIN}media/courtside.mp4`}
     ]})
   },`
 <section class="sport-head"><div class="wrap sport-grid"><div><a class="crumb" href="${url('home')}#games">← ${games}</a>
 <p class="eyebrow">01 / ${l('Sports comedy','喜剧运动')}</p><h1><img class="title-mark" src="media/fair-square-logo.webp" width="1100" height="624" alt="Fair &amp; Square Pickleball Tournament"${zh ? ' lang="en"' : ''}><small lang="zh-CN">公平对决：匹克球锦标赛</small></h1>
 <p class="lede">${l('Pickleball, played with folding chairs, backspin, and the odd sideline monkey. Take Chairman Growl or Sir Ribbit onto the court; two bounces on the other side win the point.','折叠椅、下旋球，外加场边捣乱的猴子——这也是匹克球。带上熊主席或青蛙骑士上场，让球在对方场地弹两次，就能得分。')}</p>
-${soon}<small class="play-note">${l('Windows x64 · English','Windows x64 · 英文游戏')}</small></div>
+<div class="store-actions">${demo}${purchase}</div><small class="play-note">${l('Microsoft Store · Windows x64 · English','Microsoft Store · Windows x64 · 英文游戏')}</small></div>
 <div class="rivals" aria-hidden="true"><img class="rival-growl" src="media/growl.webp" width="695" height="394" alt=""><img class="rival-ribbit" src="media/ribbit.webp" width="426" height="460" alt=""></div></div></section>
+<section class="wrap sport-section" aria-labelledby="features-title"><div class="section-title"><h2 id="features-title">${l('A court with character.','球场上，个个都有戏。')}</h2><span class="eyebrow">${l('Full-game features','完整版玩法')}</span></div>
+<div class="sport-features">${sportFeatures.map(([title,cnTitle,copy,cnCopy]) => `<article><h3>${l(title,cnTitle)}</h3><p>${l(copy,cnCopy)}</p></article>`).join('')}</div></section>
 <section class="wrap theater" aria-labelledby="reel-title"><div class="section-title"><h2 id="reel-title">${l('Courtside','场边放映室')}</h2><span class="eyebrow">00:30 / 720p</span></div>
 <figure class="player"><video controls playsinline preload="metadata" poster="media/courtside.webp" aria-label="${l('Gameplay reel','实机演示')}" src="media/courtside.mp4">
 <track kind="captions" srclang="en" label="English" src="media/reel-en.vtt"><track kind="captions" srclang="zh-CN" label="中文" src="media/reel-zh.vtt">
@@ -196,39 +218,72 @@ ${soon}<small class="play-note">${l('Windows x64 · English','Windows x64 · 英
 <div class="chapter-grid">${chapters.map(([sec,mode,cnMode,hero,cnHero,img,text,cnText])=>`<article><a class="chapter" href="media/courtside.mp4#t=${sec}" data-seconds="${sec}" aria-label="${l('Play','播放')}: ${l(mode,cnMode)}"><img src="media/${img}.webp" width="1280" height="720" loading="lazy" alt=""><span>▶ ${time(sec)}</span></a>
 <p class="eyebrow">${l(mode,cnMode)}</p><h3>${l(hero,cnHero)}</h3><p>${l(text,cnText)}</p></article>`).join('')}</div>
 <details class="transcript"><summary>${l('Read the full reel transcript','阅读完整解说词')}</summary><ol>${await transcript(l('en','zh'))}</ol></details>
-<div class="demo-info"><div><p class="eyebrow">${l('Windows demo','Windows 试玩版')}</p><h2>${l('Your serve is coming.','很快轮到你发球。')}</h2></div><div><p>${l('Play as Chairman Growl or Sir Ribbit: learn the shots in the Practice Dojo, meet your first Story rival, or face a friend in local 2P Versus on one keyboard. Compete Mode, Honkenstein and the rest of the roster are in the full game.','选熊主席或青蛙骑士：在练习道场学招，在故事模式挑战第一位对手，或和朋友共用一个键盘打本地双人对战。竞技模式、铁锅鹅和其他角色收录在完整版中。')}</p>
-<p>${l('We’ll link the Microsoft Store listing here as soon as it’s live.','上架后，我们会第一时间在这里放上 Microsoft Store 链接。')}</p>${soon}</div></div>
+<section class="sport-section" aria-labelledby="fighters-title"><div class="section-title"><h2 id="fighters-title">${l('Meet the troublemakers.','认识这些搅局高手。')}</h2><span class="eyebrow">${l('Fighters & power moves','选手与绝招')}</span></div>
+<p class="fighter-intro">${l('Signature shots set up a follow-up without spending Power. Fill the Power bar to call your squad onto the court.','招牌技不耗能量，能制造连招机会；蓄满 Power 能量条，就能召来队伍冲阵。')}</p>
+<div class="sport-fighters">${sportFighters.map(([id,name,cnName,availability,cnAvailability,bio,cnBio,signature,effect,cnEffect,superName]) => `<article class="sport-fighter"><img src="media/pickleball-characters/${id}.webp" width="320" height="320" loading="lazy" alt="${l(name,cnName)}"><div><p class="eyebrow">${l(availability,cnAvailability)}</p><h3>${l(name,cnName)}</h3><p>${l(bio,cnBio)}</p><dl><dt>${l('Signature','招牌技')} · <span lang="en">${signature}</span></dt><dd>${l(effect,cnEffect)}</dd><dt>${l('Super','绝招')}</dt><dd lang="en">${superName}</dd></dl></div></article>`).join('')}</div>
+<p class="fighter-more">${l('Maestro Sloth, Dolly Alpaca, June and Grandmaster Chonk bring more tricks to discover in the full game.','完整版还有 Maestro Sloth、Dolly Alpaca、June 与宗师 Chonk，各有招式等你发现。')}</p></section>
+<div class="demo-info"><div><p class="eyebrow">${l('Windows PC · Microsoft Store','Windows PC · Microsoft Store')}</p><h2>${l('Your serve.','轮到你发球。')}</h2></div><div class="edition-grid">
+<article><h3>${l('Free demo','免费试玩版')}</h3><p>${l('Chairman Growl and Sir Ribbit, their first Story encounters, the Practice Dojo and local 2P Versus on one keyboard.','熊主席与青蛙骑士、各自的首场故事赛、练习道场，以及共用一个键盘的本地双人对战。')}</p>${demo}</article>
+<article><h3>${l('Full game','完整版')}</h3><p>${l('Complete main-hero stories, unlockable guests and secret stories, Compete Mode, the Dojo and local 2P Versus.','完整主角故事、可解锁的客串选手与隐藏故事、竞技模式、道场与本地双人对战。')}</p>${purchase}</article></div></div>
 <p class="credit">${l('Reel music: “Game Emulation” by iamoneabe (CC0).','演示配乐：《Game Emulation》，iamoneabe 作曲（CC0）。')}</p></section>`);
 
-  const scrollDescription = l('Juan Zhong Ke is a free ink-wash RPG from angGoGo Studio. Play in your browser with no account; your progress saves on your device. Game in Chinese.','《卷中客》是昂狗狗工作室的免费水墨冒险网页游戏：在画中重开听潮酒馆，寻找六位前客。免注册，进度保存在本机。');
+  const scrollDescription = l('Explore Juan Zhong Ke, a free Chinese ink-wash browser RPG: reopen a tavern, trace six lost travelers, recruit companions and collect characters for battles against the computer in 群英会.','《卷中客》免费水墨冒险网页 RPG：经营听潮酒馆、酿酒迎客，追寻六位前客，结识伙伴、学习本领，收集群英谱人物并在群英会挑战电脑。免注册，本机存档。');
+  const galleryScenes = scenes.filter(([id]) => ['street','ferry','snow'].includes(id));
+  const companions = [
+    ['wenzhou','闻舟','Wen Zhou','近身反击','Close-range counterattacker','不肯交过路钱的行客。嘴上说各走各的，遇见堵路的人却总先停步。','A traveler who refuses to pay road tolls. He talks of going his own way, yet stops first when someone blocks the road.','破势','Po Shi','重击一名敌人，无视防御与防御姿态。','A heavy strike against one enemy that ignores defense and defensive stance.'],
+    ['aling','阿绫','A Ling','远程治疗','Ranged healer','把路费借给别人的乐师，想去春水镇办一场自己的小演出。','A musician who lent her travel money to someone else and dreams of giving a small performance in Springwater Town.','回音','Hui Yin','为一名同伴或护送物恢复生命。','Restores health to a companion or an escort target.'],
+    ['jianggao','江篙','Jiang Gao','近身控速','Close-range tempo support','旧渡口的船家，替一位过河的前客收着哑铃铛，等她报一声「到了」。','A ferryman keeping a silent bell for a former traveler, waiting for word that she has arrived.','点篙','Dian Gao','推进另一名同伴的行动条。','Advances another companion’s action bar.'],
+    ['shique','石阙','Shi Que','山寨馆主 · 近身破阵','Mountain hall master · Frontline attacker','六位前客之一。守得住寨门，却舍不得被人需要；缺口酒碗藏着他的旧事。','One of the six former travelers. He holds the mountain gate but cannot let go of being needed; a chipped wine bowl hints at his past.','开山','Kai Shan','横劈敌方前排；前排倒尽后改打后排。','Sweeps the enemy front row, turning to the back row once the front is down.'],
+    ['lingshuo','凌朔','Ling Shuo','雪关女馆主 · 前排护卫','Snow-pass hall master · Frontline guardian','六位前客之一。车票改签了一次又一次，她仍以「再守一班」拖延离开。','One of the six former travelers. Her ticket has been changed again and again, but “one more watch” still postpones her departure.','护行','Hu Xing','为一名同伴加护盾。','Shields a companion.'],
+    ['baizhu','白术','Bai Zhu','济生堂馆主 · 远程医者','Jisheng Hall master · Ranged medic','六位前客之一。守了两年夜班的白褂郎中，仍在等一个接班的人。','One of the six former travelers. After two years on night duty, this doctor is still waiting for someone to take over.','清创','Qing Chuang','为一人恢复生命，并清除中毒与昏睡。','Heals one ally and removes poison and sleep.']
+  ];
   shell('juan-zhong-ke',{
     title:l('Juan Zhong Ke 卷中客 - Free ink-wash browser RPG','卷中客 - 免费水墨冒险网页游戏'),
     description:scrollDescription,
-    keywords:l(['Juan Zhong Ke','卷中客','ink-wash RPG','free browser game','Chinese RPG'],['卷中客','水墨冒险','国风游戏','免费网页游戏']),
+    keywords:l(['Juan Zhong Ke','卷中客','ink-wash RPG','free browser game','Chinese RPG','群英会','character collection'],['卷中客','水墨冒险','国风游戏','免费网页游戏','群英会','群英谱','角色收集','酒馆经营']),
     card:'share-juan.jpg',
     alt:l('Juan Zhong Ke: a young traveler before an ink-wash mountain landscape','《卷中客》：年轻旅人站在水墨山水前'),
-    schema:self => ({'@type':'VideoGame',name:'卷中客',alternateName:'Juan Zhong Ke',url:self,description:scrollDescription,image:`${ORIGIN}media/share-juan.jpg`,genre:['Role-playing','Adventure'],gamePlatform:'Web browser',applicationCategory:'GameApplication',inLanguage:'zh-Hans',isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'USD',url:address(game)},screenshot:scenes.map(([id]) => `${ORIGIN}media/scenes/${id}.webp`),author:organization})
+    schema:self => ({'@type':'VideoGame',name:'卷中客',alternateName:'Juan Zhong Ke',url:self,description:scrollDescription,image:`${ORIGIN}media/share-juan.jpg`,genre:['Role-playing','Adventure'],gamePlatform:'Web browser',applicationCategory:'GameApplication',inLanguage:'zh-Hans',isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'USD',url:address(game)},screenshot:[...galleryScenes.map(([id]) => `${ORIGIN}media/scenes/${id}.webp`),`${ORIGIN}media/arena-lineup.webp`],author:organization})
   },`
 <section class="scroll-head"><div class="wrap scroll-grid"><div><a class="crumb" href="${url('home')}#games">← ${games}</a>
 <p class="eyebrow">02 / ${l('Ink-wash adventure','水墨轻冒险')}</p><h1><span lang="zh-CN">卷中客</span><small lang="en">Juan Zhong Ke</small></h1>
 <p class="lede">${l('“Another one.” Wake on the banks of a painted river, reopen a tavern, and follow the trail of six travelers who came before you.','「……又来了一个。」在水墨河岸醒来，重开听潮酒馆，沿着前客留下的线索，寻找六位旅人的去向。')}</p>
-${action(game,play)}<small class="play-note">${l('No account · Local saves · Game in Chinese','免注册 · 本机存档 · 中文游戏')}</small></div><img class="traveler" src="${game}art/traveler-f-cut.webp" alt="" width="760" height="1140"></div></section>
-<section class="wrap journal" aria-labelledby="gallery-title"><div class="section-title"><h2 id="gallery-title">${l('Inside the scroll','画卷实景')}</h2><span class="eyebrow">${l('06 in-game captures','六幅实机画面')}</span></div>
+${action(game,play)}<small class="play-note">${l('No account · Local saves · Game in Chinese','免注册 · 本机存档 · 中文游戏')}</small></div><img class="traveler" src="media/traveler-f-cut.webp" alt="" width="760" height="1140"></div></section>
+<div class="wrap journal">
+<nav class="scroll-contents" aria-label="${l('Explore the game','游戏介绍目录')}"><a href="#story">${l('Story','画中故事')}</a><a href="#tavern">${l('Tavern &amp; combat','酒馆与战斗')}</a><a href="#characters">${l('Characters &amp; skills','人物与本领')}</a><a href="#arena">${l('群英会 arena','群英会')}</a><a href="#gallery-title">${l('Scenes','画卷实景')}</a></nav>
+<section class="scroll-chapter" id="story" aria-labelledby="story-title"><p class="eyebrow">${l('A mystery across different years','同一片土地，不同的年月')}</p><h2 id="story-title">${l('Why “another one”?','为何是「又来了一个」？')}</h2>
+<div class="story-columns"><div><p>${l('Beyond River Street, the reed marsh and Springwater Town, the paths cross the same land in different years. Stone marks, an old account sheet and a silent bell trace the travelers who entered before you. Their stories reach Tīngcháo Tavern through its guests.','河街、苇荡、春水镇，连着同一片土地的不同年月。苇石刻痕、亭中旧账纸、旧渡的哑铃铛，留下前客的踪迹；听潮酒馆的来客，把这些往事带到你面前。')}</p></div>
+<div><p>${l('Shi Que, Ling Shuo, Bai Zhu, Wei Jiu, Xing Mu and the Registrar are the six former travelers. Their halls span a mountain courtyard, a snow pass, a clinic, a gambling house, a storytelling tower and a registry. Each holds an old object—and a reason its owner cannot leave the painting.','石阙、凌朔、白术、卫九、醒木、誊录官，是先你入卷的六位前客。山寨石院、寒关雪庭、济生堂、千金坊、听雨楼、誊录司，各藏着一件旧物，也藏着他们迟迟不肯离开画卷的心结。')}</p></div></div></section>
+<section class="scroll-chapter" id="tavern" aria-labelledby="tavern-title"><p class="eyebrow">${l('A place to return to','走远了，也有一盏灯等你')}</p><h2 id="tavern-title">${l('Brew, welcome guests, take to the road.','酿一坛酒，迎一位客，再走一程路。')}</h2>
+<div class="story-columns"><div><h3>${l('Tīngcháo Tavern','听潮酒馆经营')}</h3><p>${l('Hunt in the reeds, gather ingredients and brew wine. Different flavors attract different guests, bringing commissions, rumors and potential companions. Pigeon letters report visits and mature wine; familiar guests can stay to help run the tavern.','苇荡打猎、收集酿材、试酒方。不同风味招来不同客人，带来委托、传闻与结伴的机会。飞鸽传书报来客与熟酒，熟客还能驻店值守。')}</p></div>
+<div><h3>${l('Companions, formations and inherited skills','伙伴布阵与传艺')}</h3><p>${l('Field up to four allies in two rows, with action bars, counters and reserve swaps. Fighting together lets companions pass skills to the hero, who can equip up to three. Personal commissions and favorite wines unlock companion promotions.','四人上阵，前后两排，速度条、反击与候补接阵。并肩作战可向伙伴学艺，主角最多装备三个已学本领；个人委托与心头好酒开启伙伴晋级。')}</p></div></div></section>
+<section class="scroll-chapter" id="characters" aria-labelledby="characters-title"><p class="eyebrow">${l('Characters &amp; skills','人物与本领')}</p><h2 id="characters-title">${l('Every companion has a reason to stay.','各有所念，各有所长。')}</h2>
+<div class="character-list">${companions.map(([id,name,en,role,enRole,bio,enBio,skill,enSkill,effect,enEffect]) => `<article class="character-profile"><img src="media/characters/${id}.webp" width="240" height="320" loading="lazy" alt="${l(`${name}, ${enRole}`,`${name}，${role}`)}"><div><p class="eyebrow">${l(enRole,role)}</p><h3>${zh ? name : `${en} <span lang="zh-CN">${name}</span>`}</h3><p>${l(enBio,bio)}</p><dl><dt>${l('Signature skill','代表本领')} · <span lang="zh-CN">${skill}</span>${zh ? '' : ` / ${enSkill}`}</dt><dd>${l(enEffect,effect)}</dd></dl></div></article>`).join('')}</div>
+<p class="character-more">${l('More travelers, tavern guests and companions await in the scroll.','更多旅人、酒馆过客与伙伴，等你入卷结识。')}</p></section>
+<section class="scroll-chapter arena-story" id="arena" aria-labelledby="arena-title"><p class="eyebrow">${l('Collect characters · Challenge the computer','收集人物 · 挑战电脑')}</p><h2 id="arena-title">${l('群英会: turn acquaintances into an arena roster.','群英会：把一面之缘，排成一场对局。')}</h2>
+<div class="story-columns"><div><h3>${l('Fill the 群英谱 character gallery','从群英谱开始收集')}</h3><p>${l('Conversations, wine and friendly duels earn character cards for 群英谱. Collect 31 to unlock the arena against the computer. Tavern guests can compete without joining your story party; the six former travelers are currently excluded from arena draws.','谈话、请酒、切磋，收集「群英谱」人物卡。达到 31 张，开启群英会，挑战电脑。酒馆过客也能参赛，不必加入冒险队伍；六位前客目前不参加抽签。')}</p></div>
+<div><h3>${l('Twelve characters, three teams, five tiers','十二人，三支队，五重擂台')}</h3><p>${l('Each side draws twelve characters into three teams of four. Your pool is your collection; opposing faces remain hidden until their round. Rearrange teams and rows before play, then win two rounds to climb five tiers toward 群英魁首.','双方各抽十二人，分三队，每队四人、前二后二。我方从已收集人物中抽取，对手逐局揭晓。开打前自由换位，三局两胜，逐擂挑战「群英魁首」。')}</p>
+<p>${l('Play manually or use free automatic combat. Cards use fixed stats, without adventuring levels, the hero or inventory items. Rerolls are available before play; losing lets you rearrange the same roster and retry.','手动下令或免费自动作战。人物使用卡面数值，不带路上等级、主角与行囊。开打前可重抽，落败后可重排原阵再战。')}</p></div></div>
+<figure class="plate arena-capture"><a href="media/arena-lineup.webp" class="scene-link" aria-label="${l('Enlarge · 群英会 team lineup','放大 · 群英会排阵')}"><img src="media/arena-lineup.webp" width="1040" height="700" loading="lazy" alt="${l('群英会 lineup: three teams of four collected characters face the computer’s hidden roster.','群英会排阵：十二位已收集人物分为三队，对面的电脑阵容尚未揭晓。')}"><span aria-hidden="true">⤢</span></a><figcaption>${l('群英会 · Arrange three teams before the first round','群英会 · 三队排阵，开局前自由换位')}</figcaption></figure></section>
+<section class="scroll-chapter" aria-labelledby="gallery-title"><div class="section-title"><h2 id="gallery-title">${l('Inside the scroll','画卷实景')}</h2><span class="eyebrow">${l('Three scenes from the journey','三处行路风景')}</span></div>
 <p class="gallery-help">${l('Open any scene for the full-resolution view.','点开任意画面，即可查看高清原图。')}</p>
-<div class="plates">${scenes.map(([id,en,cn,alt,cnAlt],i)=>`<figure class="plate"><a href="media/scenes/${id}.webp" class="scene-link" aria-label="${l('Enlarge','放大')} · ${l(en,cn)}">
-<img src="media/scenes/${id}-960.webp" srcset="media/scenes/${id}-960.webp 960w, media/scenes/${id}.webp 2560w" sizes="${i===0||i===scenes.length-1?'(min-width: 1440px) 1376px, 95vw':'(max-width: 760px) 95vw, (min-width: 1440px) 666px, 46vw'}" width="2560" height="1440" loading="lazy" alt="${l(alt,cnAlt)}"><span aria-hidden="true">⤢</span></a><figcaption><span>0${i+1}</span> ${l(en,cn)}</figcaption></figure>`).join('')}</div>
-<div class="demo-info"><div><p class="eyebrow">${l('Traveler’s notes','旅人手记')}</p><h2>${l('Your first steps.','从这里入卷。')}</h2></div><div><p>${l('Choose 新的旅程 (New journey), pick a traveler, then 落笔，入卷 (Enter the painting). Walk with A/D or the arrow keys, interact with E, and open the journal with J.','点「新的旅程」，选好旅人，再点「落笔，入卷」。用 A / D 或方向键行走，E 互动，J 查看任务簿。')}</p>
-<p>${l('Progress autosaves in this browser on this device. Choose 继续旅程 (Continue) next time. Clearing site data or closing a private session can erase the save; it does not sync across browsers.','进度自动保存在本设备的当前浏览器。下次选择「继续旅程」即可接着玩。清除网站数据或关闭无痕窗口可能会丢失存档；不同浏览器间不会同步。')}</p>${action(game,play)}</div></div></section>
+<div class="plates">${galleryScenes.map(([id,en,cn,alt,cnAlt],i)=>`<figure class="plate"><a href="media/scenes/${id}.webp" class="scene-link" aria-label="${l('Enlarge','放大')} · ${l(en,cn)}">
+<img src="media/scenes/${id}-960.webp" srcset="media/scenes/${id}-960.webp 960w, media/scenes/${id}.webp 2560w" sizes="(max-width: 760px) 95vw, (min-width: 1440px) 430px, 30vw" width="2560" height="1440" loading="lazy" alt="${l(alt,cnAlt)}"><span aria-hidden="true">⤢</span></a><figcaption><span>0${i+1}</span> ${l(en,cn)}</figcaption></figure>`).join('')}</div></section>
+<div class="demo-info"><div><p class="eyebrow">${l('Traveler’s notes','旅人手记')}</p><h2>${l('Your first steps.','从这里入卷。')}</h2></div><div><p>${l('A/D or arrows to walk · E to interact · J for the journal.','A / D 或方向键行走 · E 互动 · J 任务簿。')}</p>
+<p>${l('Autosaves stay in this browser on this device. Clearing site data or closing a private session can erase them; saves do not sync across browsers.','进度自动保存在本机浏览器，不跨浏览器同步。清除网站数据或关闭无痕窗口可能丢失存档。')}</p>
+<p class="content-source"><a href="https://github.com/sowenzhang/juanzhongke">${l('Game repository','游戏仓库')}</a></p>${action(game,play)}</div></div></div>
+<a class="action floating-play" href="${game}" hidden>${play} ${arrow}</a>
 <dialog class="viewer" aria-labelledby="viewer-label"><header><strong id="viewer-label"></strong><button class="close" type="button">${l('Close','关闭')} ×</button></header><img class="enlarged" alt=""><div class="viewer-nav"><button type="button" data-step="-1">← ${l('Previous','上一幅')}</button><a class="original-file">${l('Open original','打开原图')} ↗</a><button type="button" data-step="1">${l('Next','下一幅')} →</button></div></dialog>`);
   shell('about',{
     title:l('About angGoGo Studio','关于我们'),
-    description:l('About angGoGo Studio. This page is still being written.','关于昂狗狗工作室。这一页正在撰写中。'),
+    description:l('The goal at angGoGo Studio is simple: make people happy and give them something fun to play.','昂狗狗工作室的愿望很简单：让大家开心，有好玩的游戏可以玩。'),
     keywords:l(['angGoGo Studio','昂狗狗工作室','indie game studio'],['昂狗狗工作室','独立游戏工作室','angGoGo Studio'])
   },`
 <section class="about-head"><div class="wrap about-grid"><div><a class="crumb" href="${url('home')}">← ${games}</a>
 <p class="eyebrow">${l('About the studio','关于工作室')}</p><h1>${l('angGoGo Studio','昂狗狗工作室')}<small lang="${zh ? 'en' : 'zh-CN'}">${l('昂狗狗工作室','angGoGo Studio')}</small></h1>
-<p class="lede">${l('This page is still being written. Check back soon.','这一页还在撰写中，敬请期待。')}</p><p class="soon-tag">${l('Coming soon','即将上线')}</p>
-<p class="about-next">${l('Meanwhile, the games are open:','先去玩玩看：')} <a href="${url('pickleball')}">${pName}</a> <span aria-hidden="true">·</span> <a href="${url('juan-zhong-ke')}">${jName}</a></p></div>
+<p class="lede">${l('The goal is simple: make people happy and give them something fun to play.','愿望很简单：让大家开心，有好玩的游戏可以玩。')}</p>
+<p class="about-note">${l('A laugh, a little adventure, or a welcome break. We hope you leave with a smile.','笑一笑，来一场小冒险，或者轻松歇一会儿。希望你玩过之后，能带着笑意离开。')}</p>
+<p class="about-next">${l('Find something fun to play:','找个游戏，开心玩一会儿：')} <a href="${url('pickleball')}">${pName}</a> <span aria-hidden="true">·</span> <a href="${url('juan-zhong-ke')}">${jName}</a></p></div>
 <div class="about-dog"><img src="media/bulldog-eyeless.webp" width="639" height="800" alt="${dogAlt}">${eyes}</div></div></section>`);
   if (!zh) shell('404',{title:'Page not found · 页面不存在',description:'This page doesn’t exist. 页面不存在。'},`
 <section class="about-head"><div class="wrap about-grid"><div><p class="eyebrow">404 · <span lang="zh-CN">页面不存在</span></p>
@@ -239,24 +294,10 @@ ${action(game,play)}<small class="play-note">${l('No account · Local saves · G
 <div class="about-dog"><img src="/media/bulldog-eyeless.webp" width="639" height="800" alt="${dogAlt}">${eyes}</div></div></section>`);
 }
 
-// The game build owns its page. Only the marked block is rewritten and the game's own <title> dropped, so this re-applies after every game build.
-const playFile = `${game}index.html`;
-const gamePage = (await readFile(new URL(playFile,site),'utf8')).replace(/\s*<!-- studio-seo -->[\s\S]*?<!-- \/studio-seo -->/,'').replace(/\s*<title>[\s\S]*?<\/title>/,'');
-const viewport = /<meta name="viewport"[^>]*>/;
-if (!viewport.test(gamePage)) throw new Error(`${playFile} has no viewport meta to anchor the SEO block`);
-const playMeta = {title:'卷中客 · 画中行路 - 免费在线玩',description:'《卷中客》网页版：在浏览器里直接开始的水墨冒险游戏，免注册，进度自动保存在本机。昂狗狗工作室出品。',keywords:['卷中客','卷中客在线玩','水墨冒险','免费网页游戏']};
-pages.push({file:playFile,index:true,held:false,hash:digest(playMeta.title,playMeta.description,gamePage),render:({published,updated}) => gamePage.replace(viewport,tag => `${tag}
-  <!-- studio-seo -->
-${tagManager}
-${[`<title>${escape(playMeta.title)} - 昂狗狗工作室</title><meta name="description" content="${text(playMeta.description)}"><meta name="keywords" content="${text(playMeta.keywords.join(','))}">`,
-  `<link rel="canonical" href="${address(playFile)}">${crawl}`,
-  social({url:address(playFile),title:playMeta.title,description:playMeta.description,card:'share-juan.jpg',alt:'《卷中客》：年轻旅人站在水墨山水前',zh:true}),
-  baidu(address(playFile),playMeta.title,playMeta.description,published,updated)].join('\n')}
-  <!-- /studio-seo -->`)});
-
 // page-dates.json keeps each page's first publication and its last content change (title, description or body), in UTC.
 const datesFile = new URL('page-dates.json',import.meta.url);
 const dates = JSON.parse(await readFile(datesFile,'utf8').catch(() => '{}'));
+delete dates['play/juan-zhong-ke/index.html'];
 const now = new Date().toISOString().replace(/\.\d+Z$/,'Z');
 for (const {file,hash} of pages) {
   const entry = dates[file] ??= {hash:'',published:now,updated:now};

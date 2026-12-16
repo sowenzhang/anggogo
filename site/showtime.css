@@ -27,7 +27,7 @@
 }
 .court,.ink { opacity: 0 }
 .court { background: linear-gradient(90deg,#0d1a15f5,#10211ac9 32%,#10211abd 50%,#10211ac9 68%,#0d1a15f5),#173226 url("media/bamboo-court.webp") 50% 60% / cover no-repeat }
-.ink { background: linear-gradient(90deg,#191514f5,#211c1acc 32%,#211c1ac0 50%,#211c1acc 68%,#191514f5),#2a2523 url("play/juan-zhong-ke/art/title.webp") 50% 45% / cover no-repeat }
+.ink { background: linear-gradient(90deg,#191514f5,#211c1acc 32%,#211c1ac0 50%,#211c1acc 68%,#191514f5),#2a2523 url("media/title.webp") 50% 45% / cover no-repeat }
 [data-scene=pickleball] .court,[data-scene=juan] .ink { opacity: 1 }
 .rays {
   inset: 0 0 16%; opacity: .75; transform-origin: 50% 0; transition: opacity .9s ease;
@@ -244,10 +244,13 @@
 .scene-copy h2 small { display: block; margin-top: 2px; color: var(--apricot); font: 600 clamp(16px,1.4vw,24px)/1.2 var(--display) }
 .ink-scene h2 span { font-family: KaiTi,STKaiti,FangSong,serif; font-weight: 900; letter-spacing: .12em }
 .pitch,.preview-error { max-width: 60ch; color: #f2dccc; font-size: 1rem; line-height: 1.45; text-wrap: pretty }
+.pitch { max-width: none }
 .scene-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px }
 .scene-actions :is(a,button) { display: inline-flex; min-height: 44px; gap: 8px; align-items: center; font: bold .92rem var(--text) }
 .show-cta { padding: 8px 16px; border-radius: 4px; background: var(--apricot); color: var(--ink); text-decoration: none; text-shadow: none; box-shadow: 0 3px 0 #b8693a }
 .show-cta:hover { background: #ffc985 }
+.show-secondary { padding: 8px 16px; border: 1px solid var(--apricot); border-radius: 4px; background: #1a0f1459; color: var(--apricot); text-decoration: none }
+.show-secondary:hover { background: #4a2c2b }
 .play-direct { color: var(--chalk) }
 .back-dog { padding: 0; border: 0; background: none; color: var(--quiet) }
 .scene-actions :is(.play-direct,.back-dog):hover { text-decoration: underline }

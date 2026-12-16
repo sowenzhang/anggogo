@@ -617,6 +617,19 @@ function attachGallery(dialog) {
     dialog.querySelector('.close').focus();
   }));
   dialog.querySelector('.close').addEventListener('click',()=>dialog.close());
+  let pressedOutside = false;
+  const outside = event => {
+    const bounds = dialog.getBoundingClientRect();
+    return event.clientX < bounds.left || event.clientX > bounds.right
+      || event.clientY < bounds.top || event.clientY > bounds.bottom;
+  };
+  dialog.addEventListener('pointerdown',event=>{
+    pressedOutside = event.target === dialog && outside(event);
+  });
+  dialog.addEventListener('click',event=>{
+    if (pressedOutside && event.target === dialog && outside(event)) dialog.close();
+    pressedOutside = false;
+  });
   dialog.addEventListener('close',()=>trigger?.focus({preventScroll:true}));
   for (const button of dialog.querySelectorAll('[data-step]')) {
     button.addEventListener('click',()=>show(current+Number(button.dataset.step)));
@@ -643,6 +656,19 @@ const video = document.querySelector('.player video');
 if (video) attachReel(video);
 const viewer = document.querySelector('.viewer');
 if (viewer) attachGallery(viewer);
+const floatingPlay = document.querySelector('.floating-play');
+const heroPlay = document.querySelector('.scroll-head .action');
+if (floatingPlay && heroPlay) {
+  floatingPlay.hidden = false;
+  const updatePlay = () => {
+    const visible = heroPlay.getBoundingClientRect().bottom <= 0;
+    floatingPlay.classList.toggle('is-visible',visible);
+    floatingPlay.inert = !visible;
+  };
+  updatePlay();
+  window.addEventListener('scroll',updatePlay,{passive:true});
+  window.addEventListener('resize',updatePlay);
+}
 for (const link of document.querySelectorAll('.language a')) {
   link.addEventListener('click',()=>{ link.hash = location.hash; });
 }

@@ -1,11 +1,3 @@
-User-agent: Baiduspider
-Disallow: /about.html
-Disallow: /about-zh.html
-
-User-agent: Baiduspider-render
-Disallow: /about.html
-Disallow: /about-zh.html
-
 User-agent: *
 Allow: /
 

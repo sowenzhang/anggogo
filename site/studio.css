@@ -52,6 +52,8 @@ button,a { -webkit-tap-highlight-color: transparent }
 .brush-title,.scroll-head h1 span { font-family: KaiTi, STKaiti, FangSong, "Songti SC", Georgia, serif; font-weight: 900; color: #292b26 }
 .foot { border-top: 1px solid var(--rule); padding-block: 23px 30px; justify-content: space-between; gap: 16px; flex-wrap: wrap }
 .foot>span { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap }.foot strong { font-style: italic }.foot>span span { font-size: .82rem; color: var(--muted) }
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px }
 .crumb { display: inline-block; margin-bottom: 22px }
 .page-pickleball { color-scheme: light; background: #f2efe3; color: #1f2b24; --rule: #c3c6b1; --panel: #e2e5d3; --court: #2c5e3f }
 :is(.page-pickleball,.page-juan-zhong-ke) .mast { color: var(--cream) }
@@ -65,6 +67,26 @@ button,a { -webkit-tap-highlight-color: transparent }
 .sport-head .lede { max-width: 46ch; font-size: 1.02rem }.sport-head .action { margin-top: 16px }
 .page-pickleball .action { background: var(--court); color: #fffbea; border-color: var(--court); border-bottom-color: #173a25; box-shadow: 3px 3px #bdc2a8 }
 .page-pickleball .action:hover { background: #357150 }
+.store-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px }
+.page-pickleball .store-actions .action { margin-top: 0 }
+.page-pickleball .store-actions .action+.action { background: #fffbeacc; color: var(--court); border: 2px solid var(--court); box-shadow: none }
+.page-pickleball .store-actions .action+.action:hover { background: #e2e5d3 }
+.sport-section { max-width: 1280px; padding-block: 32px }
+.sport-section h3,.edition-grid h3 { font: 600 1.4rem/1.2 var(--display) }
+.sport-features { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px 32px }
+.sport-features article { border-top: 1px solid var(--rule); padding-top: 16px }
+.sport-features p,.sport-fighter p:not(.eyebrow) { margin-top: 10px; line-height: 1.7; text-wrap: pretty }
+.sport-fighters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px 36px; margin-top: 24px }
+.sport-fighter { display: grid; grid-template-columns: 140px minmax(0,1fr); gap: 20px; border-top: 1px solid var(--rule); padding-top: 24px; align-items: start }
+.sport-fighter img { width: 100%; height: 180px; object-fit: contain }
+.sport-fighter .eyebrow { color: var(--court); letter-spacing: .02em; margin-bottom: 8px }
+.sport-fighter dl { margin: 14px 0 0; line-height: 1.6 }
+.sport-fighter dt { color: var(--court); font-weight: bold; margin-top: 10px }
+.sport-fighter dd { margin: 4px 0 0 }
+.fighter-intro { max-width: 75ch }
+.fighter-more { margin-top: 24px; color: var(--court) }
+.edition-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px }
+.edition-grid h3 { margin-bottom: 12px }
 .soon { display: flex; align-items: center; gap: 11px; width: fit-content; max-width: 100%; min-height: 46px; margin-top: 16px; padding: 10px 17px; border: 2px solid var(--court); background: #fffbeacc; color: var(--court); font-weight: 800; line-height: 1.3 }
 .soon::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px #2c5e3f2b }
 .demo-info .soon { margin-top: 6px }
@@ -89,7 +111,7 @@ button,a { -webkit-tap-highlight-color: transparent }
 .demo-info { display: grid; grid-template-columns: .85fr 1.15fr; gap: 25px; padding-block: clamp(28px,4.4vw,66px); border-top: 1px solid var(--rule) }.transcript+.demo-info { border: 0 }
 .demo-info .eyebrow { margin-bottom: 9px }.demo-info p:not(.eyebrow) { max-width: 65ch; margin-bottom: 12px }.demo-info .action { margin-top: 6px }.demo-info code { overflow-wrap: anywhere }.credit { font-size: .8rem; color: var(--muted) }
 .page-juan-zhong-ke { color-scheme: light; background: #f4efe4; color: #292d26; --rule: #b8b2a1 }
-.scroll-head { position: relative; isolation: isolate; background: #e9e3d6 url("play/juan-zhong-ke/art/title.webp") 50% 54% / cover no-repeat; border-bottom: 3px solid #696851 }
+.scroll-head { position: relative; isolation: isolate; background: #e9e3d6 url("media/title.webp") 50% 54% / cover no-repeat; border-bottom: 3px solid #696851 }
 .scroll-head::before { content: ""; position: absolute; inset: 0; z-index:-1; background: linear-gradient(90deg,#f7eddbf5 4%,#f7eddbea 34%,#f7eddb61 65%,transparent) }
 .scroll-grid { position: relative; display: grid; grid-template-columns: 1.25fr 1fr; align-items: end; padding-block: 22px 35px; min-height: 355px }
 .scroll-head h1 { margin: 10px 0 15px; line-height: 1 }.scroll-head h1 span { display: block; font-size: clamp(64px,6vw,96px); letter-spacing: .09em }.scroll-head h1 small { display: block; font: italic 600 clamp(20px,2vw,32px) Georgia,serif; margin-top: 6px }
@@ -100,8 +122,35 @@ button,a { -webkit-tap-highlight-color: transparent }
 .traveler { width: 100%; height: clamp(275px,24vw,365px); object-fit: contain; transform: translateY(22px) }
 .journal { padding-block: 32px 0 }.journal .section-title { margin-bottom: 6px }.journal .section-title h2,.journal .demo-info h2 { font: 700 clamp(32px,3.8vw,60px)/1.07 Georgia, KaiTi, STKaiti, serif; letter-spacing: -.025em }.journal .section-title .eyebrow,.page-juan-zhong-ke .foot>span span { color: #605d50 }
 .gallery-help { margin-bottom: 22px; color: #57574d }
-.plates { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: clamp(18px,2.6vw,42px); row-gap: 24px; margin-bottom: 40px }
-.plate:first-child,.plate:last-child { grid-column: 1/-1 }.scene-link { display:block;position:relative;background:#e1dbcd;cursor:zoom-in }
+.scroll-contents { display: flex; flex-wrap: wrap; gap: 8px 28px; padding-bottom: 24px }
+.scroll-contents a { display: inline-flex; align-items: center; min-height: 44px; color: #76352d; font-weight: bold }
+.scroll-chapter { border-top: 1px solid var(--rule); padding-block: clamp(28px,4vw,56px) }
+.scroll-chapter>h2 { margin: 10px 0 24px; max-width: 30ch; font: 700 clamp(30px,3.4vw,48px)/1.15 Georgia,KaiTi,STKaiti,serif }
+.story-columns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(24px,5vw,72px) }
+.story-columns p,.character-profile p:not(.eyebrow) { margin-top: 12px; max-width: 65ch; line-height: 1.8; text-wrap: pretty }
+.story-columns h3,.character-profile h3 { font: 700 1.4rem/1.3 Georgia,KaiTi,STKaiti,serif }
+.character-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px 40px }
+.character-profile { display: grid; grid-template-columns: 120px minmax(0,1fr); gap: 20px; border-top: 1px solid var(--rule); padding-top: 24px; align-items: start }
+.character-profile img { width: 100%; height: 180px; object-fit: contain; object-position: top }
+.character-profile .eyebrow { color: #76352d; letter-spacing: .02em; margin-bottom: 8px }
+.character-profile h3 span { font-size: .85em }
+.character-profile dl { margin: 16px 0 0; line-height: 1.7 }
+.character-profile dt { color: #76352d; font-weight: bold }
+.character-profile dd { margin: 4px 0 0 }
+.character-more { margin-top: 24px; color: #76352d }
+.arena-story>h2 { max-width: 38ch }
+.arena-capture { max-width: 960px; margin: 28px auto 0 }
+.arena-capture .scene-link img { aspect-ratio: auto }
+.page-juan-zhong-ke .floating-play { position: fixed; right: max(20px,env(safe-area-inset-right)); bottom: max(20px,env(safe-area-inset-bottom)); z-index: 5; max-width: calc(100vw - 40px); min-height: 56px; padding: 14px 24px; background: #ffd05a; color: #292d26; border: 2px solid #76352d; box-shadow: 0 6px 24px #292d2640; font-size: 1.1rem }
+.page-juan-zhong-ke .floating-play:hover { background: #ffe599 }
+.page-juan-zhong-ke .floating-play[hidden] { display: none }
+.page-juan-zhong-ke .floating-play { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 1s linear,visibility 0s linear 1s,background .16s,transform .16s }
+.page-juan-zhong-ke .floating-play.is-visible { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s }
+.page-juan-zhong-ke footer { padding-bottom: calc(92px + env(safe-area-inset-bottom)) }
+body:has(.viewer[open]) .floating-play { visibility: hidden }
+.content-source { font-size: .85rem; color: #57574d }
+.plates { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: clamp(18px,2.6vw,42px); row-gap: 24px; margin-top: 22px }
+.scene-link { display:block;position:relative;background:#e1dbcd;cursor:zoom-in }
 .scene-link img { display: block; width: 100%; height: auto; aspect-ratio: 16/9 }
 .scene-link>span { position:absolute;bottom:8px;right:8px;background:#282c25;color:#fff4db;font-size:1.45rem;line-height:1;padding:5px 8px }
 .plate figcaption { display: flex; gap: 12px; align-items: baseline; margin-top: 9px; font-family: Georgia,KaiTi,serif; font-size: 1.12rem }
@@ -129,6 +178,8 @@ button,a { -webkit-tap-highlight-color: transparent }
 .about-head h1 { margin: 10px 0 16px; font: 600 clamp(44px,5.2vw,80px)/1.02 var(--display) }
 .about-head h1 small { display: block; margin-top: 10px; font: 600 clamp(20px,2vw,30px)/1.2 var(--display); letter-spacing: .04em }
 .about-head .lede { color: #f1dfd0 }
+.page-about .about-head .lede { max-width: none; text-wrap: balance }
+.about-note { margin-top: 18px; color: var(--quiet); line-height: 1.6 }
 .soon-tag { display: inline-flex; margin-top: 18px; padding: 6px 14px; border: 2px dashed; border-radius: 99px; font: bold .78rem/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; rotate: -2deg }
 .about-next { margin-top: 26px; color: var(--quiet) }.about-next a { color: var(--chalk); font-weight: bold }
 .about-dog { position: relative; justify-self: center; width: min(100%,340px); rotate: 4deg; filter: drop-shadow(6px 10px 0 #0d06097a) }
@@ -139,9 +190,17 @@ button,a { -webkit-tap-highlight-color: transparent }
 }
 @media(max-width:760px) {
   .plates { grid-template-columns: 1fr }.plate { grid-column: 1/-1 }
+  .sport-features { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .sport-fighters { grid-template-columns: 1fr }
+  .story-columns,.character-list { grid-template-columns: 1fr }
+  .character-profile { grid-template-columns: 100px minmax(0,1fr); gap: 16px }
+  .character-profile img { height: 150px }
   .chapter-grid { gap: 14px }.chapter-grid p:not(.eyebrow) { font-size: .9rem }
 }
 @media(max-width:630px) {
+  .sport-features,.edition-grid { grid-template-columns: 1fr }
+  .sport-fighter { grid-template-columns: 100px minmax(0,1fr); gap: 16px }
+  .sport-fighter img { height: 140px }
   .wrap { width: 92% }.bar { gap: 8px }.brand { gap: 5px }.brand>span { font-size: 1.3rem }.brand img { width: 30px;height:35px }.bar nav a { font-size: .76rem }.language { padding-left: 6px }.language a { padding: 8px 5px }
   .section-title { margin-bottom: 14px }.section-title .eyebrow { font-size: .62rem }.crumb { margin-bottom: 14px }
   .sport-grid { grid-template-columns: 1fr; min-height: 0; padding-block: 23px 28px }.title-mark { width: min(78%,300px) }
