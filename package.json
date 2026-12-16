@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "node scripts/serve.mjs",
-    "test": "node --test scripts/serve.test.mjs",
+    "test": "node --test scripts/serve.test.mjs scripts/contact.test.mjs",
     "build:pages": "node scripts/build-pages.mjs",
     "build:share": "node scripts/build-share-images.mjs"
   }

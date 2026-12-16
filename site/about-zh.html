@@ -16,7 +16,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="media/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="media/apple-touch-icon.png">
 <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script>
-<script type="application/ld+json">{"@context":"https://ziyuan.baidu.com/contexts/cambrian.jsonld","@id":"https://anggogo.com/about-zh.html","title":"关于我们","description":"昂狗狗工作室的愿望很简单：让大家开心，有好玩的游戏可以玩。","pubDate":"2026-12-15T04:06:13","upDate":"2026-12-15T12:56:32"}</script></head><body class="page-about" id="top">
+<script type="application/ld+json">{"@context":"https://ziyuan.baidu.com/contexts/cambrian.jsonld","@id":"https://anggogo.com/about-zh.html","title":"关于我们","description":"昂狗狗工作室的愿望很简单：让大家开心，有好玩的游戏可以玩。","pubDate":"2026-12-15T04:06:13","upDate":"2026-12-17T03:11:53"}</script></head><body class="page-about" id="top">
 <a class="skip" href="#main">跳到正文</a>
 <header class="mast"><div class="wrap bar"><a class="brand" href="zh.html" aria-label="昂狗狗工作室"><img src="media/brand-house.jpg" width="200" height="250" alt=""><span>angGoGo<small>STUDIO</small></span></a>
 <nav aria-label="工作室导航"><a href="zh.html">游戏</a><a href="about-zh.html" aria-current="page">关于我们</a></nav>
@@ -27,7 +27,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <p class="lede">愿望很简单：让大家开心，有好玩的游戏可以玩。</p>
 <p class="about-note">笑一笑，来一场小冒险，或者轻松歇一会儿。希望你玩过之后，能带着笑意离开。</p>
 <p class="about-next">找个游戏，开心玩一会儿： <a href="pickleball-zh.html">公平对决：匹克球锦标赛</a> <span aria-hidden="true">·</span> <a href="juan-zhong-ke-zh.html">卷中客</a></p></div>
-<div class="about-dog"><img src="media/bulldog-eyeless.webp" width="639" height="800" alt="歪着头、吐着舌头的工作室斗牛犬"><span class="eyes" aria-hidden="true"><span class="eye eye-r"><i class="pupil"></i><b class="lid"></b></span><span class="eye eye-l"><i class="pupil"></i><b class="lid"></b></span></span></div></div></section></main>
+<div class="about-dog"><img src="media/bulldog-eyeless.webp" width="639" height="800" alt="歪着头、吐着舌头的工作室斗牛犬"><span class="eyes" aria-hidden="true"><span class="eye eye-r"><i class="pupil"></i><b class="lid"></b></span><span class="eye eye-l"><i class="pupil"></i><b class="lid"></b></span></span></div></div></section>
+<section class="wrap contact-section" aria-labelledby="contact-title">
+<div><p class="eyebrow">联系我们</p><h2 id="contact-title">给我们留言。</h2>
+<p class="about-note">游戏问题、建议，或其他想说的话？请选择主题，给我们留言。</p></div>
+<form class="contact-form" action="/api/contact" method="post">
+<label for="contact-topic">主题</label>
+<select id="contact-topic" name="topic" required><option value="" selected disabled>请选择主题</option><option value="pickleball">公平对决：匹克球锦标赛</option><option value="juan-zhong-ke">卷中客</option><option value="other">其他主题</option></select>
+<label for="contact-name">称呼</label><input id="contact-name" name="name" autocomplete="name" maxlength="64" required>
+<label for="contact-email">电子邮箱</label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+<label for="contact-message">留言</label><textarea id="contact-message" name="message" rows="6" maxlength="4000" required></textarea>
+<div class="contact-trap" aria-hidden="true"><label for="contact-website">Website</label><input id="contact-website" name="website" tabindex="-1" autocomplete="off"></div>
+<p class="contact-privacy">你的称呼、邮箱和留言将通过 Brevo 发送至我们共用的 NearbyGame 邮箱，以便回复。</p>
+<button class="action" type="submit" disabled>发送留言</button>
+<p class="contact-status" role="status" aria-live="polite" data-sending="发送中…" data-success="谢谢！你的留言已发送。" data-error="留言未能发送，请重试。" data-rate="发送过于频繁，请稍等一分钟后重试。"></p>
+<noscript><p>请启用 JavaScript 后发送留言，或发邮件至 <a href="mailto:hello@nearbygame.com">hello@nearbygame.com</a>.</p></noscript>
+</form></section></main>
 <footer><div class="wrap foot"><span><strong>angGoGo Studio</strong> <span lang="zh-CN">昂狗狗工作室</span></span>
 <nav class="footer-links" aria-label="页脚链接"><a href="https://minibreaks.io/" rel="noreferrer">minibreaks.io</a><a href="https://nearbygame.com/" rel="noreferrer">nearbygame.com</a>
 <a href="zh.html#games">← 返回工作室游戏</a></nav></div></footer></body></html>

@@ -652,6 +652,44 @@ if (stage) {
 }
 const aboutDog = document.querySelector('.about-dog');
 if (aboutDog) attachGaze(aboutDog);
+const contact = document.querySelector('.contact-form');
+if (contact) {
+  const button = contact.querySelector('button[type="submit"]');
+  const status = contact.querySelector('.contact-status');
+  button.disabled = false;
+  contact.addEventListener('submit',async event => {
+    event.preventDefault();
+    if (button.disabled || !contact.reportValidity()) return;
+    button.disabled = true;
+    contact.setAttribute('aria-busy','true');
+    status.textContent = status.dataset.sending;
+    status.dataset.state = 'sending';
+    try {
+      const response = await fetch(contact.action,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(Object.fromEntries(new FormData(contact))),
+        signal:AbortSignal.timeout(20000)
+      });
+      const result = await response.json();
+      if (!response.ok || result.ok !== true) {
+        status.textContent = response.status === 429 ? status.dataset.rate : status.dataset.error;
+        status.dataset.state = 'error';
+      } else {
+        contact.reset();
+        status.textContent = status.dataset.success;
+        status.dataset.state = 'success';
+      }
+    } catch (error) {
+      console.error('Contact submission failed:',error);
+      status.textContent = status.dataset.error;
+      status.dataset.state = 'error';
+    } finally {
+      button.disabled = false;
+      contact.removeAttribute('aria-busy');
+    }
+  });
+}
 const video = document.querySelector('.player video');
 if (video) attachReel(video);
 const viewer = document.querySelector('.viewer');

@@ -284,7 +284,22 @@ ${action(game,play)}<small class="play-note">${l('No account · Local saves · G
 <p class="lede">${l('The goal is simple: make people happy and give them something fun to play.','愿望很简单：让大家开心，有好玩的游戏可以玩。')}</p>
 <p class="about-note">${l('A laugh, a little adventure, or a welcome break. We hope you leave with a smile.','笑一笑，来一场小冒险，或者轻松歇一会儿。希望你玩过之后，能带着笑意离开。')}</p>
 <p class="about-next">${l('Find something fun to play:','找个游戏，开心玩一会儿：')} <a href="${url('pickleball')}">${pName}</a> <span aria-hidden="true">·</span> <a href="${url('juan-zhong-ke')}">${jName}</a></p></div>
-<div class="about-dog"><img src="media/bulldog-eyeless.webp" width="639" height="800" alt="${dogAlt}">${eyes}</div></div></section>`);
+<div class="about-dog"><img src="media/bulldog-eyeless.webp" width="639" height="800" alt="${dogAlt}">${eyes}</div></div></section>
+<section class="wrap contact-section" aria-labelledby="contact-title">
+<div><p class="eyebrow">${l('Get in touch','联系我们')}</p><h2 id="contact-title">${l('Send us a note.','给我们留言。')}</h2>
+<p class="about-note">${l('Questions, feedback or something else? Choose a topic and tell us what’s on your mind.','游戏问题、建议，或其他想说的话？请选择主题，给我们留言。')}</p></div>
+<form class="contact-form" action="/api/contact" method="post">
+<label for="contact-topic">${l('Topic','主题')}</label>
+<select id="contact-topic" name="topic" required><option value="" selected disabled>${l('Choose a topic','请选择主题')}</option><option value="pickleball">${pName}</option><option value="juan-zhong-ke">${jName}</option><option value="other">${l('Other Topic','其他主题')}</option></select>
+<label for="contact-name">${l('Name','称呼')}</label><input id="contact-name" name="name" autocomplete="name" maxlength="64" required>
+<label for="contact-email">${l('Email','电子邮箱')}</label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+<label for="contact-message">${l('Message','留言')}</label><textarea id="contact-message" name="message" rows="6" maxlength="4000" required></textarea>
+<div class="contact-trap" aria-hidden="true"><label for="contact-website">Website</label><input id="contact-website" name="website" tabindex="-1" autocomplete="off"></div>
+<p class="contact-privacy">${l('Your name, email and message are sent via Brevo to our shared NearbyGame inbox so we can reply.','你的称呼、邮箱和留言将通过 Brevo 发送至我们共用的 NearbyGame 邮箱，以便回复。')}</p>
+<button class="action" type="submit" disabled>${l('Send message','发送留言')}</button>
+<p class="contact-status" role="status" aria-live="polite" data-sending="${l('Sending…','发送中…')}" data-success="${l('Thanks! Your message has been sent.','谢谢！你的留言已发送。')}" data-error="${l('Your message could not be sent. Please try again.','留言未能发送，请重试。')}" data-rate="${l('Too many messages. Please wait a minute and try again.','发送过于频繁，请稍等一分钟后重试。')}"></p>
+<noscript><p>${l('Please enable JavaScript to send a message, or email','请启用 JavaScript 后发送留言，或发邮件至')} <a href="mailto:hello@nearbygame.com">hello@nearbygame.com</a>.</p></noscript>
+</form></section>`);
   if (!zh) shell('404',{title:'Page not found · 页面不存在',description:'This page doesn’t exist. 页面不存在。'},`
 <section class="about-head"><div class="wrap about-grid"><div><p class="eyebrow">404 · <span lang="zh-CN">页面不存在</span></p>
 <h1>Page not found<small lang="zh-CN">这一页走丢了</small></h1>

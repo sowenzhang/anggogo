@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import { dirname, extname, isAbsolute, relative, resolve } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
+import { createContactHandler } from './contact.mjs';
 
 const studio = dirname(dirname(fileURLToPath(import.meta.url)));
 const gameRoute = '/juanzhongke';
@@ -26,9 +27,14 @@ const inside = (root, file) => {
 export function createStudioServer({
   siteDirectory = resolve(studio, 'site'),
   gameDirectory = resolve(process.env.JUANZHONGKE_DIST ?? resolve(studio, '..', 'juanzhongke', 'dist')),
+  contactHandler = createContactHandler(),
 } = {}) {
   return createServer(async (request, response) => {
     try {
+      if (new URL(request.url, 'http://localhost').pathname === '/api/contact') {
+        await contactHandler(request, response);
+        return;
+      }
       if (request.method !== 'GET' && request.method !== 'HEAD') {
         response.writeHead(405, { Allow: 'GET, HEAD' }).end();
         return;
