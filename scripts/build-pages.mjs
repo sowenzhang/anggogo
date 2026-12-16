@@ -8,6 +8,11 @@ const ORIGIN = 'https://anggogo.com/';
 const ABOUT_READY = false;
 // Optional ownership checks: paste a code from Google Search Console or 百度搜索资源平台 to add its meta tag to the English home page.
 const VERIFY = { 'google-site-verification': '', 'baidu-site-verification': '' };
+const tagManager = `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MCJ6MBZF');</script>`;
 const game = 'play/juan-zhong-ke/';
 const scenes = [
   ['street', 'The lights of Tīngcháo Tavern', '听潮酒馆，灯火初上', 'Outside the tiled tavern on River Street.', '河街上，旅人站在听潮酒馆门前。'],
@@ -107,6 +112,7 @@ for (const zh of [false,true]) {
     ].filter(Boolean).join('\n');
     pages.push({file,index,held,hash:digest(title,description,content),render:stamp => `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+${tagManager}
 ${head(stamp)}</head><body class="page-${id}" id="top">
 <a class="skip" href="#main">${l('Skip to content','跳到正文')}</a>
 <header class="mast"><div class="wrap bar"><a class="brand" href="${go('home')}" aria-label="${studio}"><img src="${root}media/brand-${dark(id) ? 'house' : 'night'}.jpg" width="200" height="250" alt=""><span>angGoGo<small>STUDIO</small></span></a>
@@ -241,6 +247,7 @@ if (!viewport.test(gamePage)) throw new Error(`${playFile} has no viewport meta 
 const playMeta = {title:'卷中客 · 画中行路 - 免费在线玩',description:'《卷中客》网页版：在浏览器里直接开始的水墨冒险游戏，免注册，进度自动保存在本机。昂狗狗工作室出品。',keywords:['卷中客','卷中客在线玩','水墨冒险','免费网页游戏']};
 pages.push({file:playFile,index:true,held:false,hash:digest(playMeta.title,playMeta.description,gamePage),render:({published,updated}) => gamePage.replace(viewport,tag => `${tag}
   <!-- studio-seo -->
+${tagManager}
 ${[`<title>${escape(playMeta.title)} - 昂狗狗工作室</title><meta name="description" content="${text(playMeta.description)}"><meta name="keywords" content="${text(playMeta.keywords.join(','))}">`,
   `<link rel="canonical" href="${address(playFile)}">${crawl}`,
   social({url:address(playFile),title:playMeta.title,description:playMeta.description,card:'share-juan.jpg',alt:'《卷中客》：年轻旅人站在水墨山水前',zh:true}),

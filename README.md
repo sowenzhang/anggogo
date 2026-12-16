@@ -8,6 +8,8 @@ Run `npm start` from this repository (Python 3 on PATH), then open **http://127.
 
 To publish, serve the contents of `site/` together from one static HTTP(S) location. No API, login, build server, or external media host is required. Keep the same scheme, hostname and port across releases: browser game saves belong to that origin. Clearing site data removes those saves.
 
+The pages load Google Tag Manager container `GTM-MCJ6MBZF`. To collect Google Analytics data, configure and publish a Google Analytics tag in that container. Tag Manager requires a connection to Google and is not needed for the site to function.
+
 ## Updating the site
 
 - **Pages:** edit `scripts/build-pages.mjs`, then run `npm run build:pages`. Both homepages open with the bulldog in a pointer-lit spotlight on a palace stage, scene navigation on the left, and two game thumbnails on the right (below the stage on phones). Choose either game to bring its thumbnail into the center and preview the muted pickleball reel or the RPG's River Street scene. Each links to its dedicated page; the RPG can also be played directly. Language switching keeps the selected scene. With reduced motion, scenes switch immediately and the reel waits for Play. Without JavaScript, the thumbnails link directly to the game pages. The About pages (`about.html`, `about-zh.html`) are placeholders until the studio story is ready.
@@ -22,7 +24,7 @@ The generated studio mascot is `site/media/bulldog.webp`. If it changes, update 
 
 ## Search and sharing
 
-`npm run build:pages` writes the search metadata for Google and Baidu along with the pages: titles, descriptions, absolute canonical URLs, `en`/`zh-Hans`/`x-default` hreflang pairs, Open Graph cards, schema.org and Baidu JSON-LD, `site/sitemap.xml`, `site/robots.txt` and the bilingual `site/404.html`. It also places the same tags in the RPG's `site/play/juan-zhong-ke/index.html` between `<!-- studio-seo -->` markers. Settings at the top of `scripts/build-pages.mjs`:
+`npm run build:pages` writes the search metadata for Google and Baidu along with the pages: titles, descriptions, absolute canonical URLs, `en`/`zh-Hans`/`x-default` hreflang pairs, Open Graph cards, schema.org and Baidu JSON-LD, `site/sitemap.xml`, `site/robots.txt` and the bilingual `site/404.html`. It also places the same tags and the Tag Manager script in the RPG's `site/play/juan-zhong-ke/index.html` between `<!-- studio-seo -->` markers. Settings at the top of `scripts/build-pages.mjs`:
 
 - **`ORIGIN`** is the public address (`https://anggogo.com/`). Canonical, sitemap and share-card URLs derive from it, so change it if the site moves to another hostname.
 - **`ABOUT_READY`** keeps the About placeholders out of search. While it is `false`, they carry `noindex`, stay out of the sitemap, and `robots.txt` disallows them for Baiduspider, which does not honor `noindex`. Set it to `true` once the About pages are written.
