@@ -6,7 +6,13 @@ The studio pages load Google Tag Manager container `GTM-MCJ6MBZF`. To collect Go
 
 ## Preview
 
-Build the game in the neighboring `juanzhongke` repository with `npm run build`, then run `npm start` here (Node.js on PATH) and open **http://127.0.0.1:4173/**. English is at `index.html`; Simplified Chinese is at `zh.html`. `/juanzhongke/` serves the neighboring repo's `dist/` directly. For another location, set `JUANZHONGKE_DIST` to its absolute build directory. The old `/play/juan-zhong-ke/` URLs redirect to the new route, including asset paths and query strings.
+From the repository root, run (Python 3 required):
+
+```sh
+python -m http.server 4173 --bind 127.0.0.1 --directory site
+```
+
+Open **http://127.0.0.1:4173/**. English is at `index.html`; Simplified Chinese is at `zh.html`. Press Ctrl+C to stop the server. This previews the studio site only; the separately hosted game and its redirects are not available.
 
 Keep the same scheme, hostname and port across releases: browser game saves belong to that origin. Changing only the route does not change that origin. Clearing site data removes those saves.
 
