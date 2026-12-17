@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const site = new URL('../site/', import.meta.url);
 // Public address of the site. Canonical links, hreflang, social cards, structured data, robots.txt and the sitemap all derive from it.
@@ -31,9 +31,12 @@ const chapters = [
   [21, 'Dojo exhibition', '道场表演赛', 'Honkenstein', '铁锅鹅', 'rally-dojo', 'Spend a full Power bar to call the flock. A knockdown alone doesn’t score.', '蓄满能量，召来鹅群助阵。只撞倒对手可不算得分。']
 ];
 const arrow = '<span class="arr" aria-hidden="true">↗</span>';
-const filename = (id, zh) => id === 'home' ? (zh ? 'zh.html' : 'index.html') : `${id}${zh ? '-zh' : ''}.html`;
+const guide = 'juanzhongke-guide';
+const offline = 'juanzhongke-offline';
+const isJuanArticle = id => id === guide || id === offline;
+const filename = (id, zh) => isJuanArticle(id) ? `${id}/index.html` : id === 'home' ? (zh ? 'zh.html' : 'index.html') : `${id}${zh ? '-zh' : ''}.html`;
 // Links to the English home page use its directory URL, which is also its canonical address.
-const href = (id, zh, root = '') => id === 'home' && !zh ? root || './' : root + filename(id, zh);
+const href = (id, zh, root = '') => isJuanArticle(id) ? `/${id}/` : id === 'home' && !zh ? root || './' : root + filename(id, zh);
 const address = file => ORIGIN + file.replace(/(^|\/)index\.html$/, '$1');
 const time = sec => `00:${String(sec).padStart(2,'0')}`;
 const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -47,11 +50,11 @@ const baidu = (url, title, description, published, updated) => ld({
   '@context': 'https://ziyuan.baidu.com/contexts/cambrian.jsonld', '@id': url, title,
   ...([...description].length <= 120 && { description }), pubDate: beijing(published), upDate: beijing(updated)
 });
-const social = ({ url, title, description, card, alt, zh }) => [
+const social = ({ url, title, description, card, alt, zh, article }) => [
   `<meta property="og:type" content="website"><meta property="og:site_name" content="${zh ? '昂狗狗工作室' : 'angGoGo Studio'}">`,
   `<meta property="og:title" content="${text(title)}"><meta property="og:description" content="${text(description)}"><meta property="og:url" content="${url}">`,
   `<meta property="og:image" content="${ORIGIN}media/${card}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${text(alt)}">`,
-  `<meta property="og:locale" content="${zh ? 'zh_CN' : 'en_US'}"><meta property="og:locale:alternate" content="${zh ? 'en_US' : 'zh_CN'}"><meta name="twitter:card" content="summary_large_image">`
+  `<meta property="og:locale" content="${zh ? 'zh_CN' : 'en_US'}">${article ? '' : `<meta property="og:locale:alternate" content="${zh ? 'en_US' : 'zh_CN'}">`}<meta name="twitter:card" content="summary_large_image">`
 ].join('\n');
 // Baidu conventions: declare the responsive layout for every device and ask proxies not to transcode the page.
 const crawl = '<meta name="applicable-device" content="pc,mobile"><meta http-equiv="Cache-Control" content="no-transform">';
@@ -91,22 +94,22 @@ for (const zh of [false,true]) {
   const purchase = action(fullStore,l(`Buy full game · US$${fullPrice}`,`购买完整版 · US$${fullPrice}`));
   const dark = id => id === 'home' || id === 'about' || id === '404';
   const studioCard = l('The angGoGo Studio bulldog, head tilted and tongue out','昂狗狗工作室的斗牛犬，歪着头吐着舌头');
-  function shell(id,{title,description,keywords = [],card = 'share-studio.jpg',alt = studioCard,schema},content) {
+  function shell(id,{title,description,searchTitle,searchDescription = description,keywords = [],card = 'share-studio.jpg',alt = studioCard,schema},content) {
     const file = filename(id,zh);
-    // The 404 page is served at any path, so its links start from the site root.
-    const root = id === '404' ? '/' : '';
+    const article = isJuanArticle(id);
+    const root = id === '404' || article ? '/' : '';
     const go = target => href(target,zh,root);
     const held = id === 'about' && !ABOUT_READY;
     const index = id !== '404' && !held;
     const self = address(file);
-    const full = title.includes(studio) ? title : `${title} - ${studio}`;
+    const full = searchTitle ?? (title.includes(studio) ? title : `${title} - ${studio}`);
     const head = ({published,updated,latest}) => [
-      `<title>${escape(full)}</title><meta name="description" content="${text(description)}">`,
+      `<title>${escape(full)}</title><meta name="description" content="${text(searchDescription)}">`,
       index ? `<meta name="keywords" content="${text(keywords.join(','))}">` : '<meta name="robots" content="noindex">',
       `<meta name="theme-color" content="${dark(id) ? '#1a0f14' : '#171622'}">${crawl}`,
       id === 'home' && !zh && Object.entries(VERIFY).filter(([,code]) => code).map(([name,code]) => `<meta name="${name}" content="${text(code)}">`).join(''),
-      index && `<link rel="canonical" href="${self}">${[false,true].map(c => `<link rel="alternate" hreflang="${c ? 'zh-Hans' : 'en'}" href="${address(filename(id,c))}">`).join('')}<link rel="alternate" hreflang="x-default" href="${address(filename(id,false))}">`,
-      id !== '404' && social({url:self,title,description,card,alt,zh}),
+      index && `<link rel="canonical" href="${self}">${article ? '' : [false,true].map(c => `<link rel="alternate" hreflang="${c ? 'zh-Hans' : 'en'}" href="${address(filename(id,c))}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${address(filename(id,false))}">`}`,
+      id !== '404' && social({url:self,title,description,card,alt,zh,article}),
       `<link rel="icon" href="${root}favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="${root}media/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="${root}media/apple-touch-icon.png">`,
       `<link rel="preload" href="${root}fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>`,
       `<link rel="stylesheet" href="${root}studio.css">${id === 'home' ? '<link rel="stylesheet" href="showtime.css">' : ''}<script defer src="${root}studio.js"></script>`,
@@ -116,11 +119,11 @@ for (const zh of [false,true]) {
     pages.push({file,index,held,hash:digest(title,description,content),render:stamp => `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 ${tagManager}
-${head(stamp)}</head><body class="page-${id}" id="top">
+${head(stamp)}</head><body class="${article ? 'page-juan-zhong-ke page-juan-article' : `page-${id}`}" id="top">
 <a class="skip" href="#main">${l('Skip to content','跳到正文')}</a>
 <header class="mast"><div class="wrap bar"><a class="brand" href="${go('home')}" aria-label="${studio}"><img src="${root}media/brand-${dark(id) ? 'house' : 'night'}.jpg" width="200" height="250" alt=""><span>angGoGo<small>STUDIO</small></span></a>
 ${id === 'home' ? `<span class="house-sign">${l('Independent game studio','独立游戏工作室')}</span>` : ''}<nav aria-label="${l('Studio navigation','工作室导航')}"><a href="${go('home')}"${id === 'home' ? ' aria-current="page"' : ''}>${l('Games','游戏')}</a><a href="${go('about')}"${id === 'about' ? ' aria-current="page"' : ''}>${l('About','关于我们')}</a></nav>
-<div class="language" role="group" aria-label="${l('Language','页面语言')}">${[false,true].map(c=>`<a href="${href(id === '404' ? 'home' : id,c,root)}" lang="${c?'zh-CN':'en'}" hreflang="${c?'zh-Hans':'en'}"${id !== '404' && c===zh?' aria-current="page"':''}>${c?'中文':'EN'}</a>`).join('')}</div>
+${article ? '' : `<div class="language" role="group" aria-label="${l('Language','页面语言')}">${[false,true].map(c=>`<a href="${href(id === '404' ? 'home' : id,c,root)}" lang="${c?'zh-CN':'en'}" hreflang="${c?'zh-Hans':'en'}"${id !== '404' && c===zh?' aria-current="page"':''}>${c?'中文':'EN'}</a>`).join('')}</div>`}
 </div></header><main id="main">${content}</main>
 <footer><div class="wrap foot"><span><strong>angGoGo Studio</strong> <span lang="zh-CN">昂狗狗工作室</span></span>
 <nav class="footer-links" aria-label="${l('Footer links','页脚链接')}"><a href="https://minibreaks.io/" rel="noreferrer">minibreaks.io</a><a href="https://nearbygame.com/" rel="noreferrer">nearbygame.com</a>
@@ -240,7 +243,9 @@ ${[['pickleball','pickleball','court-thumb',pName,l('01 / Gameplay','01 / 实机
   shell('juan-zhong-ke',{
     title:l('Juan Zhong Ke 卷中客 - Free ink-wash browser RPG','卷中客 - 免费水墨冒险网页游戏'),
     description:scrollDescription,
-    keywords:l(['Juan Zhong Ke','卷中客','ink-wash RPG','free browser game','Chinese RPG','群英会','character collection'],['卷中客','水墨冒险','国风游戏','免费网页游戏','群英会','群英谱','角色收集','酒馆经营']),
+    searchTitle:l('Juan Zhong Ke – Free Chinese Ink-Wash RPG & Tavern Adventure','卷中客｜免费国风水墨RPG，经营酒馆、结识江湖伙伴'),
+    searchDescription:l(scrollDescription,'误入一幅水墨长卷，接手一家神秘酒馆。酿酒迎客、招募伙伴、探索江湖，揭开六位前客的秘密。免费中文单机网页游戏，无需下载，无需注册，打开浏览器即可游玩。'),
+    keywords:l(['Juan Zhong Ke',' Find something immediately playable ','ink-wash RPG','martial arts games',' free browser game','Chinese RPG','Discover Chinese indie games','character collection',' Avoid installation'],['卷中客','水墨冒险','国风游戏','免费网页游戏','群英会','群英谱','角色收集','酒馆经营','免费单机网页游戏','免费武侠网页游戏','水墨风独立RPG']),
     card:'share-juan.jpg',
     alt:l('Juan Zhong Ke: a young traveler before an ink-wash mountain landscape','《卷中客》：年轻旅人站在水墨山水前'),
     schema:self => ({'@type':'VideoGame',name:'卷中客',alternateName:'Juan Zhong Ke',url:self,description:scrollDescription,image:`${ORIGIN}media/share-juan.jpg`,genre:['Role-playing','Adventure'],gamePlatform:'Web browser',applicationCategory:'GameApplication',inLanguage:'zh-Hans',isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'USD',url:address(game)},screenshot:[...galleryScenes.map(([id]) => `${ORIGIN}media/scenes/${id}.webp`),`${ORIGIN}media/arena-lineup.webp`],author:organization})
@@ -271,9 +276,77 @@ ${action(game,play)}<small class="play-note">${l('No account · Local saves · G
 <img src="media/scenes/${id}-960.webp" srcset="media/scenes/${id}-960.webp 960w, media/scenes/${id}.webp 2560w" sizes="(max-width: 760px) 95vw, (min-width: 1440px) 430px, 30vw" width="2560" height="1440" loading="lazy" alt="${l(alt,cnAlt)}"><span aria-hidden="true">⤢</span></a><figcaption><span>0${i+1}</span> ${l(en,cn)}</figcaption></figure>`).join('')}</div></section>
 <div class="demo-info"><div><p class="eyebrow">${l('Traveler’s notes','旅人手记')}</p><h2>${l('Your first steps.','从这里入卷。')}</h2></div><div><p>${l('A/D or arrows to walk · E to interact · J for the journal.','A / D 或方向键行走 · E 互动 · J 任务簿。')}</p>
 <p>${l('Autosaves stay in this browser on this device. Clearing site data or closing a private session can erase them; saves do not sync across browsers.','进度自动保存在本机浏览器，不跨浏览器同步。清除网站数据或关闭无痕窗口可能丢失存档。')}</p>
-<p class="content-source"><a href="https://github.com/sowenzhang/juanzhongke">${l('Game repository','游戏仓库')}</a></p>${action(game,play)}</div></div></div>
+${zh ? `<nav class="scroll-contents" aria-label="卷中客攻略"><a href="${href(guide,zh)}">新手攻略：开店、打猎与土地公</a><a href="${href(offline,zh)}">如何安装并离线游玩</a></nav>` : ''}${action(game,play)}</div></div></div>
 <a class="action floating-play" href="${game}" hidden>${play} ${arrow}</a>
 <dialog class="viewer" aria-labelledby="viewer-label"><header><strong id="viewer-label"></strong><button class="close" type="button">${l('Close','关闭')} ×</button></header><img class="enlarged" alt=""><div class="viewer-nav"><button type="button" data-step="-1">← ${l('Previous','上一幅')}</button><a class="original-file">${l('Open original','打开原图')} ↗</a><button type="button" data-step="1">${l('Next','下一幅')} →</button></div></dialog>`);
+  if (zh) {
+    const gameLink = `/${game}`;
+    const guideTitle = '卷中客新手攻略：第一次进入画卷该做什么？';
+    const offlineTitle = '如何安装卷中客并离线游玩？';
+    const article = (id, title, description, sections, other, otherTitle) => shell(id,{
+      title,description,card:'share-juan.jpg',alt:'《卷中客》：年轻旅人站在水墨山水前',
+      schema:self => ({'@type':'Article',headline:title,description,inLanguage:'zh-Hans',mainEntityOfPage:self,image:`${ORIGIN}media/share-juan.jpg`,author:organization})
+    },`
+<section class="scroll-head"><div class="wrap article-head"><a class="crumb" href="/${url('juan-zhong-ke')}">← 卷中客游戏介绍</a>
+<p class="eyebrow">卷中客 / 旅人手记</p><h1>${title}</h1><p class="lede">${description}</p>${action(gameLink,play)}</div></section>
+<article class="wrap journal article-journal">
+<nav class="scroll-contents" aria-label="本文目录">${sections.map(([key,heading])=>`<a href="#${key}">${heading}</a>`).join('')}</nav>
+${sections.map(([key,heading,body])=>`<section class="scroll-chapter" id="${key}"><h2>${heading}</h2>${body}</section>`).join('\n')}
+<nav class="scroll-contents" aria-label="继续阅读"><a href="${href(other,zh)}">${otherTitle}<span class="article-link-tail">&nbsp;→</span></a></nav></article>`);
+    const shot = (name,caption,alt) => {
+      const src = `/media/juanzhongke-guide/${name}.webp`;
+      return `<figure class="plate article-shot"><a href="${src}" class="scene-link" target="_blank" rel="noopener noreferrer" aria-label="新标签页查看原图：${caption}"><img src="${src}" width="1280" height="720" loading="lazy" alt="${alt}"><span aria-hidden="true">⤢</span></a><figcaption>${caption}</figcaption></figure>`;
+    };
+    article(guide, guideTitle, '从河岸醒来到听潮酒馆开张：跟着实机截图走完开局，找到苇荡猎场，再了解怎样请土地公同行。', [
+      ['start','01 / 落笔入卷',`<ol>
+<li>打开<a href="${gameLink}">卷中客</a>：已有存档选「继续旅程」；新开局点「新的旅程」，选男主或女主、确认名字后点「落笔，入卷」（开场影片可跳过）。${shot('start','选好旅人和名字，点「落笔，入卷」。','身份选择画面显示男主、女主、旅人姓名和落笔入卷按钮。')}</li>
+<li>在河岸醒来后向右走，听完土地公的开场对白。<p class="article-controls"><strong>操作：</strong>电脑按 <kbd>A</kbd> / <kbd>D</kbd> 或方向键行走、按住 <kbd>Shift</kbd> 奔跑、按 <kbd>E</kbd> 互动；触屏按住「向左」或「向右」行走，点互动提示。</p></li>
+</ol>`],
+      ['road','02 / 和闻舟拆路障',`<ol>
+<li>沿河岸向东（画面右侧）到桥边，与「桥边的行客」说话，选「一起拆了路障」，闻舟就会加入。</li>
+<li>继续向右，互动「拆路障」，在布阵画面点「开战」。第一战没有自动作战：等己方速度条满，选普攻或可用本领，再点敌人；先集中打倒一名敌人。打赢后听完对白，闻舟会送一张自动作战符。${shot('road-battle','第一战无自动作战；选「普攻」或本领，再点敌人。','拆路障战斗中，旅人和闻舟在场，画面显示可选战斗指令。')}</li>
+<li>继续向东，到「向东过桥 · 听潮河街」时互动进入河街。</li>
+</ol>`],
+      ['tavern','03 / 送回补给，让酒馆开张',`<ol>
+<li>刚进河街往右走，听完酒馆门前的对白。门上挂着「歇业」；往右几步找柳掌柜，选「接下委托：去苇荡护送补给」。${shot('commission','先找柳掌柜接委托：「接下委托：去苇荡护送补给」。','柳掌柜的对话选项里有接下委托：去苇荡护送补给。')}</li>
+<li>走到河街东口，互动「去苇荡」。进苇荡继续往右，找到「护送补给」并开战。打倒敌人或撑到接应船靠岸即可。想专心看战况，也可以用上一战送的符开启「自动」。</li>
+<li>战斗结束后向左走，从西口「回听潮河街交差」，再找柳掌柜。交差后酒馆就会开张，不用另按开店按钮。朝掌柜左边走几步，互动「听潮酒馆 · 进门到柜台」确认已经能进店。</li>
+</ol>`],
+      ['hunt','04 / 找到苇荡猎场',`<p>酒馆开张后就能去打猎，不必先请到土地公：</p><ol>
+<li>从河街东口进苇荡，往右走一小段，互动「晃动的苇草 · 打猎」。</li>
+      <li>菜单里的「亲自出猎」已经可以选；暂时不打就点「暂不出猎」。不必先打一场猎战。${shot('hunting','选「亲自出猎」即可开始；扫荡要先满足额外条件。','苇荡猎场菜单提供亲自出猎、用符扫荡和暂不出猎。')}</li>
+<li>「用符扫荡」另有条件：亲自出猎获胜三场、达到三级，并消耗符。</li>
+</ol>
+      `],
+      ['earth-god','后续 / 请土地公同行',`<p>想解锁快速传送「穿」，可接着请土地公同行（需再打赢商站收路使）。</p><ol>
+<li>开店交差后，可先与河街上「弹琴的姑娘」交谈，邀请会疗伤的阿绫加入；这是可选助力，不是招募土地公的条件。</li>
+<li>穿过苇荡，从东口「去商站」，继续往右找「商站 · 收路使」。他身边还有人时受伤减半，先打守卫与弩手（后排弩手可用远程攻击），三人都倒下才算赢，并拿到纸路契。</li>
+<li>不用登船。向西沿「回苇荡 → 回听潮河街 → 回河岸」原路返回，走近开场遇见的老人，互动「问土地公」，在对白后选「请他同行」。右上角出现「穿」后，可按 <kbd>T</kbd> 或点「穿」，前往已到过的地点。</li>
+</ol>`]
+    ], offline, offlineTitle);
+    article(offline, offlineTitle, '安装只是加一个启动图标；想断网也能玩，还要在游戏里把整卷资源下载完。不安装，也可以离线游玩。', [
+      ['install','01 / 可选：把游戏加到设备',`<p>先联网打开<a href="${gameLink}">卷中客游戏本身</a>，而不是工作室的介绍页。标题页点「安装与离线游玩」；已经进了游戏，就从右上角「设」进入。</p>
+<aside class="article-safety"><strong>Safari 存档提醒：</strong>Safari 主屏幕版或程序坞版与原网页分开存档。已有进度请留在原 Safari 网页，直接按「02 / 联网下载整卷」准备离线；新玩家想从图标玩，可按下面步骤添加，再从图标打开下载。</aside>
+<ul><li><strong>电脑 Chrome / Edge：</strong>如果面板出现「安装《卷中客》」，点它并确认；也可以找地址栏的安装图标，或在浏览器菜单中安装。</li>
+<li><strong>安卓 Chrome：</strong>从游戏的安装按钮或 Chrome 菜单选择「安装应用」；部分版本把入口放在「添加到主屏幕」下。</li>
+<li><strong>iPhone / iPad：</strong>用 Safari 打开游戏，点「分享」→「添加到主屏幕」→「添加」。</li>
+<li><strong>Mac Safari：</strong>如果「文件」菜单提供「添加到程序坞」，选它即可。</li></ul>
+<p>没找到安装按钮，就跳过安装，在原浏览器里继续下载离线资源。</p>`],
+      ['download','02 / 联网下载整卷',`<ol>
+<li>联网打开卷中客，用以后打算游玩的同一浏览器或应用（不要用无痕窗口）。标题页点「安装与离线游玩」；已进入游戏就点右上角「设」，再点「安装与离线游玩」。安装版可能显示「离线游玩」。</li>
+<li>点「下载离线资源」。全卷含开场影片，建议用 Wi-Fi。下载时可关面板继续玩；关闭游戏可能暂停下载，下次打开点「继续下载」。</li>
+<li>若显示「离线资源已下载」并提示重开，关闭所有卷中客窗口，再用原网址或图标打开。<strong>看到「可完整离线游玩」才算准备好。</strong></li>
+</ol>`],
+      ['check','03 / 断网重开，确认能继续',`<ol>
+<li>出门前关掉游戏、断网，再用同一浏览器打开原网址，或从安装图标启动；有存档就点「继续旅程」确认能进入。</li>
+<li>若显示「尚未下载完整」，恢复网络，在原来的浏览器或应用里点「继续下载」。</li>
+</ol><p><strong>本机数据说明：</strong></p><ul>
+<li>存档与离线资源保存在本机，不跨浏览器或设备同步；不要清除浏览器的网站数据。</li>
+<li>游戏里的「清除离线资源」只删除下载，保留存档和设置。</li>
+<li>浏览器可能回收离线资源；遇到这种情况，联网后重新下载即可。</li>
+</ul>`]
+    ], guide, guideTitle);
+  }
   shell('about',{
     title:l('About angGoGo Studio','关于我们'),
     description:l('The goal at angGoGo Studio is simple: make people happy and give them something fun to play.','昂狗狗工作室的愿望很简单：让大家开心，有好玩的游戏可以玩。'),
@@ -320,7 +393,11 @@ for (const {file,hash} of pages) {
 }
 const indexed = pages.filter(page => page.index);
 const latest = indexed.map(({file}) => dates[file].updated).sort().at(-1);
-for (const {file,render} of pages) await writeFile(new URL(file,site),render({...dates[file],latest}));
+for (const {file,render} of pages) {
+  const output = new URL(file,site);
+  if (file.includes('/')) await mkdir(new URL('.',output),{recursive:true});
+  await writeFile(output,render({...dates[file],latest}));
+}
 await writeFile(datesFile,`${JSON.stringify(dates,null,2)}\n`);
 
 await writeFile(new URL('sitemap.xml',site),`<?xml version="1.0" encoding="UTF-8"?>

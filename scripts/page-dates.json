@@ -10,9 +10,9 @@
     "updated": "2026-12-15T18:07:53Z"
   },
   "juan-zhong-ke.html": {
-    "hash": "cf5fee23886319b2",
+    "hash": "997deb69055c18a1",
     "published": "2026-12-14T20:06:13Z",
-    "updated": "2026-12-15T17:09:31Z"
+    "updated": "2026-12-17T03:36:23Z"
   },
   "about.html": {
     "hash": "08a54797c8d3af46",
@@ -30,9 +30,9 @@
     "updated": "2026-12-15T18:07:53Z"
   },
   "juan-zhong-ke-zh.html": {
-    "hash": "2faa8cd24de991b1",
+    "hash": "6bf2ee3a7bf992b2",
     "published": "2026-12-14T20:06:13Z",
-    "updated": "2026-12-15T17:09:31Z"
+    "updated": "2026-12-17T03:36:23Z"
   },
   "about-zh.html": {
     "hash": "1b47e08a783e55c0",
@@ -43,5 +43,15 @@
     "hash": "28d5d92f787be38e",
     "published": "2026-12-14T23:07:16Z",
     "updated": "2026-12-14T23:07:16Z"
+  },
+  "juanzhongke-guide/index.html": {
+    "hash": "52c3e12daa74a1f6",
+    "published": "2026-12-17T03:36:23Z",
+    "updated": "2026-12-17T03:47:49Z"
+  },
+  "juanzhongke-offline/index.html": {
+    "hash": "febf4309b60a8e69",
+    "published": "2026-12-17T03:36:23Z",
+    "updated": "2026-12-17T03:47:30Z"
   }
 }

@@ -141,12 +141,26 @@ button,a { -webkit-tap-highlight-color: transparent }
 .arena-story>h2 { max-width: 38ch }
 .arena-capture { max-width: 960px; margin: 28px auto 0 }
 .arena-capture .scene-link img { aspect-ratio: auto }
+.article-head { padding-block: 24px clamp(32px,6vw,72px) }
+.scroll-head .article-head h1 { max-width: 24ch; font: 700 clamp(32px,5vw,62px)/1.2 KaiTi,STKaiti,Georgia,serif }
+.article-journal { max-width: 900px }
+.article-journal .scroll-chapter { line-height: 1.8 }
+.article-journal .scroll-chapter>h2 { font-size: clamp(23px,3vw,40px) }
+.article-journal .scroll-chapter a:not(.scene-link) { color: #76352d }
+.article-journal .scroll-chapter p + p { margin-top: 12px }
+.article-journal .scroll-chapter ol,.article-journal .scroll-chapter ul { margin-block: 12px; padding-inline-start: 1.55em }
+.article-journal .scroll-chapter li + li { margin-top: 8px }
+.article-shot { margin: 16px 0 0 }
+.article-shot figcaption { display: block; color: #626052; font: 14px/1.5 system-ui,"Microsoft YaHei",sans-serif }
+.article-controls { margin-top: 8px; padding: 10px 12px; background: #e9e3d6 }
+.article-safety { margin-block: 18px; padding: 14px 16px; border-left: 4px solid #853b32; background: #e9e3d6; line-height: 1.7 }
+.article-link-tail { white-space: nowrap }
 .page-juan-zhong-ke .floating-play { position: fixed; right: max(20px,env(safe-area-inset-right)); bottom: max(20px,env(safe-area-inset-bottom)); z-index: 5; max-width: calc(100vw - 40px); min-height: 56px; padding: 14px 24px; background: #ffd05a; color: #292d26; border: 2px solid #76352d; box-shadow: 0 6px 24px #292d2640; font-size: 1.1rem }
 .page-juan-zhong-ke .floating-play:hover { background: #ffe599 }
 .page-juan-zhong-ke .floating-play[hidden] { display: none }
 .page-juan-zhong-ke .floating-play { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 1s linear,visibility 0s linear 1s,background .16s,transform .16s }
 .page-juan-zhong-ke .floating-play.is-visible { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s }
-.page-juan-zhong-ke footer { padding-bottom: calc(92px + env(safe-area-inset-bottom)) }
+.page-juan-zhong-ke:not(.page-juan-article) footer { padding-bottom: calc(92px + env(safe-area-inset-bottom)) }
 body:has(.viewer[open]) .floating-play { visibility: hidden }
 .content-source { font-size: .85rem; color: #57574d }
 .plates { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: clamp(18px,2.6vw,42px); row-gap: 24px; margin-top: 22px }
@@ -229,6 +243,7 @@ body:has(.viewer[open]) .floating-play { visibility: hidden }
   .demo-info { grid-template-columns: 1fr; gap: 12px }.scroll-grid { grid-template-columns: 1fr; min-height: 0; padding-block: 23px 28px }.scroll-head h1 span { font-size: 62px }
   .scroll-head .lede { max-width: 90% }.traveler { position: absolute; z-index:-1; width: 28%; height: 135px; right: 0; top: 14px; transform:none }
   .scroll-head::before {background:linear-gradient(90deg,#f8efdfef,#f8efdfd6 63%,#f8efdf70)}
+  .page-juan-article .scroll-head::before { background: linear-gradient(90deg,#f8efdfef,#f8efdfeb 74%,#f8efdfc4) }
   .foot { gap: 10px }.foot>span { gap: 6px }
 }
 @media(max-width:400px) {
