@@ -310,7 +310,7 @@ ${sections.map(([key,heading,body])=>`<section class="scroll-chapter" id="${key}
     // Short looping clips; people who ask for reduced motion get a still frame instead.
     const clip = (name,width,height,caption,alt) => {
       const base = `/media/juanzhongke-guide/${name}`;
-      return `<figure class="plate article-shot article-clip"><picture><source media="(prefers-reduced-motion: reduce)" srcset="${base}.webp"><img src="${base}.gif" width="${width}" height="${height}" loading="lazy" alt="${alt}"></picture><figcaption>${caption}</figcaption></figure>`;
+      return `<figure class="plate article-shot article-clip"><picture><source media="(prefers-reduced-motion: reduce)" srcset="${base}.webp"><img id="${name}-animation" src="${base}.webp" data-still-src="${base}.webp" data-animation-src="${base}.gif" width="${width}" height="${height}" loading="lazy" alt="${alt}"></picture><button class="article-clip-toggle" type="button" aria-controls="${name}-animation" hidden>播放动画</button><figcaption>${caption}</figcaption></figure>`;
     };
     article(guide, '从河岸醒来，到听潮酒馆开张。照着实机截图把开局走一遍，顺路找到苇荡猎场，最后说说怎么请土地公同行。', [
       ['start','01 / 落笔入卷',`<ol>
@@ -364,8 +364,27 @@ ${sections.map(([key,heading,body])=>`<section class="scroll-chapter" id="${key}
       ['what','01 / 奥义是什么',`<p>奥义是角色的大招。放的时候整个画面暗下来，冒出一只水墨画的灵兽，比普通本领猛得多。</p>
 <p>主角有两招，飞白和点睛。伙伴里有八个人各有一招。在随行名册里，人物左上角带「奥」字的就是有奥义的。红色是已经能用，灰色是还没解锁。布阵和群英谱里也是这个标记。</p>
 <figure class="plate article-shot article-clip"><img src="/media/juanzhongke-guide/aoyi-roster.webp" width="880" height="307" loading="lazy" alt="随行名册里，小满和闻舟左上角是红色的奥字，阿绫左上角是灰色的奥字。"><figcaption>小满、闻舟的「奥」是红的，阿绫还没晋级，是灰的。</figcaption></figure>`],
-      ['unlock','02 / 怎么解锁',`<ul><li><strong>主角：</strong>打赢第一场仗就有「飞白」。升到 8 级再解锁「点睛」。</li>
-<li><strong>伙伴：</strong>一阶晋级以后才有。晋级要同时满足三条：伙伴到 3 级，交掉他的委托，酒架上有他爱喝的那种酒，品级至少「中级」。晋级时这坛酒会用掉。晋级以后，他的「奥」就从灰变红。</li></ul>`],
+      ['unlock','02 / 怎么解锁',`<p><strong>主角：</strong>打赢第一场仗就有「飞白」。升到 8 级再解锁「点睛」。</p>
+<p>伙伴只要晋一阶，不用打二阶切磋。回开业后的听潮酒馆，在柜台点「翻名册」，再点伙伴的头像。往下看「晋级」那栏，缺什么就写在「还要」后面。</p>
+<h3>拿闻舟的「借道」举个例子</h3>
+<ol>
+<li>先让闻舟到 3 级。差经验就带他上阵，光用符扫荡不涨经验。</li>
+<li>备好 <strong>3 份蛇皮</strong>。缺的话去<a href="${href(guide,zh)}#hunt">苇荡打猎</a>，赢一场给 2 份。回名册选闻舟，点「交付委托」，交的是「给河街挑夫缝三双草鞋」。</li>
+<li>酒架上要有一瓶<strong>中级或更好的姜火烧</strong>。在柜台点「去酒窖酿酒」，选姜火烧，点「手动控火」酿一缸。万一只出了普通的，下次点「自动酿酒」就能酿出中级。每缸要等两段路才上架。看到酒了可以点「留」，免得客人喝掉，晋级照样能用。</li>
+</ol>
+<p>都齐了就在名册里点「敬心头好晋级」。闻舟喝掉那瓶酒，晋为「游侠」，「借道」就解锁了。</p>
+<h3>其他伙伴要交什么、喝什么？</h3>
+<p>也是先到 3 级，交了材料再晋级。下面的酒都要中级或更好。</p>
+<ul>
+<li><strong>阿绫（三叠）：</strong>上品蛇胆 ×1，桂花酿。</li>
+<li><strong>石阙（劈山）：</strong>蛇皮 ×2，姜火烧。</li>
+<li><strong>凌朔（越守）：</strong>苇露 ×2，米醇。</li>
+<li><strong>白术（千金方）：</strong>苇露 ×2，回甘胆酒。</li>
+<li><strong>卫九（翻盘）：</strong>蛇皮 ×2，米醇。</li>
+<li><strong>醒木（第七回）：</strong>燕翎 ×2，桂花酿。</li>
+<li><strong>誊录官（朱批）：</strong>旧铜扣 ×2，米醇。</li>
+</ul>
+<p>酒窖里找不到回甘胆酒？等程行商到店，在「行商」那页花 8 文买「胆酒方」。赢了赤袖的切磋也能拿到这个方子。</p>`],
       ['when','03 / 什么时候能放',`<p>每场战斗从头算。角色自己行动到第 3 个回合，奥义就能用了。放完再等自己的 3 个回合。一直顺利的话，就是第 3、6、9 回合各放一次。</p>
 <p>有几点容易搞错：睡着的回合照样算；坐在替补席上、还没上场的时间不算；到了不放，也不会攒下来多放一次。</p>
 <p>名牌底下有倒数，像「奥 · 2 回合」。到了会变成红字「奥 · 可用」，人物上方还飘出「奥义可用」。每场第一次能用的时候，战报里也会提醒一句。</p>

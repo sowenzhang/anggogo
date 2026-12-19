@@ -694,6 +694,21 @@ const video = document.querySelector('.player video');
 if (video) attachReel(video);
 const viewer = document.querySelector('.viewer');
 if (viewer) attachGallery(viewer);
+for (const button of document.querySelectorAll('.article-clip-toggle')) {
+  const image = document.getElementById(button.getAttribute('aria-controls'));
+  if (!(image instanceof HTMLImageElement)) continue;
+  const setPlaying = playing => {
+    image.src = playing ? image.dataset.animationSrc : image.dataset.stillSrc;
+    button.textContent = playing ? '暂停动画' : '播放动画';
+  };
+  button.addEventListener('click',() => setPlaying(button.textContent === '播放动画'));
+  const updateMotion = () => {
+    setPlaying(false);
+    button.hidden = reduced.matches;
+  };
+  reduced.addEventListener('change',updateMotion);
+  updateMotion();
+}
 const floatingPlay = document.querySelector('.floating-play');
 const heroPlay = document.querySelector('.scroll-head .action');
 if (floatingPlay && heroPlay) {

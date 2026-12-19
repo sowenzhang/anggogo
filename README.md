@@ -10,7 +10,9 @@ Requires Node.js.
 npm start
 ```
 
-Open [http://localhost:4173](http://localhost:4173). The site is served locally; the game itself is maintained separately.
+Build the game in the neighboring `juanzhongke` checkout first with `npm run build`. If its `dist` directory is elsewhere, set `JUANZHONGKE_DIST` to that directory before starting the server.
+
+Open [http://localhost:4173](http://localhost:4173).
 
 ## Contributing
 
