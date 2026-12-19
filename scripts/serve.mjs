@@ -24,6 +24,17 @@ const inside = (root, file) => {
   return path !== '..' && !path.startsWith(`..${process.platform === 'win32' ? '\\' : '/'}`) && !isAbsolute(path);
 };
 
+function byteRange(value, size) {
+  const match = /^bytes=(\d*)-(\d*)$/i.exec(value ?? '');
+  if (!match || (!match[1] && !match[2])) return;
+  const [, first, last] = match;
+  if (!first) return { start: Math.max(0, size - Number(last)), end: size - 1 };
+  const start = Number(first);
+  const end = last ? Number(last) : size - 1;
+  if (last && end < start) return;
+  return { start, end: Math.min(end, size - 1) };
+}
+
 export function createStudioServer({
   siteDirectory = resolve(studio, 'site'),
   gameDirectory = resolve(process.env.JUANZHONGKE_DIST ?? resolve(studio, '..', 'juanzhongke', 'dist')),
@@ -83,13 +94,30 @@ export function createStudioServer({
         response.writeHead(404).end('Not found');
         return;
       }
-      response.writeHead(200, {
-        'Content-Type': types[extname(file)] ?? 'application/octet-stream',
+      const contentType = types[extname(file)] ?? 'application/octet-stream';
+      const headers = {
+        'Content-Type': contentType,
         'Content-Length': info.size,
         'X-Content-Type-Options': 'nosniff',
-      });
+      };
+      let range;
+      if (contentType.startsWith('video/')) {
+        headers['Accept-Ranges'] = 'bytes';
+        if (request.method === 'GET' && !request.headers['if-range']) {
+          range = byteRange(request.headers.range, info.size);
+        }
+      }
+      if (range) {
+        if (range.start > range.end) {
+          response.writeHead(416, { ...headers, 'Content-Length': 0, 'Content-Range': `bytes */${info.size}` }).end();
+          return;
+        }
+        headers['Content-Range'] = `bytes ${range.start}-${range.end}/${info.size}`;
+        headers['Content-Length'] = range.end - range.start + 1;
+      }
+      response.writeHead(range ? 206 : 200, headers);
       if (request.method === 'HEAD') response.end();
-      else await pipeline(createReadStream(file), response);
+      else await pipeline(createReadStream(file, range), response);
     } catch (error) {
       if (response.headersSent) {
         console.error('Response stream failed:', error);

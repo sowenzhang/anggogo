@@ -690,8 +690,15 @@ if (contact) {
     }
   });
 }
-const video = document.querySelector('.player video');
+const video = document.querySelector('.page-pickleball .player video');
 if (video) attachReel(video);
+const trailer = document.querySelector('.scroll-trailer');
+const trailerVideo = trailer?.querySelector('video');
+const trailerError = trailer?.querySelector('.trailer-error');
+if (trailerVideo && trailerError) {
+  trailerVideo.addEventListener('error',() => { trailerError.hidden = false; });
+  trailerVideo.addEventListener('loadeddata',() => { trailerError.hidden = true; });
+}
 const viewer = document.querySelector('.viewer');
 if (viewer) attachGallery(viewer);
 for (const button of document.querySelectorAll('.article-clip-toggle')) {
@@ -710,11 +717,11 @@ for (const button of document.querySelectorAll('.article-clip-toggle')) {
   updateMotion();
 }
 const floatingPlay = document.querySelector('.floating-play');
-const heroPlay = document.querySelector('.scroll-head .action');
-if (floatingPlay && heroPlay) {
+const playBoundary = trailer ?? document.querySelector('.scroll-head .action');
+if (floatingPlay && playBoundary) {
   floatingPlay.hidden = false;
   const updatePlay = () => {
-    const visible = heroPlay.getBoundingClientRect().bottom <= 0;
+    const visible = playBoundary.getBoundingClientRect().bottom <= 0;
     floatingPlay.classList.toggle('is-visible',visible);
     floatingPlay.inert = !visible;
   };
