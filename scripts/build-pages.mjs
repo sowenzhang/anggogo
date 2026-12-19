@@ -33,7 +33,8 @@ const chapters = [
 const arrow = '<span class="arr" aria-hidden="true">↗</span>';
 const guide = 'juanzhongke-guide';
 const offline = 'juanzhongke-offline';
-const isJuanArticle = id => id === guide || id === offline;
+const aoyi = 'juanzhongke-aoyi';
+const isJuanArticle = id => id === guide || id === offline || id === aoyi;
 const filename = (id, zh) => isJuanArticle(id) ? `${id}/index.html` : id === 'home' ? (zh ? 'zh.html' : 'index.html') : `${id}${zh ? '-zh' : ''}.html`;
 // Links to the English home page use its directory URL, which is also its canonical address.
 const href = (id, zh, root = '') => isJuanArticle(id) ? `/${id}/` : id === 'home' && !zh ? root || './' : root + filename(id, zh);
@@ -276,76 +277,127 @@ ${action(game,play)}<small class="play-note">${l('No account · Local saves · G
 <img src="media/scenes/${id}-960.webp" srcset="media/scenes/${id}-960.webp 960w, media/scenes/${id}.webp 2560w" sizes="(max-width: 760px) 95vw, (min-width: 1440px) 430px, 30vw" width="2560" height="1440" loading="lazy" alt="${l(alt,cnAlt)}"><span aria-hidden="true">⤢</span></a><figcaption><span>0${i+1}</span> ${l(en,cn)}</figcaption></figure>`).join('')}</div></section>
 <div class="demo-info"><div><p class="eyebrow">${l('Traveler’s notes','旅人手记')}</p><h2>${l('Your first steps.','从这里入卷。')}</h2></div><div><p>${l('A/D or arrows to walk · E to interact · J for the journal.','A / D 或方向键行走 · E 互动 · J 任务簿。')}</p>
 <p>${l('Autosaves stay in this browser on this device. Clearing site data or closing a private session can erase them; saves do not sync across browsers.','进度自动保存在本机浏览器，不跨浏览器同步。清除网站数据或关闭无痕窗口可能丢失存档。')}</p>
-${zh ? `<nav class="scroll-contents" aria-label="卷中客攻略"><a href="${href(guide,zh)}">新手攻略：开店、打猎与土地公</a><a href="${href(offline,zh)}">如何安装并离线游玩</a></nav>` : ''}${action(game,play)}</div></div></div>
+${zh ? `<nav class="scroll-contents" aria-label="卷中客攻略"><a href="${href(guide,zh)}">新手攻略：开店、打猎与土地公</a><a href="${href(offline,zh)}">如何安装并离线游玩</a><a href="${href(aoyi,zh)}">奥义怎么解锁、怎么放</a></nav>` : `<p><strong>Player guides</strong> (in Chinese only):</p><nav class="scroll-contents" aria-label="Player guides, in Chinese only"><a href="${href(guide,zh)}" hreflang="zh-Hans">Beginner walkthrough: tavern, hunting and the Earth God</a><a href="${href(offline,zh)}" hreflang="zh-Hans">Install and play offline</a><a href="${href(aoyi,zh)}" hreflang="zh-Hans">Ultimate moves (奥义): unlocking and using them</a></nav>`}${action(game,play)}</div></div></div>
 <a class="action floating-play" href="${game}" hidden>${play} ${arrow}</a>
 <dialog class="viewer" aria-labelledby="viewer-label"><header><strong id="viewer-label"></strong><button class="close" type="button">${l('Close','关闭')} ×</button></header><img class="enlarged" alt=""><div class="viewer-nav"><button type="button" data-step="-1">← ${l('Previous','上一幅')}</button><a class="original-file">${l('Open original','打开原图')} ↗</a><button type="button" data-step="1">${l('Next','下一幅')} →</button></div></dialog>`);
   if (zh) {
     const gameLink = `/${game}`;
-    const guideTitle = '卷中客新手攻略：第一次进入画卷该做什么？';
-    const offlineTitle = '如何安装卷中客并离线游玩？';
-    const article = (id, title, description, sections, other, otherTitle) => shell(id,{
-      title,description,card:'share-juan.jpg',alt:'《卷中客》：年轻旅人站在水墨山水前',
-      schema:self => ({'@type':'Article',headline:title,description,inLanguage:'zh-Hans',mainEntityOfPage:self,image:`${ORIGIN}media/share-juan.jpg`,author:organization})
-    },`
+    const titles = {
+      [guide]: '卷中客新手攻略：第一次进入画卷该做什么？',
+      [offline]: '如何安装卷中客并离线游玩？',
+      [aoyi]: '卷中客的奥义怎么解锁、怎么放？'
+    };
+    const article = (id, description, sections) => {
+      const title = titles[id];
+      const more = Object.keys(titles).filter(other => other !== id);
+      shell(id,{
+        title,description,card:'share-juan.jpg',alt:'《卷中客》：年轻旅人站在水墨山水前',
+        schema:self => ({'@type':'Article',headline:title,description,inLanguage:'zh-Hans',mainEntityOfPage:self,image:`${ORIGIN}media/share-juan.jpg`,author:organization})
+      },`
 <section class="scroll-head"><div class="wrap article-head"><a class="crumb" href="/${url('juan-zhong-ke')}">← 卷中客游戏介绍</a>
 <p class="eyebrow">卷中客 / 旅人手记</p><h1>${title}</h1><p class="lede">${description}</p>${action(gameLink,play)}</div></section>
 <article class="wrap journal article-journal">
 <nav class="scroll-contents" aria-label="本文目录">${sections.map(([key,heading])=>`<a href="#${key}">${heading}</a>`).join('')}</nav>
 ${sections.map(([key,heading,body])=>`<section class="scroll-chapter" id="${key}"><h2>${heading}</h2>${body}</section>`).join('\n')}
-<nav class="scroll-contents" aria-label="继续阅读"><a href="${href(other,zh)}">${otherTitle}<span class="article-link-tail">&nbsp;→</span></a></nav></article>`);
+<nav class="scroll-contents" aria-label="继续阅读">${more.map(other=>`<a href="${href(other,zh)}">${titles[other]}<span class="article-link-tail">&nbsp;→</span></a>`).join('')}</nav>
+<a class="crumb" href="/${url('juan-zhong-ke')}">← 回到卷中客游戏介绍</a></article>
+<a class="action floating-play" href="${gameLink}" hidden>${play} ${arrow}</a>`);
+    };
     const shot = (name,caption,alt) => {
       const src = `/media/juanzhongke-guide/${name}.webp`;
       return `<figure class="plate article-shot"><a href="${src}" class="scene-link" target="_blank" rel="noopener noreferrer" aria-label="新标签页查看原图：${caption}"><img src="${src}" width="1280" height="720" loading="lazy" alt="${alt}"><span aria-hidden="true">⤢</span></a><figcaption>${caption}</figcaption></figure>`;
     };
-    article(guide, guideTitle, '从河岸醒来到听潮酒馆开张：跟着实机截图走完开局，找到苇荡猎场，再了解怎样请土地公同行。', [
+    // Short looping clips; people who ask for reduced motion get a still frame instead.
+    const clip = (name,width,height,caption,alt) => {
+      const base = `/media/juanzhongke-guide/${name}`;
+      return `<figure class="plate article-shot article-clip"><picture><source media="(prefers-reduced-motion: reduce)" srcset="${base}.webp"><img src="${base}.gif" width="${width}" height="${height}" loading="lazy" alt="${alt}"></picture><figcaption>${caption}</figcaption></figure>`;
+    };
+    article(guide, '从河岸醒来，到听潮酒馆开张。照着实机截图把开局走一遍，顺路找到苇荡猎场，最后说说怎么请土地公同行。', [
       ['start','01 / 落笔入卷',`<ol>
-<li>打开<a href="${gameLink}">卷中客</a>：已有存档选「继续旅程」；新开局点「新的旅程」，选男主或女主、确认名字后点「落笔，入卷」（开场影片可跳过）。${shot('start','选好旅人和名字，点「落笔，入卷」。','身份选择画面显示男主、女主、旅人姓名和落笔入卷按钮。')}</li>
-<li>在河岸醒来后向右走，听完土地公的开场对白。<p class="article-controls"><strong>操作：</strong>电脑按 <kbd>A</kbd> / <kbd>D</kbd> 或方向键行走、按住 <kbd>Shift</kbd> 奔跑、按 <kbd>E</kbd> 互动；触屏按住「向左」或「向右」行走，点互动提示。</p></li>
+<li>打开<a href="${gameLink}">卷中客</a>。有存档就点「继续旅程」。第一次玩点「新的旅程」，选男主或女主，名字定好后点「落笔，入卷」。开场影片可以跳过。${shot('start','选好旅人，起个名字，点「落笔，入卷」。','身份选择画面显示男主、女主、旅人姓名和落笔入卷按钮。')}</li>
+<li>你会在河岸上醒来。往右走，土地公有几句开场白，听完就好。<p class="article-controls"><strong>操作：</strong>电脑上按 <kbd>A</kbd> / <kbd>D</kbd> 或方向键走路，按住 <kbd>Shift</kbd> 跑，<kbd>E</kbd> 互动。手机平板按住「向左」「向右」走，看到互动提示点一下。</p></li>
 </ol>`],
       ['road','02 / 和闻舟拆路障',`<ol>
-<li>沿河岸向东（画面右侧）到桥边，与「桥边的行客」说话，选「一起拆了路障」，闻舟就会加入。</li>
-<li>继续向右，互动「拆路障」，在布阵画面点「开战」。第一战没有自动作战：等己方速度条满，选普攻或可用本领，再点敌人；先集中打倒一名敌人。打赢后听完对白，闻舟会送一张自动作战符。${shot('road-battle','第一战无自动作战；选「普攻」或本领，再点敌人。','拆路障战斗中，旅人和闻舟在场，画面显示可选战斗指令。')}</li>
-<li>继续向东，到「向东过桥 · 听潮河街」时互动进入河街。</li>
+<li>沿河岸往东走，也就是画面右边。桥边站着一位「桥边的行客」，跟他说话，选「一起拆了路障」，闻舟就入队了。</li>
+<li>再往右，互动「拆路障」，布阵画面点「开战」。第一战没有自动作战，得自己来。己方速度条满了，选普攻或者能用的本领，再点敌人。先盯着一个打倒。赢了以后听完对白，闻舟会送你一张自动作战符。${shot('road-battle','第一战只能手动：选「普攻」或本领，再点敌人。','拆路障战斗中，旅人和闻舟在场，画面显示可选战斗指令。')}</li>
+<li>接着往东，看到「向东过桥 · 听潮河街」，互动一下就进河街了。</li>
 </ol>`],
       ['tavern','03 / 送回补给，让酒馆开张',`<ol>
-<li>刚进河街往右走，听完酒馆门前的对白。门上挂着「歇业」；往右几步找柳掌柜，选「接下委托：去苇荡护送补给」。${shot('commission','先找柳掌柜接委托：「接下委托：去苇荡护送补给」。','柳掌柜的对话选项里有接下委托：去苇荡护送补给。')}</li>
-<li>走到河街东口，互动「去苇荡」。进苇荡继续往右，找到「护送补给」并开战。打倒敌人或撑到接应船靠岸即可。想专心看战况，也可以用上一战送的符开启「自动」。</li>
-<li>战斗结束后向左走，从西口「回听潮河街交差」，再找柳掌柜。交差后酒馆就会开张，不用另按开店按钮。朝掌柜左边走几步，互动「听潮酒馆 · 进门到柜台」确认已经能进店。</li>
+<li>进了河街先往右走，酒馆门口会有段对白。门上还挂着「歇业」。再往右几步就是柳掌柜，选「接下委托：去苇荡护送补给」。${shot('commission','先找柳掌柜接委托。','柳掌柜的对话选项里有接下委托：去苇荡护送补给。')}</li>
+<li>走到河街东口，互动「去苇荡」。进去继续往右，找到「护送补给」开打。把敌人打倒算赢，撑到接应船靠岸也算。不想一直盯着，可以用上一战拿到的符，开「自动」。</li>
+<li>打完往左走，从西口「回听潮河街交差」，再去找柳掌柜。交了差酒馆就开了，没有另外的开店按钮。想确认一下的话，往掌柜左边走几步，互动「听潮酒馆 · 进门到柜台」，进得去就对了。</li>
 </ol>`],
-      ['hunt','04 / 找到苇荡猎场',`<p>酒馆开张后就能去打猎，不必先请到土地公：</p><ol>
-<li>从河街东口进苇荡，往右走一小段，互动「晃动的苇草 · 打猎」。</li>
-      <li>菜单里的「亲自出猎」已经可以选；暂时不打就点「暂不出猎」。不必先打一场猎战。${shot('hunting','选「亲自出猎」即可开始；扫荡要先满足额外条件。','苇荡猎场菜单提供亲自出猎、用符扫荡和暂不出猎。')}</li>
-<li>「用符扫荡」另有条件：亲自出猎获胜三场、达到三级，并消耗符。</li>
-</ol>
-      `],
-      ['earth-god','后续 / 请土地公同行',`<p>想解锁快速传送「穿」，可接着请土地公同行（需再打赢商站收路使）。</p><ol>
-<li>开店交差后，可先与河街上「弹琴的姑娘」交谈，邀请会疗伤的阿绫加入；这是可选助力，不是招募土地公的条件。</li>
-<li>穿过苇荡，从东口「去商站」，继续往右找「商站 · 收路使」。他身边还有人时受伤减半，先打守卫与弩手（后排弩手可用远程攻击），三人都倒下才算赢，并拿到纸路契。</li>
-<li>不用登船。向西沿「回苇荡 → 回听潮河街 → 回河岸」原路返回，走近开场遇见的老人，互动「问土地公」，在对白后选「请他同行」。右上角出现「穿」后，可按 <kbd>T</kbd> 或点「穿」，前往已到过的地点。</li>
+      ['hunt','04 / 找到苇荡猎场',`<p>酒馆一开就能打猎。土地公请没请到，都不影响。</p><ol>
+<li>从河街东口进苇荡，往右走一小段，有一丛「晃动的苇草 · 打猎」，互动它。</li>
+<li>菜单里的「亲自出猎」这时已经能选了，用不着先打一场猎战。今天不想打，点「暂不出猎」。${shot('hunting','点「亲自出猎」就开始。扫荡另有条件。','苇荡猎场菜单提供亲自出猎、用符扫荡和暂不出猎。')}</li>
+<li>「用符扫荡」要求高些：亲自出猎赢过三场，人到三级，每次还要花符。</li>
+</ol>`],
+      ['earth-god','后续 / 请土地公同行',`<p>快速传送「穿」要等土地公同行才有。请他之前，还得先在商站打赢收路使。</p><ol>
+<li>开店交差以后，河街上有位「弹琴的姑娘」，可以去聊聊，请会疗伤的阿绫入队。这步可做可不做，跟请土地公没关系。</li>
+<li>穿过苇荡，从东口「去商站」，一路往右找「商站 · 收路使」。他身边只要还有人，受的伤就减半，所以先收拾守卫和弩手。弩手站在后排，用远程攻击打。三个人都倒下才算赢，赢了会拿到纸路契。</li>
+<li>船不用上。原路往西走回去：回苇荡，回听潮河街，再回河岸。走到开场遇见的那位老人身边，互动「问土地公」，对白完了选「请他同行」。右上角会多出一个「穿」，按 <kbd>T</kbd> 或点它，就能去已经到过的地方。</li>
 </ol>`]
-    ], offline, offlineTitle);
-    article(offline, offlineTitle, '安装只是加一个启动图标；想断网也能玩，还要在游戏里把整卷资源下载完。不安装，也可以离线游玩。', [
-      ['install','01 / 可选：把游戏加到设备',`<p>先联网打开<a href="${gameLink}">卷中客游戏本身</a>，而不是工作室的介绍页。标题页点「安装与离线游玩」；已经进了游戏，就从右上角「设」进入。</p>
-<aside class="article-safety"><strong>Safari 存档提醒：</strong>Safari 主屏幕版或程序坞版与原网页分开存档。已有进度请留在原 Safari 网页，直接按「02 / 联网下载整卷」准备离线；新玩家想从图标玩，可按下面步骤添加，再从图标打开下载。</aside>
-<ul><li><strong>电脑 Chrome / Edge：</strong>如果面板出现「安装《卷中客》」，点它并确认；也可以找地址栏的安装图标，或在浏览器菜单中安装。</li>
-<li><strong>安卓 Chrome：</strong>从游戏的安装按钮或 Chrome 菜单选择「安装应用」；部分版本把入口放在「添加到主屏幕」下。</li>
-<li><strong>iPhone / iPad：</strong>用 Safari 打开游戏，点「分享」→「添加到主屏幕」→「添加」。</li>
-<li><strong>Mac Safari：</strong>如果「文件」菜单提供「添加到程序坞」，选它即可。</li></ul>
-<p>没找到安装按钮，就跳过安装，在原浏览器里继续下载离线资源。</p>`],
+    ]);
+    article(offline, '安装只是多一个启动图标。想断网也能玩，得在游戏里把整卷资源下完。不安装，照样可以离线玩。', [
+      ['install','01 / 可选：把游戏加到设备',`<p>先联网打开<a href="${gameLink}">卷中客游戏本身</a>，注意别停在工作室的介绍页。标题页上点「安装与离线游玩」。已经在游戏里了，就从右上角的「设」进去。</p>
+<aside class="article-safety"><strong>Safari 存档提醒：</strong>从主屏幕或程序坞打开的 Safari 版本，存档和原来的网页是分开的。已经有进度的话，留在原来的 Safari 网页里，直接看「02 / 联网下载整卷」。新玩家想从图标玩，就照下面加好图标，再从图标打开去下载。</aside>
+<ul><li><strong>电脑 Chrome / Edge：</strong>面板里出现「安装《卷中客》」就点它，然后确认。地址栏的安装图标、浏览器菜单里的安装也都行。</li>
+<li><strong>安卓 Chrome：</strong>用游戏里的安装按钮，或者 Chrome 菜单里的「安装应用」。有些版本把它放在「添加到主屏幕」下面。</li>
+<li><strong>iPhone / iPad：</strong>用 Safari 打开游戏，点「分享」，选「添加到主屏幕」，再点「添加」。</li>
+<li><strong>Mac Safari：</strong>「文件」菜单里有「添加到程序坞」的话，选它。</li></ul>
+<p>找不到安装按钮也没事。跳过这步，在原来的浏览器里接着下离线资源就行。</p>`],
       ['download','02 / 联网下载整卷',`<ol>
-<li>联网打开卷中客，用以后打算游玩的同一浏览器或应用（不要用无痕窗口）。标题页点「安装与离线游玩」；已进入游戏就点右上角「设」，再点「安装与离线游玩」。安装版可能显示「离线游玩」。</li>
-<li>点「下载离线资源」。全卷含开场影片，建议用 Wi-Fi。下载时可关面板继续玩；关闭游戏可能暂停下载，下次打开点「继续下载」。</li>
-<li>若显示「离线资源已下载」并提示重开，关闭所有卷中客窗口，再用原网址或图标打开。<strong>看到「可完整离线游玩」才算准备好。</strong></li>
+<li>联网打开卷中客。用你以后要玩的那个浏览器或应用，别开无痕窗口。标题页点「安装与离线游玩」；已经进了游戏，就点右上角「设」，再点「安装与离线游玩」。安装版上它可能叫「离线游玩」。</li>
+<li>点「下载离线资源」。整卷连开场影片一起下，最好连 Wi-Fi。下载时可以关掉面板接着玩。关掉游戏的话下载可能会停，下次打开点「继续下载」。</li>
+<li>如果显示「离线资源已下载」并提示重开，把卷中客的窗口全关了，再用原网址或图标打开。<strong>看到「可完整离线游玩」才算准备好。</strong></li>
 </ol>`],
       ['check','03 / 断网重开，确认能继续',`<ol>
-<li>出门前关掉游戏、断网，再用同一浏览器打开原网址，或从安装图标启动；有存档就点「继续旅程」确认能进入。</li>
-<li>若显示「尚未下载完整」，恢复网络，在原来的浏览器或应用里点「继续下载」。</li>
+<li>出门前先试一次。关掉游戏，断网，用同一个浏览器打开原网址，或者点安装图标。有存档就点「继续旅程」，进得去就没问题。</li>
+<li>要是显示「尚未下载完整」，连上网，回到原来的浏览器或应用点「继续下载」。</li>
 </ol><p><strong>本机数据说明：</strong></p><ul>
-<li>存档与离线资源保存在本机，不跨浏览器或设备同步；不要清除浏览器的网站数据。</li>
-<li>游戏里的「清除离线资源」只删除下载，保留存档和设置。</li>
-<li>浏览器可能回收离线资源；遇到这种情况，联网后重新下载即可。</li>
+<li>存档和离线资源都存在这台设备上，换浏览器或换设备都不会同步。别清浏览器的网站数据。</li>
+<li>游戏里的「清除离线资源」只删下载的内容，存档和设置都还在。</li>
+<li>浏览器偶尔会自己回收离线资源。遇上了，联网重新下一次。</li>
 </ul>`]
-    ], guide, guideTitle);
+    ]);
+    article(aoyi, '奥义就是大招，每三个回合能放一次。主角打赢第一仗就有，伙伴要先晋级。这里讲清楚怎么解锁、什么时候能放、怎么放，后面附十招的效果。', [
+      ['what','01 / 奥义是什么',`<p>奥义是角色的大招。放的时候整个画面暗下来，冒出一只水墨画的灵兽，比普通本领猛得多。</p>
+<p>主角有两招，飞白和点睛。伙伴里有八个人各有一招。在随行名册里，人物左上角带「奥」字的就是有奥义的。红色是已经能用，灰色是还没解锁。布阵和群英谱里也是这个标记。</p>
+<figure class="plate article-shot article-clip"><img src="/media/juanzhongke-guide/aoyi-roster.webp" width="880" height="307" loading="lazy" alt="随行名册里，小满和闻舟左上角是红色的奥字，阿绫左上角是灰色的奥字。"><figcaption>小满、闻舟的「奥」是红的，阿绫还没晋级，是灰的。</figcaption></figure>`],
+      ['unlock','02 / 怎么解锁',`<ul><li><strong>主角：</strong>打赢第一场仗就有「飞白」。升到 8 级再解锁「点睛」。</li>
+<li><strong>伙伴：</strong>一阶晋级以后才有。晋级要同时满足三条：伙伴到 3 级，交掉他的委托，酒架上有他爱喝的那种酒，品级至少「中级」。晋级时这坛酒会用掉。晋级以后，他的「奥」就从灰变红。</li></ul>`],
+      ['when','03 / 什么时候能放',`<p>每场战斗从头算。角色自己行动到第 3 个回合，奥义就能用了。放完再等自己的 3 个回合。一直顺利的话，就是第 3、6、9 回合各放一次。</p>
+<p>有几点容易搞错：睡着的回合照样算；坐在替补席上、还没上场的时间不算；到了不放，也不会攒下来多放一次。</p>
+<p>名牌底下有倒数，像「奥 · 2 回合」。到了会变成红字「奥 · 可用」，人物上方还飘出「奥义可用」。每场第一次能用的时候，战报里也会提醒一句。</p>
+${clip('aoyi-trigger',720,216,'名牌变成「奥 · 可用」，指令栏多出「奥义」，点它再选目标。','战斗中小满的名牌显示奥义可用，点下指令栏里的奥义，再选择一名敌人。')}`],
+      ['how','04 / 怎么放',`<ol>
+<li>轮到这个角色时，指令栏里多了一项「奥义」。点它，或者按 <kbd>6</kbd>。队里有替补时是 <kbd>7</kbd>。</li>
+<li>主角两招都有了的话，会先弹出一个小列表，按数字键选一招。</li>
+<li>只打一个人的招，接下来会问「飞白落在谁身上？」这样的话，点一个敌人就行。打全体的、给自己人加的，选完直接放。点错了按 <kbd>Esc</kbd> 退回去。</li>
+</ol>
+<p>每场第一次放会有角色特写，大概 4 秒。同一场再放就没有特写了，动画也快一些，2 秒左右。嫌慢的话，点一下或按任意键就能跳过。系统设置里开了减少动态效果的，只看到最后一帧和招名。</p>
+<p>开着自动作战也会放，能用就用。</p>
+${clip('aoyi-feibai',480,270,'飞白：小满出场，一笔写出白虎。','飞白的奥义演出：小满的特写，飞白两个字，随后一只水墨白虎扑向敌人。')}`],
+      ['list','05 / 十招一览',`<ul>
+<li><strong>飞白（主角）：</strong>对一个敌人连砍三笔，分别是 0.9、0.9 和 1.2 倍攻击。无视防御，必中，也不会招来反击。</li>
+<li><strong>点睛（主角，8 级）：</strong>敌方全体吃 1.4 倍攻击，无视防御，必中。敌人的行动条全部往回退三成，最快的那个退五成。和飞白共用一个冷却。</li>
+<li><strong>借道（闻舟）：</strong>从一个敌人身上穿过三次，每次 0.8 倍攻击，第三下无视防御。之后谁来打他，他一定还手。</li>
+<li><strong>三叠（阿绫）：</strong>全队回 25% 最大生命，最少回 10 点。顺带解毒，每人再回 1 点灵力。</li>
+<li><strong>劈山（石阙）：</strong>劈敌方前排，1.5 倍攻击。前排没倒的话，余势扫到后排，0.5 倍。每打中一个人，石阙自己得 8 点护盾。</li>
+<li><strong>越守（凌朔）：</strong>全队加护盾，每人加自己最大生命的 20%。</li>
+<li><strong>千金方（白术）：</strong>全队回 35% 最大生命，解掉中毒和昏睡。</li>
+<li><strong>翻盘（卫九）：</strong>重击一个敌人。卫九自己血越少，打得越重，从 1.2 倍到 3 倍攻击。</li>
+<li><strong>第七回（醒木）：</strong>重击一个敌人，1.6 倍攻击，再把他的行动条拉回五成。打不断对方的招牌招式。</li>
+<li><strong>朱批（誊录官）：</strong>全队解除封技，每人得 8 点护盾。</li>
+</ul>
+${clip('aoyi-jiedao',480,270,'借道：闻舟化成鲲，卷着浪从敌阵里穿过去。','借道的奥义演出：闻舟的特写之后，一条水墨大鱼卷着浪花冲过敌人。')}
+${clip('aoyi-sandie',480,270,'三叠：阿绫一曲，白鹤飞过全队。','三叠的奥义演出：阿绫抱琴的特写之后，几只白鹤飞过己方队伍。')}`],
+      ['notes','06 / 几点提醒',`<ul>
+<li>对上会放招牌招式的高手，一招奥义最多削掉他 20% 的生命，别想一下秒掉。</li>
+<li>高手蓄力准备招牌招式的时候，奥义打不断他。</li>
+<li>群英会里不能用奥义。</li>
+</ul>`]
+    ]);
   }
   shell('about',{
     title:l('About angGoGo Studio','关于我们'),

@@ -152,6 +152,7 @@ button,a { -webkit-tap-highlight-color: transparent }
 .article-journal .scroll-chapter li + li { margin-top: 8px }
 .article-shot { margin: 16px 0 0 }
 .article-shot figcaption { display: block; color: #626052; font: 14px/1.5 system-ui,"Microsoft YaHei",sans-serif }
+.article-clip img { display: block; max-width: 100%; height: auto }
 .article-controls { margin-top: 8px; padding: 10px 12px; background: #e9e3d6 }
 .article-safety { margin-block: 18px; padding: 14px 16px; border-left: 4px solid #853b32; background: #e9e3d6; line-height: 1.7 }
 .article-link-tail { white-space: nowrap }
