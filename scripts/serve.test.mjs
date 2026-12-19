@@ -13,6 +13,7 @@ test('serves the studio and external game without copying or rewriting either', 
   await mkdir(join(gameDirectory, 'assets'), { recursive: true });
   await writeFile(join(siteDirectory, 'index.html'), 'studio');
   await writeFile(join(siteDirectory, '404.html'), 'studio 404');
+  await writeFile(join(siteDirectory, 'preview.mp4'), 'abcdef');
   await writeFile(join(gameDirectory, 'index.html'), 'actual game');
   await writeFile(join(gameDirectory, 'assets', 'game.js'), 'game script');
   const server = createStudioServer({ siteDirectory, gameDirectory });
@@ -51,4 +52,33 @@ test('serves the studio and external game without copying or rewriting either', 
     assert.equal((await fetch(origin + path)).status, 400);
   }
   assert.equal((await fetch(`${origin}/`, { method: 'POST' })).status, 405);
+
+  await t.test('serves byte ranges for video playback and seeking', async () => {
+    const video = `${origin}/preview.mp4`;
+    for (const [range, contentRange, body] of [
+      ['bytes=0-1', 'bytes 0-1/6', 'ab'],
+      ['bytes=3-', 'bytes 3-5/6', 'def'],
+      ['bytes=-2', 'bytes 4-5/6', 'ef'],
+      ['bytes=4-12', 'bytes 4-5/6', 'ef'],
+    ]) {
+      const response = await fetch(video, { headers: { Range: range } });
+      assert.equal(response.status, 206);
+      assert.equal(response.headers.get('accept-ranges'), 'bytes');
+      assert.equal(response.headers.get('content-range'), contentRange);
+      assert.equal(response.headers.get('content-length'), String(body.length));
+      assert.equal(await response.text(), body);
+    }
+    const beyondEnd = await fetch(video, { headers: { Range: 'bytes=6-' } });
+    assert.equal(beyondEnd.status, 416);
+    assert.equal(beyondEnd.headers.get('content-range'), 'bytes */6');
+    assert.equal(await beyondEnd.text(), '');
+
+    const multiple = await fetch(video, { headers: { Range: 'bytes=0-0,2-2' } });
+    assert.equal(multiple.status, 200);
+    assert.equal(await multiple.text(), 'abcdef');
+    const head = await fetch(video, { method: 'HEAD', headers: { Range: 'bytes=0-1' } });
+    assert.equal(head.status, 200);
+    assert.equal(head.headers.get('content-length'), '6');
+    assert.equal(await head.text(), '');
+  });
 });

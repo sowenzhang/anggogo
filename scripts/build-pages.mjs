@@ -232,6 +232,8 @@ ${[['pickleball','pickleball','court-thumb',pName,l('01 / Gameplay','01 / 实机
 <p class="credit">${l('Reel music: “Game Emulation” by iamoneabe (CC0).','演示配乐：《Game Emulation》，iamoneabe 作曲（CC0）。')}</p></section>`);
 
   const scrollDescription = l('Explore Juan Zhong Ke, a free Chinese ink-wash browser RPG: reopen a tavern, trace six lost travelers, recruit companions and collect characters for battles against the computer in 群英会.','《卷中客》免费水墨冒险网页 RPG：经营听潮酒馆、酿酒迎客，追寻六位前客，结识伙伴、学习本领，收集群英谱人物并在群英会挑战电脑。免注册，本机存档。');
+  const trailer = 'media/juanzhongke-trailer.mp4';
+  const openTrailer = `<a href="${trailer}">${l('Open the video file','打开视频文件')}</a>`;
   const galleryScenes = scenes.filter(([id]) => ['street','ferry','snow'].includes(id));
   const companions = [
     ['wenzhou','闻舟','Wen Zhou','近身反击','Close-range counterattacker','不肯交过路钱的行客。嘴上说各走各的，遇见堵路的人却总先停步。','A traveler who refuses to pay road tolls. He talks of going his own way, yet stops first when someone blocks the road.','破势','Po Shi','重击一名敌人，无视防御与防御姿态。','A heavy strike against one enemy that ignores defense and defensive stance.'],
@@ -256,7 +258,12 @@ ${[['pickleball','pickleball','court-thumb',pName,l('01 / Gameplay','01 / 实机
 <p class="lede">${l('“Another one.” Wake on the banks of a painted river, reopen a tavern, and follow the trail of six travelers who came before you.','「……又来了一个。」在水墨河岸醒来，重开听潮酒馆，沿着前客留下的线索，寻找六位旅人的去向。')}</p>
 ${action(game,play)}<small class="play-note">${l('No account · Local saves · Game in Chinese','免注册 · 本机存档 · 中文游戏')}</small></div><img class="traveler" src="media/traveler-f-cut.webp" alt="" width="760" height="1140"></div></section>
 <div class="wrap journal">
-<nav class="scroll-contents" aria-label="${l('Explore the game','游戏介绍目录')}"><a href="#story">${l('Story','画中故事')}</a><a href="#tavern">${l('Tavern &amp; combat','酒馆与战斗')}</a><a href="#characters">${l('Characters &amp; skills','人物与本领')}</a><a href="#arena">${l('群英会 arena','群英会')}</a><a href="#gallery-title">${l('Scenes','画卷实景')}</a></nav>
+<nav class="scroll-contents" aria-label="${l('Explore the game','游戏介绍目录')}"><a href="#trailer">${l('Trailer','预告片')}</a><a href="#story">${l('Story','画中故事')}</a><a href="#tavern">${l('Tavern &amp; combat','酒馆与战斗')}</a><a href="#characters">${l('Characters &amp; skills','人物与本领')}</a><a href="#arena">${l('群英会 arena','群英会')}</a><a href="#gallery-title">${l('Scenes','画卷实景')}</a></nav>
+<section class="scroll-chapter scroll-trailer" id="trailer" aria-labelledby="trailer-title"><div>
+<p class="eyebrow">${l('55 seconds','55 秒')}</p><h2 id="trailer-title">${l('Gameplay trailer','实机预告片')}</h2>
+<p>${l('Brew wine at Tīngcháo Tavern, then see ink-wash special moves in battle.','从听潮酒馆试酿，到战斗里施展水墨奥义，看看《卷中客》是怎么玩的。')}</p></div>
+<div><figure class="player"><video controls playsinline preload="none" poster="media/juanzhongke-trailer.webp" src="${trailer}" aria-labelledby="trailer-title">${openTrailer}</video></figure>
+<p class="trailer-error" hidden role="status">${l('The trailer couldn’t load.','预告片未能载入。')} ${openTrailer}</p></div></section>
 <section class="scroll-chapter" id="story" aria-labelledby="story-title"><p class="eyebrow">${l('A mystery across different years','同一片土地，不同的年月')}</p><h2 id="story-title">${l('Why “another one”?','为何是「又来了一个」？')}</h2>
 <div class="story-columns"><div><p>${l('Beyond River Street, the reed marsh and Springwater Town, the paths cross the same land in different years. Stone marks, an old account sheet and a silent bell trace the travelers who entered before you. Their stories reach Tīngcháo Tavern through its guests.','河街、苇荡、春水镇，连着同一片土地的不同年月。苇石刻痕、亭中旧账纸、旧渡的哑铃铛，留下前客的踪迹；听潮酒馆的来客，把这些往事带到你面前。')}</p></div>
 <div><p>${l('Shi Que, Ling Shuo, Bai Zhu, Wei Jiu, Xing Mu and the Registrar are the six former travelers. Their halls span a mountain courtyard, a snow pass, a clinic, a gambling house, a storytelling tower and a registry. Each holds an old object—and a reason its owner cannot leave the painting.','石阙、凌朔、白术、卫九、醒木、誊录官，是先你入卷的六位前客。山寨石院、寒关雪庭、济生堂、千金坊、听雨楼、誊录司，各藏着一件旧物，也藏着他们迟迟不肯离开画卷的心结。')}</p></div></div></section>
