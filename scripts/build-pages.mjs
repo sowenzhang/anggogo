@@ -35,9 +35,10 @@ const guide = 'juanzhongke-guide';
 const offline = 'juanzhongke-offline';
 const aoyi = 'juanzhongke-aoyi';
 const isJuanArticle = id => id === guide || id === offline || id === aoyi;
-const filename = (id, zh) => isJuanArticle(id) ? `${id}/index.html` : id === 'home' ? (zh ? 'zh.html' : 'index.html') : `${id}${zh ? '-zh' : ''}.html`;
-// Links to the English home page use its directory URL, which is also its canonical address.
-const href = (id, zh, root = '') => isJuanArticle(id) ? `/${id}/` : id === 'home' && !zh ? root || './' : root + filename(id, zh);
+// The guides were first published in Chinese at /<id>/; their English editions live one level down at /<id>/en/.
+const filename = (id, zh) => isJuanArticle(id) ? `${id}/${zh ? '' : 'en/'}index.html` : id === 'home' ? (zh ? 'zh.html' : 'index.html') : `${id}${zh ? '-zh' : ''}.html`;
+// Links to the English home page and to the guides use directory URLs, which are also their canonical addresses.
+const href = (id, zh, root = '') => isJuanArticle(id) ? `/${id}/${zh ? '' : 'en/'}` : id === 'home' && !zh ? root || './' : root + filename(id, zh);
 const address = file => ORIGIN + file.replace(/(^|\/)index\.html$/, '$1');
 const time = sec => `00:${String(sec).padStart(2,'0')}`;
 const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -51,11 +52,11 @@ const baidu = (url, title, description, published, updated) => ld({
   '@context': 'https://ziyuan.baidu.com/contexts/cambrian.jsonld', '@id': url, title,
   ...([...description].length <= 120 && { description }), pubDate: beijing(published), upDate: beijing(updated)
 });
-const social = ({ url, title, description, card, alt, zh, article }) => [
+const social = ({ url, title, description, card, alt, zh }) => [
   `<meta property="og:type" content="website"><meta property="og:site_name" content="${zh ? '昂狗狗工作室' : 'angGoGo Studio'}">`,
   `<meta property="og:title" content="${text(title)}"><meta property="og:description" content="${text(description)}"><meta property="og:url" content="${url}">`,
   `<meta property="og:image" content="${ORIGIN}media/${card}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${text(alt)}">`,
-  `<meta property="og:locale" content="${zh ? 'zh_CN' : 'en_US'}">${article ? '' : `<meta property="og:locale:alternate" content="${zh ? 'en_US' : 'zh_CN'}">`}<meta name="twitter:card" content="summary_large_image">`
+  `<meta property="og:locale" content="${zh ? 'zh_CN' : 'en_US'}"><meta property="og:locale:alternate" content="${zh ? 'en_US' : 'zh_CN'}"><meta name="twitter:card" content="summary_large_image">`
 ].join('\n');
 // Baidu conventions: declare the responsive layout for every device and ask proxies not to transcode the page.
 const crawl = '<meta name="applicable-device" content="pc,mobile"><meta http-equiv="Cache-Control" content="no-transform">';
@@ -109,8 +110,8 @@ for (const zh of [false,true]) {
       index ? `<meta name="keywords" content="${text(keywords.join(','))}">` : '<meta name="robots" content="noindex">',
       `<meta name="theme-color" content="${dark(id) ? '#1a0f14' : '#171622'}">${crawl}`,
       id === 'home' && !zh && Object.entries(VERIFY).filter(([,code]) => code).map(([name,code]) => `<meta name="${name}" content="${text(code)}">`).join(''),
-      index && `<link rel="canonical" href="${self}">${article ? '' : [false,true].map(c => `<link rel="alternate" hreflang="${c ? 'zh-Hans' : 'en'}" href="${address(filename(id,c))}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${address(filename(id,false))}">`}`,
-      id !== '404' && social({url:self,title,description,card,alt,zh,article}),
+      index && `<link rel="canonical" href="${self}">${[false,true].map(c => `<link rel="alternate" hreflang="${c ? 'zh-Hans' : 'en'}" href="${address(filename(id,c))}">`).join('')}<link rel="alternate" hreflang="x-default" href="${address(filename(id,false))}">`,
+      id !== '404' && social({url:self,title,description,card,alt,zh}),
       `<link rel="icon" href="${root}favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="${root}media/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="${root}media/apple-touch-icon.png">`,
       `<link rel="preload" href="${root}fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>`,
       `<link rel="stylesheet" href="${root}studio.css">${id === 'home' ? '<link rel="stylesheet" href="showtime.css">' : ''}<script defer src="${root}studio.js"></script>`,
@@ -124,7 +125,7 @@ ${head(stamp)}</head><body class="${article ? 'page-juan-zhong-ke page-juan-arti
 <a class="skip" href="#main">${l('Skip to content','跳到正文')}</a>
 <header class="mast"><div class="wrap bar"><a class="brand" href="${go('home')}" aria-label="${studio}"><img src="${root}media/brand-${dark(id) ? 'house' : 'night'}.jpg" width="200" height="250" alt=""><span>angGoGo<small>STUDIO</small></span></a>
 ${id === 'home' ? `<span class="house-sign">${l('Independent game studio','独立游戏工作室')}</span>` : ''}<nav aria-label="${l('Studio navigation','工作室导航')}"><a href="${go('home')}"${id === 'home' ? ' aria-current="page"' : ''}>${l('Games','游戏')}</a><a href="${go('about')}"${id === 'about' ? ' aria-current="page"' : ''}>${l('About','关于我们')}</a></nav>
-${article ? '' : `<div class="language" role="group" aria-label="${l('Language','页面语言')}">${[false,true].map(c=>`<a href="${href(id === '404' ? 'home' : id,c,root)}" lang="${c?'zh-CN':'en'}" hreflang="${c?'zh-Hans':'en'}"${id !== '404' && c===zh?' aria-current="page"':''}>${c?'中文':'EN'}</a>`).join('')}</div>`}
+<div class="language" role="group" aria-label="${l('Language','页面语言')}">${[false,true].map(c=>`<a href="${href(id === '404' ? 'home' : id,c,root)}" lang="${c?'zh-CN':'en'}" hreflang="${c?'zh-Hans':'en'}"${id !== '404' && c===zh?' aria-current="page"':''}>${c?'中文':'EN'}</a>`).join('')}</div>
 </div></header><main id="main">${content}</main>
 <footer><div class="wrap foot"><span><strong>angGoGo Studio</strong> <span lang="zh-CN">昂狗狗工作室</span></span>
 <nav class="footer-links" aria-label="${l('Footer links','页脚链接')}"><a href="https://minibreaks.io/" rel="noreferrer">minibreaks.io</a><a href="https://nearbygame.com/" rel="noreferrer">nearbygame.com</a>
@@ -286,55 +287,62 @@ ${action(game,play)}<small class="play-note">${l('Free to play · No account · 
 <img src="media/scenes/${id}-960.webp" srcset="media/scenes/${id}-960.webp 960w, media/scenes/${id}.webp 2560w" sizes="(max-width: 760px) 95vw, (min-width: 1440px) 430px, 30vw" width="2560" height="1440" loading="lazy" alt="${l(alt,cnAlt)}"><span aria-hidden="true">⤢</span></a><figcaption><span>0${i+1}</span> ${l(en,cn)}</figcaption></figure>`).join('')}</div></section>
 <div class="demo-info"><div><p class="eyebrow">${l('Traveler’s notes','旅人手记')}</p><h2>${l('Your first steps.','从这里入卷。')}</h2></div><div><p>${l('A/D or arrows to walk · E to interact · J for the journal.','A / D 或方向键行走 · E 互动 · J 任务簿。')}</p>
 <p>${l('Autosaves stay in this browser on this device. Clearing site data or closing a private session can erase them; saves do not sync across browsers.','进度自动保存在本机浏览器，不跨浏览器同步。清除网站数据或关闭无痕窗口可能丢失存档。')}</p>
-${zh ? `<nav class="scroll-contents" aria-label="卷中客攻略"><a href="${href(guide,zh)}">新手攻略：开店、打猎与土地公</a><a href="${href(offline,zh)}">如何安装并离线游玩</a><a href="${href(aoyi,zh)}">奥义怎么解锁、怎么放</a></nav>` : `<p><strong>Player guides</strong> (in Chinese only):</p><nav class="scroll-contents" aria-label="Player guides, in Chinese only"><a href="${href(guide,zh)}" hreflang="zh-Hans">Beginner walkthrough: tavern, hunting and the Earth God</a><a href="${href(offline,zh)}" hreflang="zh-Hans">Install and play offline</a><a href="${href(aoyi,zh)}" hreflang="zh-Hans">Ultimate moves (奥义): unlocking and using them</a></nav>`}${action(game,play)}</div></div></div>
+${zh ? '' : '<p><strong>Player guides</strong></p>'}<nav class="scroll-contents" aria-label="${l('Player guides','卷中客攻略')}"><a href="${href(guide,zh)}">${l('Beginner walkthrough: tavern, hunting and the Earth God','新手攻略：开店、打猎与土地公')}</a><a href="${href(offline,zh)}">${l('Install and play offline','如何安装并离线游玩')}</a><a href="${href(aoyi,zh)}">${l('Ultimates: unlocking and using them','奥义怎么解锁、怎么放')}</a></nav>${action(game,play)}</div></div></div>
 <a class="action floating-play" href="${game}" hidden>${play} ${arrow}</a>
 <dialog class="viewer" aria-labelledby="viewer-label"><header><strong id="viewer-label"></strong><button class="close" type="button">${l('Close','关闭')} ×</button></header><img class="enlarged" alt=""><div class="viewer-nav"><button type="button" data-step="-1">← ${l('Previous','上一幅')}</button><a class="original-file">${l('Open original','打开原图')} ↗</a><button type="button" data-step="1">${l('Next','下一幅')} →</button></div></dialog>`);
-  if (zh) {
+  {
     const gameLink = `/${game}`;
-    const titles = {
+    const titles = zh ? {
       [guide]: '卷中客新手攻略：第一次进入画卷该做什么？',
       [offline]: '如何安装卷中客并离线游玩？',
       [aoyi]: '卷中客的奥义怎么解锁、怎么放？'
+    } : {
+      [guide]: 'Guest of the Scroll beginner guide: what to do when you first step into the scroll',
+      [offline]: 'How to install Guest of the Scroll and play offline',
+      [aoyi]: 'Guest of the Scroll ultimates: how to unlock and use them'
     };
     const article = (id, description, sections) => {
       const title = titles[id];
       const more = Object.keys(titles).filter(other => other !== id);
       shell(id,{
-        title,description,card:'share-juan.jpg',alt:'《卷中客》：年轻旅人站在水墨山水前',
-        schema:self => ({'@type':'Article',headline:title,description,inLanguage:'zh-Hans',mainEntityOfPage:self,image:`${ORIGIN}media/share-juan.jpg`,author:organization})
+        title,description,card:'share-juan.jpg',alt:l('Guest of the Scroll: a young traveler before an ink-wash landscape','《卷中客》：年轻旅人站在水墨山水前'),
+        schema:self => ({'@type':'Article',headline:title,description,inLanguage:l('en','zh-Hans'),mainEntityOfPage:self,image:`${ORIGIN}media/share-juan.jpg`,author:organization})
       },`
-<section class="scroll-head"><div class="wrap article-head"><a class="crumb" href="/${url('juan-zhong-ke')}">← 卷中客游戏介绍</a>
-<p class="eyebrow">卷中客 / 旅人手记</p><h1>${title}</h1><p class="lede">${description}</p>${action(gameLink,play)}</div></section>
+<section class="scroll-head"><div class="wrap article-head"><a class="crumb" href="/${url('juan-zhong-ke')}">← ${l('About Guest of the Scroll','卷中客游戏介绍')}</a>
+<p class="eyebrow">${l('Guest of the Scroll / Traveler’s notes','卷中客 / 旅人手记')}</p><h1>${title}</h1><p class="lede">${description}</p>${action(gameLink,play)}</div></section>
 <article class="wrap journal article-journal">
-<nav class="scroll-contents" aria-label="本文目录">${sections.map(([key,heading])=>`<a href="#${key}">${heading}</a>`).join('')}</nav>
+<nav class="scroll-contents" aria-label="${l('In this guide','本文目录')}">${sections.map(([key,heading])=>`<a href="#${key}">${heading}</a>`).join('')}</nav>
 ${sections.map(([key,heading,body])=>`<section class="scroll-chapter" id="${key}"><h2>${heading}</h2>${body}</section>`).join('\n')}
-<nav class="scroll-contents" aria-label="继续阅读">${more.map(other=>`<a href="${href(other,zh)}">${titles[other]}<span class="article-link-tail">&nbsp;→</span></a>`).join('')}</nav>
-<a class="crumb" href="/${url('juan-zhong-ke')}">← 回到卷中客游戏介绍</a></article>
+<nav class="scroll-contents" aria-label="${l('Keep reading','继续阅读')}">${more.map(other=>`<a href="${href(other,zh)}">${titles[other]}<span class="article-link-tail">&nbsp;→</span></a>`).join('')}</nav>
+<a class="crumb" href="/${url('juan-zhong-ke')}">← ${l('Back to Guest of the Scroll','回到卷中客游戏介绍')}</a></article>
 <a class="action floating-play" href="${gameLink}" hidden>${play} ${arrow}</a>`);
     };
     const shot = (name,caption,alt) => {
       const src = `/media/juanzhongke-guide/${name}.webp`;
-      return `<figure class="plate article-shot"><a href="${src}" class="scene-link" target="_blank" rel="noopener noreferrer" aria-label="新标签页查看原图：${caption}"><img src="${src}" width="1280" height="720" loading="lazy" alt="${alt}"><span aria-hidden="true">⤢</span></a><figcaption>${caption}</figcaption></figure>`;
+      return `<figure class="plate article-shot"><a href="${src}" class="scene-link" target="_blank" rel="noopener noreferrer" aria-label="${l('Open full image in a new tab: ','新标签页查看原图：')}${caption}"><img src="${src}" width="1280" height="720" loading="lazy" alt="${alt}"><span aria-hidden="true">⤢</span></a><figcaption>${caption}</figcaption></figure>`;
     };
     // Short looping clips; people who ask for reduced motion get a still frame instead.
     const clip = (name,width,height,caption,alt) => {
       const base = `/media/juanzhongke-guide/${name}`;
-      return `<figure class="plate article-shot article-clip"><picture><source media="(prefers-reduced-motion: reduce)" srcset="${base}.webp"><img id="${name}-animation" src="${base}.webp" data-still-src="${base}.webp" data-animation-src="${base}.gif" width="${width}" height="${height}" loading="lazy" alt="${alt}"></picture><button class="article-clip-toggle" type="button" aria-controls="${name}-animation" hidden>播放动画</button><figcaption>${caption}</figcaption></figure>`;
+      return `<figure class="plate article-shot article-clip"><picture><source media="(prefers-reduced-motion: reduce)" srcset="${base}.webp"><img id="${name}-animation" src="${base}.webp" data-still-src="${base}.webp" data-animation-src="${base}.gif" width="${width}" height="${height}" loading="lazy" alt="${alt}"></picture><button class="article-clip-toggle" type="button" aria-controls="${name}-animation" hidden>${l('Play animation','播放动画')}</button><figcaption>${caption}</figcaption></figure>`;
     };
-    article(guide, '从河岸醒来，到听潮酒馆开张。照着实机截图把开局走一遍，顺路找到苇荡猎场，最后说说怎么请土地公同行。', [
+    const roster = (caption,alt) => `<figure class="plate article-shot article-clip"><img src="/media/juanzhongke-guide/aoyi-roster.webp" width="880" height="307" loading="lazy" alt="${alt}"><figcaption>${caption}</figcaption></figure>`;
+    const shotNote = '<p><em>Heads up: our screenshots are from the Chinese version of the game. The button names we quote are the English ones, so go by the text.</em></p>';
+    if (zh) {
+    article(guide, '一睁眼躺在河岸上，啥也不知道？别慌。照着实机截图把开局走一遍，一路走到听潮酒馆开张，顺手找到苇荡猎场，最后把土地公请来同行。', [
       ['start','01 / 落笔入卷',`<ol>
-<li>打开<a href="${gameLink}">卷中客</a>。有存档就点「继续旅程」。第一次玩点「新的旅程」，选男主或女主，名字定好后点「落笔，入卷」。开场影片可以跳过。${shot('start','选好旅人，起个名字，点「落笔，入卷」。','身份选择画面显示男主、女主、旅人姓名和落笔入卷按钮。')}</li>
+<li>打开<a href="${gameLink}">卷中客</a>。有存档就点「继续旅程」。第一次玩点「新的旅程」，选男主或女主，名字定好后点「落笔，入卷」。开场影片想跳就跳，我们不介意（真的）。${shot('start','选好旅人，起个名字，点「落笔，入卷」。','身份选择画面显示男主、女主、旅人姓名和落笔入卷按钮。')}</li>
 <li>你会在河岸上醒来。往右走，土地公有几句开场白，听完就好。<p class="article-controls"><strong>操作：</strong>电脑上按 <kbd>A</kbd> / <kbd>D</kbd> 或方向键走路，按住 <kbd>Shift</kbd> 跑，<kbd>E</kbd> 互动。手机平板按住「向左」「向右」走，看到互动提示点一下。</p></li>
 </ol>`],
       ['road','02 / 和闻舟拆路障',`<ol>
 <li>沿河岸往东走，也就是画面右边。桥边站着一位「桥边的行客」，跟他说话，选「一起拆了路障」，闻舟就入队了。</li>
-<li>再往右，互动「拆路障」，布阵画面点「开战」。第一战没有自动作战，得自己来。己方速度条满了，选普攻或者能用的本领，再点敌人。先盯着一个打倒。赢了以后听完对白，闻舟会送你一张自动作战符。${shot('road-battle','第一战只能手动：选「普攻」或本领，再点敌人。','拆路障战斗中，旅人和闻舟在场，画面显示可选战斗指令。')}</li>
+<li>再往右，互动「拆路障」，布阵画面点「开战」。第一战没有自动作战，得自己来。己方速度条满了，选普攻或者能用的本领，再点敌人。别分散火力，盯着一个先打倒。赢了以后听完对白，闻舟会送你一张自动作战符，先留着，下一仗就用得上。${shot('road-battle','第一战只能手动：选「普攻」或本领，再点敌人。','拆路障战斗中，旅人和闻舟在场，画面显示可选战斗指令。')}</li>
 <li>接着往东，看到「向东过桥 · 听潮河街」，互动一下就进河街了。</li>
 </ol>`],
       ['tavern','03 / 送回补给，让酒馆开张',`<ol>
 <li>进了河街先往右走，酒馆门口会有段对白。门上还挂着「歇业」。再往右几步就是柳掌柜，选「接下委托：去苇荡护送补给」。${shot('commission','先找柳掌柜接委托。','柳掌柜的对话选项里有接下委托：去苇荡护送补给。')}</li>
-<li>走到河街东口，互动「去苇荡」。进去继续往右，找到「护送补给」开打。把敌人打倒算赢，撑到接应船靠岸也算。不想一直盯着，可以用上一战拿到的符，开「自动」。</li>
-<li>打完往左走，从西口「回听潮河街交差」，再去找柳掌柜。交了差酒馆就开了，没有另外的开店按钮。想确认一下的话，往掌柜左边走几步，互动「听潮酒馆 · 进门到柜台」，进得去就对了。</li>
+<li>走到河街东口，互动「去苇荡」。进去继续往右，找到「护送补给」开打。把敌人打倒算赢，撑到接应船靠岸也算。懒得一直盯着？把上一战拿到的符用上，开「自动」。</li>
+<li>打完往左走，从西口「回听潮河街交差」，再去找柳掌柜。交了差酒馆就开了。没有另外的开店按钮，不少人在这儿找了半天。想确认一下的话，往掌柜左边走几步，互动「听潮酒馆 · 进门到柜台」，进得去就对了。</li>
 </ol>`],
       ['hunt','04 / 找到苇荡猎场',`<p>酒馆一开就能打猎。土地公请没请到，都不影响。</p><ol>
 <li>从河街东口进苇荡，往右走一小段，有一丛「晃动的苇草 · 打猎」，互动它。</li>
@@ -343,8 +351,8 @@ ${sections.map(([key,heading,body])=>`<section class="scroll-chapter" id="${key}
 </ol>`],
       ['earth-god','后续 / 请土地公同行',`<p>快速传送「穿」要等土地公同行才有。请他之前，还得先在商站打赢收路使。</p><ol>
 <li>开店交差以后，河街上有位「弹琴的姑娘」，可以去聊聊，请会疗伤的阿绫入队。这步可做可不做，跟请土地公没关系。</li>
-<li>穿过苇荡，从东口「去商站」，一路往右找「商站 · 收路使」。他身边只要还有人，受的伤就减半，所以先收拾守卫和弩手。弩手站在后排，用远程攻击打。三个人都倒下才算赢，赢了会拿到纸路契。</li>
-<li>船不用上。原路往西走回去：回苇荡，回听潮河街，再回河岸。走到开场遇见的那位老人身边，互动「问土地公」，对白完了选「请他同行」。右上角会多出一个「穿」，按 <kbd>T</kbd> 或点它，就能去已经到过的地方。</li>
+<li>穿过苇荡，从东口「去商站」，一路往右找「商站 · 收路使」。他身边只要还有人，受的伤就减半，所以别急着打他，先收拾守卫和弩手。弩手站在后排，用远程攻击打。三个人都倒下才算赢，赢了会拿到纸路契。</li>
+<li>船不用上。原路往西走回去：回苇荡，回听潮河街，再回河岸。走到开场遇见的那位老人身边，互动「问土地公」，对白完了选「请他同行」。右上角会多出一个「穿」，按 <kbd>T</kbd> 或点它，就能去已经到过的地方。从此不用来回跑断腿了。</li>
 </ol>`]
     ]);
     article(offline, '安装只是多一个启动图标。想断网也能玩，得在游戏里把整卷资源下完。不安装，照样可以离线玩。', [
@@ -356,7 +364,7 @@ ${sections.map(([key,heading,body])=>`<section class="scroll-chapter" id="${key}
 <li><strong>Mac Safari：</strong>「文件」菜单里有「添加到程序坞」的话，选它。</li></ul>
 <p>找不到安装按钮也没事。跳过这步，在原来的浏览器里接着下离线资源就行。</p>`],
       ['download','02 / 联网下载整卷',`<ol>
-<li>联网打开卷中客。用你以后要玩的那个浏览器或应用，别开无痕窗口。标题页点「安装与离线游玩」；已经进了游戏，就点右上角「设」，再点「安装与离线游玩」。安装版上它可能叫「离线游玩」。</li>
+<li>联网打开卷中客。用你以后要玩的那个浏览器或应用。别开无痕窗口，一关就全没了。标题页点「安装与离线游玩」；已经进了游戏，就点右上角「设」，再点「安装与离线游玩」。安装版上它可能叫「离线游玩」。</li>
 <li>点「下载离线资源」。整卷连开场影片一起下，最好连 Wi-Fi。下载时可以关掉面板接着玩。关掉游戏的话下载可能会停，下次打开点「继续下载」。</li>
 <li>如果显示「离线资源已下载」并提示重开，把卷中客的窗口全关了，再用原网址或图标打开。<strong>看到「可完整离线游玩」才算准备好。</strong></li>
 </ol>`],
@@ -370,9 +378,9 @@ ${sections.map(([key,heading,body])=>`<section class="scroll-chapter" id="${key}
 </ul>`]
     ]);
     article(aoyi, '奥义就是大招，每三个回合能放一次。主角打赢第一仗就有，伙伴要先晋级。这里讲清楚怎么解锁、什么时候能放、怎么放，后面附十招的效果。', [
-      ['what','01 / 奥义是什么',`<p>奥义是角色的大招。放的时候整个画面暗下来，冒出一只水墨画的灵兽，比普通本领猛得多。</p>
+      ['what','01 / 奥义是什么',`<p>奥义是角色的大招。放的时候整个画面暗下来，冒出一只水墨画的灵兽，比普通本领猛得多。说实话，这是我们自己最爱看的一段。</p>
 <p>主角有两招，飞白和点睛。伙伴里有八个人各有一招。在随行名册里，人物左上角带「奥」字的就是有奥义的。红色是已经能用，灰色是还没解锁。布阵和群英谱里也是这个标记。</p>
-<figure class="plate article-shot article-clip"><img src="/media/juanzhongke-guide/aoyi-roster.webp" width="880" height="307" loading="lazy" alt="随行名册里，小满和闻舟左上角是红色的奥字，阿绫左上角是灰色的奥字。"><figcaption>小满、闻舟的「奥」是红的，阿绫还没晋级，是灰的。</figcaption></figure>`],
+${roster('小满、闻舟的「奥」是红的，阿绫还没晋级，是灰的。','随行名册里，小满和闻舟左上角是红色的奥字，阿绫左上角是灰色的奥字。')}`],
       ['unlock','02 / 怎么解锁',`<p><strong>主角：</strong>打赢第一场仗就有「飞白」。升到 8 级再解锁「点睛」。</p>
 <p>伙伴只要晋一阶，不用打二阶切磋。回开业后的听潮酒馆，在柜台点「翻名册」，再点伙伴的头像。往下看「晋级」那栏，缺什么就写在「还要」后面。</p>
 <h3>拿闻舟的「借道」举个例子</h3>
@@ -381,7 +389,7 @@ ${sections.map(([key,heading,body])=>`<section class="scroll-chapter" id="${key}
 <li>备好 <strong>3 份蛇皮</strong>。缺的话去<a href="${href(guide,zh)}#hunt">苇荡打猎</a>，赢一场给 2 份。回名册选闻舟，点「交付委托」，交的是「给河街挑夫缝三双草鞋」。</li>
 <li>酒架上要有一瓶<strong>中级或更好的姜火烧</strong>。在柜台点「去酒窖酿酒」，选姜火烧，点「手动控火」酿一缸。万一只出了普通的，下次点「自动酿酒」就能酿出中级。每缸要等两段路才上架。看到酒了可以点「留」，免得客人喝掉，晋级照样能用。</li>
 </ol>
-<p>都齐了就在名册里点「敬心头好晋级」。闻舟喝掉那瓶酒，晋为「游侠」，「借道」就解锁了。</p>
+<p>都齐了就在名册里点「敬心头好晋级」。闻舟喝掉那瓶酒，晋为「游侠」，「借道」就到手了。</p>
 <h3>其他伙伴要交什么、喝什么？</h3>
 <p>也是先到 3 级，交了材料再晋级。下面的酒都要中级或更好。</p>
 <ul>
@@ -426,6 +434,113 @@ ${clip('aoyi-sandie',480,270,'三叠：阿绫一曲，白鹤飞过全队。','�
 <li>群英会里不能用奥义。</li>
 </ul>`]
     ]);
+    } else {
+      article(guide, 'You wake up on a riverbank with no clue what’s going on. Here’s the route from there to opening Tidewatch Tavern, with real screenshots. After that we’ll find the hunting spot in Reed Marsh and get the Earth God to tag along.', [
+        ['start','01 / Enter the scroll',`${shotNote}<ol>
+<li>Open <a href="${gameLink}">Guest of the Scroll</a>. It goes with your browser’s language, and if it guesses wrong you can switch under Language on the title screen. Got a save? Hit “Continue”. First time? Hit “New journey”, pick the male or female traveler, give them a name and hit “Enter the scroll”. You can skip the opening film. We won’t be offended. Much.${shot('start','Pick your traveler, name them, then “Enter the scroll”.','The traveler selection screen with the male and female travelers, a name field and the Enter the scroll button.')}</li>
+<li>You come to on the riverbank. Walk right and the Earth God has a few words for you. Just listen, there’s nothing to do yet.<p class="article-controls"><strong>Controls:</strong> on a computer it’s <kbd>A</kbd> / <kbd>D</kbd> or the arrow keys to walk, hold <kbd>Shift</kbd> to run, <kbd>E</kbd> to interact. On a phone or tablet, hold Left or Right to walk and tap the prompt when it pops up.</p></li>
+</ol>`],
+        ['road','02 / Clear the roadblock with Wen Zhou',`<ol>
+<li>Head east along the river (right side of your screen). There’s a “Traveler by the bridge”. Talk to him and pick “Clear the roadblock together”. That’s Wen Zhou, and he’s with you now.</li>
+<li>Keep walking right to “Clear the roadblock”, interact, then hit “Fight” on the formation screen. No auto-battle for this one, it’s all you. When an ally’s turn bar fills up, pick “Attack” or a skill you can use, then click an enemy. Gang up on one of them until they drop, then move on. Win, sit through the chat afterward, and Wen Zhou hands you an Auto-battle Talisman. Hang on to it.${shot('road-battle','First fight is all you: pick “Attack” or a skill, then click an enemy.','The roadblock battle with the traveler and Wen Zhou, showing the available battle commands.')}</li>
+<li>Keep going east to “Cross east · Tidewatch Street” and interact. Welcome to Tidewatch Street.</li>
+</ol>`],
+        ['tavern','03 / Bring back the supplies and open the tavern',`<ol>
+<li>Walk right. You get a little scene at the tavern door, and yep, the sign still says “Closed”. A few steps past it is Innkeeper Liu. Pick “Accept errand: Escort supplies through Reed Marsh”.${shot('commission','Innkeeper Liu has your first errand.','Innkeeper Liu’s dialogue options include Accept errand: Escort supplies through Reed Marsh.')}</li>
+<li>Go to the east end of the street and interact with “To Reed Marsh”. Keep walking right until you find “Escort supplies” and start the fight. You win if you knock everyone out, or if you just hang on until the relief boat shows up. Don’t feel like babysitting it? Burn that talisman from before and switch on “Auto”.</li>
+<li>When it’s over, walk back left, leave through the west exit (“West · Report back on Tidewatch Street”) and talk to Innkeeper Liu again. That’s it, the tavern’s open. There’s no separate open-the-shop button, and plenty of people go hunting for one. Want to be sure? Walk a few steps left of Liu and interact with “Tidewatch Tavern · Go in to the counter”. If it lets you in, you’re good.</li>
+</ol>`],
+        ['hunt','04 / Find the Reed Marsh hunting grounds',`<p>Hunting opens up the moment the tavern does. You don’t need the Earth God for it.</p><ol>
+<li>Go into Reed Marsh from the east end of Tidewatch Street and walk right a little. See the “Rustling reeds · Hunt”? Interact with it.</li>
+<li>“Hunt in person” works straight away, no warm-up hunt needed. Not in the mood today? “Skip the hunt” is right there.${shot('hunting','“Hunt in person” starts the fight. Sweeps unlock later.','The Reed Marsh hunting menu offers Hunt in person, Talisman sweep and Skip the hunt.')}</li>
+<li>“Talisman sweep” takes a bit more: three wins in person, level 3, and it eats a talisman every time.</li>
+</ol>`],
+        ['earth-god','Next / Invite the Earth God along',`<p>No burrow travel (the “T” button) until the Earth God is traveling with you. And he won’t come until you’ve beaten the Toll Collector at the Trading Post.</p><ol>
+<li>Once the tavern’s open, there’s a “Girl with a zither” on Tidewatch Street. Go say hi and you can ask A Ling to join. She heals, which is lovely, but she’s optional and has nothing to do with the Earth God.</li>
+<li>Cross Reed Marsh and take the east exit (“East along the river · To the Trading Post”). Keep going right to “Trading Post · Toll Collector”. Here’s the catch: as long as anyone’s still standing next to him, he only takes half damage. So take out the guard and the crossbowman first. The crossbowman hangs out in the back row, so you need ranged attacks to reach him. Drop all three and you get the Paper-road Deed.</li>
+<li>Skip the boat. Walk back west the way you came: Reed Marsh, Tidewatch Street, then the riverbank. Find the old man from the very start, interact with “Talk to the Earth God”, and once he’s done talking pick “Invite him along”. A “T” button shows up at the top right. Press <kbd>T</kbd> or tap it and you can hop to anywhere you’ve already been. Your feet will thank you.</li>
+</ol>`]
+      ]);
+      article(offline, 'Installing just gives you an icon to launch from. What actually lets you play offline is downloading the whole scroll inside the game, and you can do that without installing anything.', [
+        ['install','01 / Optional: add the game to your device',`<p>Get online and open <a href="${gameLink}">the game itself</a>, not this studio page about it. On the title screen, tap “Install &amp; play offline”. Already mid-game? It’s under ⚙ Settings at the top right.</p>
+<aside class="article-safety"><strong>Safari players, read this first:</strong> if you open the game from your Home Screen or Dock, Safari treats it as a separate place and your saves don’t come along. Already have progress? Stay in your normal Safari tab and jump to “02 / Download the whole scroll”. Starting fresh and want to play from an icon? Add the icon as below, open it, and download from there.</aside>
+<ul><li><strong>Chrome / Edge on a computer:</strong> if the panel shows “Install Guest of the Scroll”, click it and confirm. The install icon in the address bar or the browser menu works too.</li>
+<li><strong>Chrome on Android:</strong> use the game’s install button, or “Install app” in Chrome’s menu. Some versions hide it under “Add to Home screen”.</li>
+<li><strong>iPhone / iPad:</strong> open the game in Safari, tap Share, pick “Add to Home Screen”, then “Add”.</li>
+<li><strong>Safari on Mac:</strong> if the File menu has “Add to Dock”, use that.</li></ul>
+<p>No install button anywhere? Don’t sweat it. Skip this step and download the offline files right in your browser.</p>`],
+        ['download','02 / Download the whole scroll',`<ol>
+<li>Get online and open Guest of the Scroll in the browser or app you’re actually going to play in. Not a private window, it forgets everything when you close it. On the title screen, tap “Install &amp; play offline”. Already in the game? Tap ⚙ at the top right, then “Install &amp; play offline”. In the installed app it might just say “Offline play”.</li>
+<li>Tap “Download offline files”. It grabs the whole scroll, opening film and all, so use Wi-Fi if you can. You can close the panel and keep playing while it downloads. Close the game, though, and the download may stop. No big deal, just tap “Resume download” next time.</li>
+<li>When it says the files are downloaded and asks you to reopen, close every Guest of the Scroll window, then open the same address or icon again. <strong>You’re only ready once it says “Ready for offline play”.</strong></li>
+</ol>`],
+        ['check','03 / Go offline and make sure it works',`<ol>
+<li>Test it before you leave the house. Close the game, turn off your connection, then open the same address in the same browser (or tap the icon). Hit “Continue” if you have a save. Made it in? You’re set.</li>
+<li>If it says the download is incomplete, get back online, go to that same browser or app and tap “Resume download”.</li>
+</ol><p><strong>A few things about storage:</strong></p><ul>
+<li>Your saves and offline files live on this device only. They don’t follow you to another browser or another device. And please don’t clear the browser’s site data, that wipes them.</li>
+<li>“Clear offline files” in the game only deletes the download. Your saves and settings stay put.</li>
+<li>Every now and then a browser clears out offline files on its own. If that happens, get online and download again.</li>
+</ul>`]
+      ]);
+      article(aoyi, 'Ultimates are your big flashy moves, and you get one every three turns. The traveler unlocks one after the first win. Companions have to be promoted first. Below is how to unlock them, when they’re ready, how to fire them off, and what all ten actually do.', [
+        ['what','01 / What is an ultimate?',`${shotNote}<p>An ultimate is a character’s big move. The screen goes dark, an ink-painted spirit beast shows up, and it hits way harder than any normal skill. Honestly, it’s our favorite part of a fight.</p>
+<p>The traveler gets two: Flying White and Dragon’s Eye. Eight of the companions have one each. In the Party roster, look for a little “U” badge in a character’s top-left corner (in our Chinese screenshots it’s 奥). Red means unlocked. Gray means not yet. You’ll see the same badge in Formation and in the Character collection.</p>
+${roster('Xiaoman and Wen Zhou are red. A Ling hasn’t been promoted yet, so she’s still gray.','In the party roster, Xiaoman and Wen Zhou have red ultimate badges at the top left and A Ling has a gray one.')}`],
+        ['unlock','02 / How to unlock them',`<p><strong>The traveler:</strong> win your first battle and Flying White is yours. Hit level 8 for Dragon’s Eye.</p>
+<p>Companions only need their first promotion. No tier 2 spar needed. Once the tavern’s open, go to the counter, tap “View roster” and pick a companion’s portrait. Scroll down to “Promotion”. Whatever you’re missing is listed after “Still needed:”.</p>
+<h3>Let’s do Wen Zhou’s Passing Through</h3>
+<ol>
+<li>Get Wen Zhou to level 3. Short on XP? Take him into fights. Talisman sweeps give zero XP, so they won’t help here.</li>
+<li>Grab <strong>3 Snakeskin</strong>. Not enough? <a href="${href(guide,zh)}#hunt">Hunt in Reed Marsh</a>, you get 2 per win. Back in the roster, pick Wen Zhou and tap “Deliver request”. The one you want is “Weave three pairs of straw sandals for the Tidewatch Street porters”.</li>
+<li>You need a bottle of <strong>Ginger Fire, Fine quality or better</strong>, on the wine shelf. At the counter, go to “Brew in cellar”, pick Ginger Fire and brew a vat with “Manual heat”. Only got Common? Use “Auto-brew” next time and you’ll get Fine. Each vat needs two journey legs before it hits the shelf. Once it’s there, tap “Keep” so your guests don’t drink it. A kept bottle still counts for the promotion.</li>
+</ol>
+<p>Got everything? Tap “Offer favorite to promote” in the roster. Wen Zhou drinks his wine, becomes a Wandering Knight, and Passing Through is unlocked. Nice.</p>
+<h3>What about everyone else?</h3>
+<p>Same deal: level 3, hand in the materials, promote. These wines all need to be Fine or better too.</p>
+<ul>
+<li><strong>A Ling (Three Refrains):</strong> Fine Snake Gall ×1, Osmanthus Wine.</li>
+<li><strong>Shi Que (Mountain Splitter):</strong> Snakeskin ×2, Ginger Fire.</li>
+<li><strong>Ling Shuo (Hold the Pass):</strong> Reed Dew ×2, Mellow Rice Wine.</li>
+<li><strong>Bai Zhu (Priceless Remedy):</strong> Reed Dew ×2, Bittersweet Gall Wine.</li>
+<li><strong>Wei Jiu (Turn the Tables):</strong> Snakeskin ×2, Mellow Rice Wine.</li>
+<li><strong>Xing Mu (Chapter Seven):</strong> Swallow Feather ×2, Osmanthus Wine.</li>
+<li><strong>Registrar (Vermilion Decree):</strong> Old Brass Buckle ×2, Mellow Rice Wine.</li>
+</ul>
+<p>No Bittersweet Gall Wine in your cellar? Wait for Merchant Cheng to drop by and buy the “Gall wine recipe” on the “Merchant” tab for 8 coins. Beating Chi Xiu in a spar gets you the recipe too.</p>`],
+        ['when','03 / When can you use one?',`<p>The count resets every battle. Once a character has taken 3 turns of their own, their ultimate is ready. Use it, and they need another 3 of their own turns before it’s back. So if nothing goes sideways, that’s turn 3, turn 6, turn 9.</p>
+<p>Stuff that trips people up: turns spent asleep still count. Sitting in reserve before you’ve stepped in doesn’t. And holding it doesn’t bank you a second one for later.</p>
+<p>Keep an eye on the nameplate. It counts down, like “Ult · 2”. When it’s ready it turns red and says “Ult · Ready”, and “Ult ready” pops up over the character’s head. The battle log gives you a shout too, the first time it’s ready each battle.</p>
+${clip('aoyi-trigger',720,216,'“Ult · Ready” on the nameplate, “Ultimate” in the command bar. Tap it, pick a target.','In battle, Xiaoman’s nameplate shows the ultimate is ready; the Ultimate command is chosen, then an enemy is selected.')}`],
+        ['how','04 / How to use one',`<ol>
+<li>On that character’s turn there’s a new “Ultimate” option in the command bar. Tap it or press <kbd>6</kbd> (it’s <kbd>7</kbd> if you have someone in reserve).</li>
+<li>If the traveler has both ultimates, you get a quick little list first. Press a number key to pick.</li>
+<li>Single-target ones ask something like “Who will receive Flying White?”. Click an enemy. The ones that hit everybody or help your team just go. Clicked the wrong thing? <kbd>Esc</kbd> backs you out.</li>
+</ol>
+<p>Your first ultimate each battle gets a character close-up, about 4 seconds. After that, in the same battle, there’s no close-up and it plays in about 2 seconds. Impatient? Click or hit any key to skip. If you’ve turned on reduced motion in your system settings, you just get the last frame and the move’s name.</p>
+<p>Auto-battle uses ultimates too. The second one’s ready, it fires.</p>
+${clip('aoyi-feibai',480,270,'Flying White: Xiaoman steps up and paints a white tiger in one stroke.','Flying White’s ultimate scene: a close-up of Xiaoman, the move’s name, then an ink-wash white tiger leaping at the enemy.')}`],
+        ['list','05 / All ten ultimates',`<ul>
+<li><strong>Flying White (traveler):</strong> Three slashes on one enemy: 0.9×, 0.9×, then 1.2× Attack. Ignores defense, never misses, and nobody gets to counter it.</li>
+<li><strong>Dragon’s Eye (traveler, level 8):</strong> Hits every enemy for 1.4× Attack, ignores defense, never misses. It also shoves every enemy’s turn bar back 30%, and the fastest one gets shoved back 50%. Shares a cooldown with Flying White, so it’s one or the other.</li>
+<li><strong>Passing Through (Wen Zhou):</strong> Slices through one enemy three times at 0.8× Attack each, and the third hit ignores defense. After that, whoever hits him next is getting countered. Guaranteed.</li>
+<li><strong>Three Refrains (A Ling):</strong> Heals the whole party for 25% of max HP (at least 10). Cures poison too, and everyone gets 1 Spirit back.</li>
+<li><strong>Mountain Splitter (Shi Que):</strong> Smashes the enemy front row for 1.5× Attack. If anyone up front is still standing, the follow-through spills into the back row for 0.5×. Shi Que gets 8 shield for every enemy he hits.</li>
+<li><strong>Hold the Pass (Ling Shuo):</strong> Shields the whole party. Each shield is worth 20% of that ally’s own max HP.</li>
+<li><strong>Priceless Remedy (Bai Zhu):</strong> Heals the whole party for 35% of max HP and clears poison and sleep.</li>
+<li><strong>Turn the Tables (Wei Jiu):</strong> One big hit on one enemy. The lower Wei Jiu’s own HP, the harder it lands, anywhere from 1.2× to 3× Attack. Living dangerously pays off.</li>
+<li><strong>Chapter Seven (Xing Mu):</strong> A heavy 1.6× Attack hit on one enemy that also knocks their turn bar back 50%. It won’t interrupt a signature move, though.</li>
+<li><strong>Vermilion Decree (Registrar):</strong> Clears skill seals off the whole party and gives everyone 8 shield.</li>
+</ul>
+${clip('aoyi-jiedao',480,270,'Passing Through: Wen Zhou turns into a giant fish and rides a wave straight through them.','Passing Through’s ultimate scene: after a close-up of Wen Zhou, a huge ink-wash fish crashes through the enemies in a spray of waves.')}
+${clip('aoyi-sandie',480,270,'Three Refrains: A Ling plays, and white cranes sweep over the team.','Three Refrains’ ultimate scene: after a close-up of A Ling holding her zither, white cranes fly over the party.')}`],
+        ['notes','06 / A few things to know',`<ul>
+<li>Bosses with signature moves lose at most 20% of their HP to a single ultimate. No one-shotting them, sorry.</li>
+<li>If a boss is charging up a signature move, your ultimate won’t interrupt it.</li>
+<li>You can’t use ultimates in the Tournament.</li>
+</ul>`]
+      ]);
+    }
   }
   shell('about',{
     title:l('About angGoGo Studio','关于我们'),
