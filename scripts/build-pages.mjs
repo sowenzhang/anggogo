@@ -86,7 +86,7 @@ for (const zh of [false,true]) {
   const lang = l('en','zh-CN');
   const url = id => href(id,zh);
   const pName = l('Fair &amp; Square Pickleball Tournament','公平对决：匹克球锦标赛');
-  const jName = l('Juan Zhong Ke','卷中客');
+  const jName = l('Guest of the Scroll · 卷中客','卷中客');
   const games = l('Our games','工作室游戏');
   const studio = l('angGoGo Studio','昂狗狗工作室');
   const play = l('Play free in browser','免费在线玩');
@@ -137,11 +137,11 @@ ${article ? '' : `<div class="language" role="group" aria-label="${l('Language',
   const petMoves = Object.fromEntries(Object.entries(moves).map(([key,[en,cn,statusEn,statusCn]]) => [key,{say:zh ? cn : en,status:zh ? statusCn : statusEn}]));
   shell('home',{
     title:l('angGoGo Studio - Indie games: pickleball comedy & ink-wash RPG','昂狗狗工作室 - 独立游戏：匹克球喜剧与水墨冒险'),
-    description:l('angGoGo Studio makes odd little games: Fair & Square, a pickleball comedy for Windows, and Juan Zhong Ke, a free ink-wash RPG you play in your browser.','昂狗狗工作室的独立游戏：匹克球运动喜剧《公平对决：匹克球锦标赛》，以及打开浏览器就能免费玩的水墨冒险《卷中客》。'),
-    keywords:l(['angGoGo Studio','indie games','pickleball game','Juan Zhong Ke','browser game'],['昂狗狗工作室','独立游戏','匹克球游戏','卷中客','网页游戏']),
+    description:l('angGoGo Studio makes odd little games: Fair & Square, a pickleball comedy for Windows, and Guest of the Scroll, a free ink-wash browser RPG in English and Chinese.','昂狗狗工作室的独立游戏：匹克球运动喜剧《公平对决：匹克球锦标赛》，以及打开浏览器就能免费玩的水墨冒险《卷中客》。'),
+    keywords:l(['angGoGo Studio','indie games','pickleball game','Guest of the Scroll','Juan Zhong Ke','browser game'],['昂狗狗工作室','独立游戏','匹克球游戏','卷中客','网页游戏']),
     schema:() => ({'@graph':[
       {'@type':'WebSite','@id':`${ORIGIN}#website`,url:ORIGIN,name:'angGoGo Studio',alternateName:['昂狗狗工作室','angGoGo'],publisher:{'@id':`${ORIGIN}#organization`}},
-      {...organization,'@id':`${ORIGIN}#organization`,alternateName:'昂狗狗工作室',logo:`${ORIGIN}media/logo-512.png`,description:l('Independent game studio behind Fair & Square Pickleball Tournament and Juan Zhong Ke.','独立游戏工作室，作品有《公平对决：匹克球锦标赛》和《卷中客》。')}
+      {...organization,'@id':`${ORIGIN}#organization`,alternateName:'昂狗狗工作室',logo:`${ORIGIN}media/logo-512.png`,description:l('Independent game studio behind Fair & Square Pickleball Tournament and Guest of the Scroll.','独立游戏工作室，作品有《公平对决：匹克球锦标赛》和《卷中客》。')}
     ]})
   },`
 <section class="showcase" id="games" aria-label="${l('Studio spotlight and game previews','工作室聚光灯与游戏预览')}">
@@ -167,8 +167,8 @@ ${eyes}</span>
 <div class="scene-actions"><a class="show-cta" href="${url('pickleball')}">${l('Game details','游戏详情')} →</a><a class="show-secondary" href="${demoStore}" target="_blank" rel="noopener noreferrer" aria-label="${l('Free Demo (opens in a new tab)','免费试玩版（在新标签页打开）')}">${l('Free Demo','免费试玩版')} ${arrow}</a>${back}</div></div>
 <figure class="screen"><video muted playsinline controls preload="none" poster="media/courtside.webp" src="media/courtside.mp4" aria-label="${l('Fair & Square gameplay preview','公平对决实机演示')}"><track kind="captions" srclang="en" label="English" src="media/reel-en.vtt"><track kind="captions" srclang="zh-CN" label="中文" src="media/reel-zh.vtt"></video><figcaption><span>${l('Gameplay reel','实机演示')}</span><b>00:30</b></figcaption><p class="preview-error" hidden role="status">${l('The reel couldn’t load.','演示视频未能载入。')} <a href="media/courtside.mp4">${l('Open the video file','打开视频文件')}</a></p></figure></div></section>
 <section id="juan" class="scene ink-scene" inert aria-labelledby="ink-head"><div class="stage-inner">
-<div class="scene-copy"><p class="show-label"><i aria-hidden="true"></i>${l('Browser RPG · In Chinese','中文网页游戏 · 水墨轻冒险')} <b aria-hidden="true">/ 02</b></p>
-<h2 id="ink-head" tabindex="-1"><span lang="zh-CN">卷中客</span>${zh ? '' : '<small>Juan Zhong Ke</small>'}</h2>
+<div class="scene-copy"><p class="show-label"><i aria-hidden="true"></i>${l('Free browser RPG · English &amp; Chinese','免费网页 RPG · 支持中文和英文')} <b aria-hidden="true">/ 02</b></p>
+<h2 id="ink-head" tabindex="-1">${l('Guest of the Scroll <small>· <span lang="zh-CN">卷中客</span></small>','<span lang="zh-CN">卷中客</span>')}</h2>
 <p class="pitch">${l('Reopen a tavern in a painting. Trace six lost travelers. Your journey saves in this browser.','在画里重开听潮酒馆，追寻六位前客。旅程自动保存在本机浏览器。')}</p>
 <div class="scene-actions"><a class="show-cta" href="${url('juan-zhong-ke')}">${l('About &amp; screenshots','介绍与实景')} ${arrow}</a><a class="play-direct" href="${game}">${l('Play free','免费开玩')} →</a>${back}</div></div>
 <figure class="screen"><img src="media/scenes/street-960.webp" srcset="media/scenes/street-960.webp 960w, media/scenes/street.webp 2560w" sizes="(max-width:680px) 90vw, 48vw" width="2560" height="1440" alt="${l(scenes[0][3],scenes[0][4])}"><figcaption><span>${l('In-game scene','实机画面')}</span><b>${l('River Street','河街')}</b></figcaption></figure></div></section>
@@ -231,7 +231,8 @@ ${[['pickleball','pickleball','court-thumb',pName,l('01 / Gameplay','01 / 实机
 <article><h3>${l('Full game','完整版')}</h3><p>${l('Complete main-hero stories, unlockable guests and secret stories, Compete Mode, the Dojo and local 2P Versus.','完整主角故事、可解锁的客串选手与隐藏故事、竞技模式、道场与本地双人对战。')}</p>${purchase}</article></div></div>
 <p class="credit">${l('Reel music: “Game Emulation” by iamoneabe (CC0).','演示配乐：《Game Emulation》，iamoneabe 作曲（CC0）。')}</p></section>`);
 
-  const scrollDescription = l('Explore Juan Zhong Ke, a free Chinese ink-wash browser RPG: reopen a tavern, trace six lost travelers, recruit companions and collect characters for battles against the computer in 群英会.','《卷中客》免费水墨冒险网页 RPG：经营听潮酒馆、酿酒迎客，追寻六位前客，结识伙伴、学习本领，收集群英谱人物并在群英会挑战电脑。免注册，本机存档。');
+  const scrollDescription = l('Explore Guest of the Scroll, a free ink-wash browser RPG in English, Simplified Chinese and Traditional Chinese: reopen a tavern, follow six lost travelers and recruit companions.','《卷中客》免费水墨冒险网页 RPG：经营听潮酒馆、酿酒迎客，追寻六位前客，结识伙伴、学习本领，收集群英谱人物并在群英会挑战电脑。免注册，本机存档。');
+  const gameLanguages = [['en','English'],['zh-CN','简体中文'],['zh-TW','繁體中文']];
   const trailer = 'media/juanzhongke-trailer.mp4';
   const openTrailer = `<a href="${trailer}">${l('Open the video file','打开视频文件')}</a>`;
   const galleryScenes = scenes.filter(([id]) => ['street','ferry','snow'].includes(id));
@@ -244,19 +245,20 @@ ${[['pickleball','pickleball','court-thumb',pName,l('01 / Gameplay','01 / 实机
     ['baizhu','白术','Bai Zhu','济生堂馆主 · 远程医者','Jisheng Hall master · Ranged medic','六位前客之一。守了两年夜班的白褂郎中，仍在等一个接班的人。','One of the six former travelers. After two years on night duty, this doctor is still waiting for someone to take over.','清创','Qing Chuang','为一人恢复生命，并清除中毒与昏睡。','Heals one ally and removes poison and sleep.']
   ];
   shell('juan-zhong-ke',{
-    title:l('Juan Zhong Ke 卷中客 - Free ink-wash browser RPG','卷中客 - 免费水墨冒险网页游戏'),
+    title:l(`${jName} - Free ink-wash browser RPG`,'卷中客 - 免费水墨冒险网页游戏'),
     description:scrollDescription,
-    searchTitle:l('Juan Zhong Ke – Free Chinese Ink-Wash RPG & Tavern Adventure','卷中客｜免费国风水墨RPG，经营酒馆、结识江湖伙伴'),
+    searchTitle:l(`${jName} – Free Ink-Wash RPG & Tavern Adventure`,'卷中客｜免费国风水墨RPG，经营酒馆、结识江湖伙伴'),
     searchDescription:l(scrollDescription,'误入一幅水墨长卷，接手一家神秘酒馆。酿酒迎客、招募伙伴、探索江湖，揭开六位前客的秘密。免费中文单机网页游戏，无需下载，无需注册，打开浏览器即可游玩。'),
-    keywords:l(['Juan Zhong Ke',' Find something immediately playable ','ink-wash RPG','martial arts games',' free browser game','Chinese RPG','Discover Chinese indie games','character collection',' Avoid installation'],['卷中客','水墨冒险','国风游戏','免费网页游戏','群英会','群英谱','角色收集','酒馆经营','免费单机网页游戏','免费武侠网页游戏','水墨风独立RPG']),
+    keywords:l(['Guest of the Scroll','Juan Zhong Ke',' Find something immediately playable ','ink-wash RPG','martial arts games',' free browser game','Chinese RPG','Discover Chinese indie games','character collection',' Avoid installation'],['卷中客','水墨冒险','国风游戏','免费网页游戏','群英会','群英谱','角色收集','酒馆经营','免费单机网页游戏','免费武侠网页游戏','水墨风独立RPG']),
     card:'share-juan.jpg',
-    alt:l('Juan Zhong Ke: a young traveler before an ink-wash mountain landscape','《卷中客》：年轻旅人站在水墨山水前'),
-    schema:self => ({'@type':'VideoGame',name:'卷中客',alternateName:'Juan Zhong Ke',url:self,description:scrollDescription,image:`${ORIGIN}media/share-juan.jpg`,genre:['Role-playing','Adventure'],gamePlatform:'Web browser',applicationCategory:'GameApplication',inLanguage:'zh-Hans',isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'USD',url:address(game)},screenshot:[...galleryScenes.map(([id]) => `${ORIGIN}media/scenes/${id}.webp`),`${ORIGIN}media/arena-lineup.webp`],author:organization})
+    alt:l('Guest of the Scroll: a young traveler before an ink-wash mountain landscape','《卷中客》：年轻旅人站在水墨山水前'),
+    schema:self => ({'@type':'VideoGame',name:l('Guest of the Scroll','卷中客'),alternateName:[l('卷中客','Guest of the Scroll'),'Juan Zhong Ke'],url:self,description:scrollDescription,image:`${ORIGIN}media/share-juan.jpg`,genre:['Role-playing','Adventure'],gamePlatform:'Web browser',applicationCategory:'GameApplication',inLanguage:['en','zh-Hans','zh-Hant'],isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'USD',url:address(game)},screenshot:[...galleryScenes.map(([id]) => `${ORIGIN}media/scenes/${id}.webp`),`${ORIGIN}media/arena-lineup.webp`],author:organization})
   },`
 <section class="scroll-head"><div class="wrap scroll-grid"><div><a class="crumb" href="${url('home')}#games">← ${games}</a>
-<p class="eyebrow">02 / ${l('Ink-wash adventure','水墨轻冒险')}</p><h1><span lang="zh-CN">卷中客</span><small lang="en">Juan Zhong Ke</small></h1>
+<p class="eyebrow">02 / ${l('Ink-wash adventure','水墨轻冒险')}</p><h1>${l('Guest of the Scroll <small>· <span lang="zh-CN">卷中客</span></small>','<span class="brush-title" lang="zh-CN">卷中客</span><small lang="en">Guest of the Scroll</small>')}</h1>
 <p class="lede">${l('“Another one.” Wake on the banks of a painted river, reopen a tavern, and follow the trail of six travelers who came before you.','「……又来了一个。」在水墨河岸醒来，重开听潮酒馆，沿着前客留下的线索，寻找六位旅人的去向。')}</p>
-${action(game,play)}<small class="play-note">${l('No account · Local saves · Game in Chinese','免注册 · 本机存档 · 中文游戏')}</small></div><img class="traveler" src="media/traveler-f-cut.webp" alt="" width="760" height="1140"></div></section>
+${action(game,play)}<small class="play-note">${l('Free to play · No account · Offline support','免费游玩 · 免注册 · 支持离线')}</small>
+<nav class="play-note" aria-label="${l('Play in a specific language','选择游戏语言')}">${gameLanguages.map(([code,name]) => `<a href="${game}?lang=${code}" lang="${code}">${name}</a>`).join(' · ')}</nav></div><img class="traveler" src="media/traveler-f-cut.webp" alt="" width="760" height="1140"></div></section>
 <div class="wrap journal">
 <nav class="scroll-contents" aria-label="${l('Explore the game','游戏介绍目录')}"><a href="#trailer">${l('Trailer','预告片')}</a><a href="#story">${l('Story','画中故事')}</a><a href="#tavern">${l('Tavern &amp; combat','酒馆与战斗')}</a><a href="#characters">${l('Characters &amp; skills','人物与本领')}</a><a href="#arena">${l('群英会 arena','群英会')}</a><a href="#gallery-title">${l('Scenes','画卷实景')}</a></nav>
 <section class="scroll-chapter scroll-trailer" id="trailer" aria-labelledby="trailer-title"><div>

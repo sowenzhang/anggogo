@@ -49,7 +49,7 @@ button,a { -webkit-tap-highlight-color: transparent }
 .section-title { justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 20px }
 .section-title h2,.demo-info h2 { font: 600 clamp(30px,3.4vw,52px)/1.1 var(--display) }
 .section-title .eyebrow { color: var(--muted); text-align: right }
-.brush-title,.scroll-head h1 span { font-family: KaiTi, STKaiti, FangSong, "Songti SC", Georgia, serif; font-weight: 900; color: #292b26 }
+.brush-title { font-family: KaiTi, STKaiti, FangSong, "Songti SC", Georgia, serif; font-weight: 900; color: #292b26 }
 .foot { border-top: 1px solid var(--rule); padding-block: 23px 30px; justify-content: space-between; gap: 16px; flex-wrap: wrap }
 .foot>span { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap }.foot strong { font-style: italic }.foot>span span { font-size: .82rem; color: var(--muted) }
 .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px }
@@ -114,7 +114,7 @@ button,a { -webkit-tap-highlight-color: transparent }
 .scroll-head { position: relative; isolation: isolate; background: #e9e3d6 url("media/title.webp") 50% 54% / cover no-repeat; border-bottom: 3px solid #696851 }
 .scroll-head::before { content: ""; position: absolute; inset: 0; z-index:-1; background: linear-gradient(90deg,#f7eddbf5 4%,#f7eddbea 34%,#f7eddb61 65%,transparent) }
 .scroll-grid { position: relative; display: grid; grid-template-columns: 1.25fr 1fr; align-items: end; padding-block: 22px 35px; min-height: 355px }
-.scroll-head h1 { margin: 10px 0 15px; line-height: 1 }.scroll-head h1 span { display: block; font-size: clamp(64px,6vw,96px); letter-spacing: .09em }.scroll-head h1 small { display: block; font: italic 600 clamp(20px,2vw,32px) Georgia,serif; margin-top: 6px }
+.scroll-head h1 { margin: 10px 0 15px; font-size: clamp(2.5rem,5vw,4.5rem); line-height: 1 }.scroll-head h1 .brush-title { display: block; font-size: clamp(62px,6vw,96px); letter-spacing: .09em }.scroll-head h1 small { display: block; font: italic 600 clamp(20px,2vw,32px) Georgia,serif; margin-top: 6px }
 .scroll-head .lede { max-width: 48ch; font-size: 1.02rem }.scroll-head .action { margin-top: 16px }
 .page-juan-zhong-ke .action { background: #76352d; color: #fff7e6; border-color: #78392f; border-bottom-color: #452b27; box-shadow: 3px 3px #bdb298 }
 .page-juan-zhong-ke .action:hover { background: #8d4036 }
@@ -248,7 +248,7 @@ body:has(.viewer[open]) .floating-play { visibility: hidden }
   .theater { width: 96%; padding-top: 22px }.theater>.section-title,.chapter-grid,.transcript,.theater .demo-info,.credit { margin-inline: 2% }
   .commentary { grid-template-columns: 1fr auto; gap: 3px; padding: 10px 12px; min-height: 6.5rem }.commentary .eyebrow { font-size: .65rem }.commentary .expand { grid-column: 2; grid-row: 1 }.commentary #comment { grid-column: 1/-1; grid-row: 2 }
   .chapter-grid { grid-template-columns: 1fr; gap: 20px }.chapter-grid article { display: grid; grid-template-columns: 40% 1fr; gap: 2px 12px; align-content: start }.chapter { align-self: start; grid-row: span 3 }.chapter-grid .eyebrow { margin:0 }
-  .demo-info { grid-template-columns: 1fr; gap: 12px }.scroll-grid { grid-template-columns: 1fr; min-height: 0; padding-block: 23px 28px }.scroll-head h1 span { font-size: 62px }
+  .demo-info { grid-template-columns: 1fr; gap: 12px }.scroll-grid { grid-template-columns: 1fr; min-height: 0; padding-block: 23px 28px }
   .scroll-trailer { grid-template-columns: minmax(0,1fr) }
   .scroll-head .lede { max-width: 90% }.traveler { position: absolute; z-index:-1; width: 28%; height: 135px; right: 0; top: 14px; transform:none }
   .scroll-head::before {background:linear-gradient(90deg,#f8efdfef,#f8efdfd6 63%,#f8efdf70)}
