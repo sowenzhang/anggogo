@@ -704,11 +704,14 @@ if (viewer) attachGallery(viewer);
 for (const button of document.querySelectorAll('.article-clip-toggle')) {
   const image = document.getElementById(button.getAttribute('aria-controls'));
   if (!(image instanceof HTMLImageElement)) continue;
+  const en = document.documentElement.lang === 'en';
+  let isPlaying = false;
   const setPlaying = playing => {
+    isPlaying = playing;
     image.src = playing ? image.dataset.animationSrc : image.dataset.stillSrc;
-    button.textContent = playing ? '暂停动画' : '播放动画';
+    button.textContent = playing ? (en ? 'Pause animation' : '暂停动画') : (en ? 'Play animation' : '播放动画');
   };
-  button.addEventListener('click',() => setPlaying(button.textContent === '播放动画'));
+  button.addEventListener('click',() => setPlaying(!isPlaying));
   const updateMotion = () => {
     setPlaying(false);
     button.hidden = reduced.matches;

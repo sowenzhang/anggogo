@@ -10,9 +10,9 @@
     "updated": "2026-12-15T18:07:53Z"
   },
   "juan-zhong-ke.html": {
-    "hash": "30c4f23b05dd751a",
+    "hash": "25cef7e238792d8e",
     "published": "2026-12-14T20:06:13Z",
-    "updated": "2026-12-20T19:53:15Z"
+    "updated": "2026-12-20T20:49:41Z"
   },
   "about.html": {
     "hash": "3bc355993a725a13",
@@ -45,18 +45,33 @@
     "updated": "2026-12-14T23:07:16Z"
   },
   "juanzhongke-guide/index.html": {
-    "hash": "c8d29394555f361a",
+    "hash": "389a720d266acf7d",
     "published": "2026-12-17T03:36:23Z",
-    "updated": "2026-12-19T19:38:33Z"
+    "updated": "2026-12-20T23:14:52Z"
   },
   "juanzhongke-offline/index.html": {
-    "hash": "ee59e35a0a86a02e",
+    "hash": "22b79299f0adb7fc",
     "published": "2026-12-17T03:36:23Z",
-    "updated": "2026-12-19T19:38:33Z"
+    "updated": "2026-12-20T23:14:52Z"
   },
   "juanzhongke-aoyi/index.html": {
-    "hash": "c8e1ecc2a0e84e65",
+    "hash": "ded03e7dbc394e6d",
     "published": "2026-12-19T19:30:18Z",
-    "updated": "2026-12-19T19:54:13Z"
+    "updated": "2026-12-20T23:14:52Z"
+  },
+  "juanzhongke-guide/en/index.html": {
+    "hash": "f60ec8e0654b9613",
+    "published": "2026-12-20T20:49:41Z",
+    "updated": "2026-12-20T23:14:52Z"
+  },
+  "juanzhongke-offline/en/index.html": {
+    "hash": "b94b50f22a3b1b71",
+    "published": "2026-12-20T20:49:41Z",
+    "updated": "2026-12-20T23:14:52Z"
+  },
+  "juanzhongke-aoyi/en/index.html": {
+    "hash": "309131677dac0eba",
+    "published": "2026-12-20T20:49:41Z",
+    "updated": "2026-12-20T23:14:52Z"
   }
 }
