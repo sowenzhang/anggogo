@@ -62,21 +62,28 @@ nav.more-games h2 { font: 600 clamp(1.25rem,2vw,1.75rem)/1.15 var(--display) }
 .more-games img { flex: none; width: clamp(96px,10vw,152px); height: auto }
 .more-games a span:last-child { margin-left: auto }
 .crumb { display: inline-block; margin-bottom: 22px }
+.shift-head,.sport-head,.scroll-head { position: relative; isolation: isolate; border-bottom: 3px solid }
+.shift-head::before,.sport-head::before,.scroll-head::before { content: ""; position: absolute; inset: 0; z-index: -1 }
+.game-hero { position: relative; display: grid; grid-template-columns: var(--hero-columns,1.25fr 1fr); grid-template-rows: auto 1fr; align-items: center; min-height: 34rem; padding-block: 12px 32px }
+.game-hero .crumb { display: flex; align-items: center; justify-self: start; min-height: 44px; margin-bottom: 8px }
+.game-hero .play-note { text-wrap: balance }
+.hero-media { grid-area: 1 / 2 / 3; min-width: 0 }
 .page-ari-sam { background: #101627; --mint: #91eddf; --rule: #40516c }
-.page-ari-sam main .wrap { max-width: 1280px }
+.page-ari-sam main .wrap:not(.game-hero) { max-width: 1280px }
 .page-ari-sam main p { text-wrap: pretty }
 .page-ari-sam .eyebrow,.page-ari-sam .trailer-error a { color: var(--mint) }
-.shift-head,.shift-story .wrap { display: grid; align-items: center; gap: clamp(24px,4vw,56px); padding-block: clamp(28px,4vw,58px) }
-.shift-head { grid-template-columns: minmax(0,2fr) minmax(0,3fr) }
+.shift-head { --hero-columns: minmax(280px,2fr) minmax(0,3fr); background: #101627 url("media/ari-sam/city.webp") 50% 60% / cover no-repeat; border-color: var(--mint) }
+.shift-head::before { background: #101627aa }
+.shift-head .game-hero { column-gap: clamp(24px,4vw,56px) }
 .shift-head h1 { margin-block: clamp(18px,2vw,30px); line-height: 1 }
 .shift-head h1 img { display: block; width: 100%; height: auto }
-.shift-head h1 small { display: block; margin-top: 14px; font: 700 1.4rem/1.2 var(--display) }
+.shift-head h1 small { display: block; margin-top: 14px; font: 700 clamp(18px,1.5vw,22px)/1.2 var(--display) }
 .shift-head .lede { font: 500 clamp(1.15rem,1.8vw,1.5rem)/1.3 var(--display); text-wrap: balance }
 .shift-head .action { margin-top: 24px }
 .shift-head .player { border: 0; background: none }
 .shift-head figcaption { justify-content: space-between; margin-top: 10px }
 .shift-story { background: #182940 }
-.shift-story .wrap { grid-template-columns: 1fr 2.3fr; align-items: start }
+.shift-story .wrap { display: grid; grid-template-columns: 1fr 2.3fr; align-items: start; gap: clamp(24px,4vw,56px); padding-block: clamp(28px,4vw,58px) }
 .shift-story .eyebrow { margin: 0 0 12px }
 .page-ari-sam h2 { font: 600 clamp(30px,3.4vw,48px)/1.1 var(--display) }
 .shift-duos,.shift-duo { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px clamp(24px,3vw,44px) }
@@ -110,9 +117,7 @@ nav.more-games h2 { font: 600 clamp(1.25rem,2vw,1.75rem)/1.15 var(--display) }
   .shift-story .wrap { grid-template-columns: 1fr }
 }
 @media(max-width:760px) {
-  .shift-head { grid-template-columns: minmax(0,1fr) }
-  .shift-head h1 img { max-width: 420px }
-  .page-ari-sam main .wrap { max-width: 560px }
+  .page-ari-sam main .wrap:not(.game-hero) { max-width: 560px }
 }
 @media(max-width:600px) {
   .shift-duos { grid-template-columns: 1fr }
@@ -121,17 +126,16 @@ nav.more-games h2 { font: 600 clamp(1.25rem,2vw,1.75rem)/1.15 var(--display) }
 .page-pickleball { color-scheme: light; background: #f2efe3; color: #1f2b24; --rule: #c3c6b1; --panel: #e2e5d3; --court: #2c5e3f }
 :is(.page-pickleball,.page-juan-zhong-ke) .mast { color: var(--cream) }
 :is(.page-pickleball,.page-juan-zhong-ke) main :is(a,button,summary,video):focus-visible { outline-color: #1b5e9c }
-.sport-head { position: relative; isolation: isolate; background: #dfe6cf url("media/dojo.webp") 50% 72% / cover no-repeat; border-bottom: 3px solid var(--court) }
-.sport-head::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#f6f2e4f7 4%,#f6f2e4ec 36%,#f6f2e470 66%,#f6f2e400) }
-.sport-grid { display: grid; grid-template-columns: 1.25fr 1fr; align-items: end; padding-block: 22px 35px; min-height: 355px }
+.sport-head { background: #dfe6cf url("media/dojo.webp") 50% 72% / cover no-repeat; border-color: var(--court) }
+.sport-head::before { background: linear-gradient(90deg,#f6f2e4f7 4%,#f6f2e4ec 36%,#f6f2e470 66%,#f6f2e400) }
 .sport-head h1 { margin: 4px 0 12px; line-height: 1 }
-.title-mark { display: block; width: clamp(250px,26vw,390px); height: auto; filter: drop-shadow(0 3px 0 #1f2b2430) }
+.title-mark { display: block; width: clamp(216px,26vw,390px); height: auto; filter: drop-shadow(0 3px 0 #1f2b2430) }
 .sport-head h1 small { display: block; margin-top: 6px; font: 600 clamp(17px,1.45vw,22px)/1.3 var(--display); letter-spacing: .08em; color: #2b3a2f }
 .sport-head .lede { max-width: 46ch; font-size: 1.02rem }.sport-head .action { margin-top: 16px }
 .page-pickleball .action { background: var(--court); color: #fffbea; border-color: var(--court); border-bottom-color: #173a25; box-shadow: 3px 3px #bdc2a8 }
 .page-pickleball .action:hover { background: #357150 }
-.store-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px }
-.page-pickleball .store-actions .action { margin-top: 0 }
+.store-actions { display: flex; flex-wrap: wrap; gap: 12px; width: fit-content; margin-top: 16px }
+.page-pickleball .store-actions .action { flex: auto; margin-top: 0 }
 .page-pickleball .store-actions .action+.action { background: #fffbeacc; color: var(--court); border: 2px solid var(--court); box-shadow: none }
 .page-pickleball .store-actions .action+.action:hover { background: #e2e5d3 }
 .sport-section { max-width: 1280px; padding-block: 32px }
@@ -153,7 +157,7 @@ nav.more-games h2 { font: 600 clamp(1.25rem,2vw,1.75rem)/1.15 var(--display) }
 .soon { display: flex; align-items: center; gap: 11px; width: fit-content; max-width: 100%; min-height: 46px; margin-top: 16px; padding: 10px 17px; border: 2px solid var(--court); background: #fffbeacc; color: var(--court); font-weight: 800; line-height: 1.3 }
 .soon::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px #2c5e3f2b }
 .demo-info .soon { margin-top: 6px }
-.rivals { position: relative; height: clamp(260px,24vw,360px); transform: translateY(22px) }
+.rivals { position: relative; align-self: end; height: clamp(260px,24vw,360px); transform: translateY(22px) }
 .rivals img { position: absolute; height: auto; filter: drop-shadow(0 10px 8px #1f2b2440) }
 .rival-growl { left: 0; bottom: 0; width: 64% }.rival-ribbit { right: 2%; top: 0; width: 36%; scale: -1 1 }
 .play-note { display: block; font: .78rem/1.55 var(--mono); margin-top: 10px }
@@ -179,15 +183,14 @@ nav.more-games h2 { font: 600 clamp(1.25rem,2vw,1.75rem)/1.15 var(--display) }
   .theater .demo-info { grid-template-columns: 1fr }
 }
 .page-juan-zhong-ke { color-scheme: light; background: #f4efe4; color: #292d26; --rule: #b8b2a1 }
-.scroll-head { position: relative; isolation: isolate; background: #e9e3d6 url("media/title.webp") 50% 54% / cover no-repeat; border-bottom: 3px solid #696851 }
-.scroll-head::before { content: ""; position: absolute; inset: 0; z-index:-1; background: linear-gradient(90deg,#f7eddbf5 4%,#f7eddbea 34%,#f7eddb61 65%,transparent) }
-.scroll-grid { position: relative; display: grid; grid-template-columns: 1.25fr 1fr; align-items: end; padding-block: 22px 35px; min-height: 355px }
+.scroll-head { background: #e9e3d6 url("media/title.webp") 50% 54% / cover no-repeat; border-color: #696851 }
+.scroll-head::before { background: linear-gradient(90deg,#f7eddbf5 4%,#f7eddbea 34%,#f7eddb61 65%,transparent) }
 .scroll-head h1 { margin: 10px 0 15px; font-size: clamp(2.5rem,5vw,4.5rem); line-height: 1 }.scroll-head h1 .brush-title { display: block; font-size: clamp(62px,6vw,96px); letter-spacing: .09em }.scroll-head h1 small { display: block; font: italic 600 clamp(20px,2vw,32px) Georgia,serif; margin-top: 6px }
 .scroll-head .lede { max-width: 48ch; font-size: 1.02rem }.scroll-head .action { margin-top: 16px }
 .page-juan-zhong-ke .action { background: #76352d; color: #fff7e6; border-color: #78392f; border-bottom-color: #452b27; box-shadow: 3px 3px #bdb298 }
 .page-juan-zhong-ke .action:hover { background: #8d4036 }
 .sport-head .action,.demo-info .action,.scroll-head .action { box-shadow: none; border-width: 1px }
-.traveler { width: 100%; height: clamp(275px,24vw,365px); object-fit: contain; transform: translateY(22px) }
+.traveler { width: 100%; height: clamp(320px,30vw,432px); object-fit: contain }
 .journal { padding-block: 32px 0 }.journal .section-title { margin-bottom: 6px }.journal .section-title h2,.journal .demo-info h2 { font: 700 clamp(32px,3.8vw,60px)/1.07 Georgia, KaiTi, STKaiti, serif; letter-spacing: -.025em }.journal .section-title .eyebrow,.page-juan-zhong-ke .foot>span span { color: #605d50 }
 .scroll-contents { display: flex; flex-wrap: wrap; gap: 8px 28px; padding-bottom: 24px }
 .scroll-contents a { display: inline-flex; align-items: center; min-height: 44px; color: #76352d; font-weight: bold }
@@ -288,6 +291,10 @@ body:has(.viewer[open]) .floating-play { visibility: hidden }
 .about-dog { position: relative; justify-self: center; width: min(100%,340px); rotate: 4deg; filter: drop-shadow(6px 10px 0 #0d06097a) }
 .about-dog img { display: block; width: 100%; height: auto }
 :is(.page-about,.page-404) .foot { color: var(--quiet); border-color: var(--rail) }
+@media(max-width:1100px) {
+  .game-hero .action { padding-inline: 12px; gap: 8px; font-size: 1rem }
+  .store-actions { gap: 8px }
+}
 @media(max-width:850px) {
   .bar { min-height: 59px }
   .bar:has(.game-switch) { flex-wrap: wrap; row-gap: 0; padding-top: 6px }
@@ -314,17 +321,27 @@ body:has(.viewer[open]) .floating-play { visibility: hidden }
   .sport-fighter img { height: 140px }
   .wrap { width: 92% }.bar { gap: 8px }.brand { gap: 5px }.brand>span { font-size: 1.3rem }.brand img { width: 30px;height:35px }.bar nav a { font-size: .76rem }.language { padding-left: 6px }.language a { padding: 8px 5px }
   .section-title { margin-bottom: 14px }.section-title .eyebrow { font-size: .62rem }.crumb { margin-bottom: 14px }
-  .sport-grid { grid-template-columns: 1fr; min-height: 0; padding-block: 23px 28px }.title-mark { width: min(78%,300px) }
-  .rivals { position: absolute; z-index: -1; width: 34%; height: 104px; right: 0; top: 12px; transform: none }.rival-growl { width: 100% }.rival-ribbit { display: none }
-  .sport-head::before { background: linear-gradient(90deg,#f6f2e4f2,#f6f2e4dc 63%,#f6f2e480) }
+  /* At 92vw wide the 16:9 trailer needs 52vw of height. Reserve the same space for the other games' artwork. */
+  .game-hero { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto minmax(96px,1fr); min-height: max(39rem,27rem + 52vw); padding-block: 8px 16px }
+  .game-hero .crumb { margin-bottom: 4px }
+  .hero-media { grid-area: 3 / 1 / 4 / 2 }
+  .shift-head .hero-media { margin-top: 16px }
+  .shift-head h1 { margin-block: 12px 16px }
+  .shift-head h1 img { max-width: 420px }
+  .shift-head h1 small { margin-top: 8px }
+  .shift-head .action { margin-top: 16px }
+  .title-mark { width: min(68%,300px) }
+  .rivals { height: auto; align-self: stretch; margin-top: 12px; transform: none }
+  .rivals img { max-height: 100%; object-fit: contain }
+  .sport-head::before { background: linear-gradient(180deg,#f6f2e4f2,#f6f2e4dc 63%,#f6f2e430) }
   .about-grid { grid-template-columns: 1fr; min-height: 0; gap: 0; padding-block: 23px 34px }.about-dog { order: -1; justify-self: end; width: 128px; margin-bottom: -40px }.page-404 .about-dog { margin-bottom: 0 }
   .theater { width: 96%; padding-top: 22px }.theater>.section-title,.chapter-grid,.transcript,.theater .demo-info,.credit { margin-inline: 2% }
   .commentary { grid-template-columns: 1fr auto; gap: 3px; padding: 10px 12px; min-height: 6.5rem }.commentary .eyebrow { font-size: .65rem }.commentary .expand { grid-column: 2; grid-row: 1 }.commentary #comment { grid-column: 1/-1; grid-row: 2 }
   .chapter-grid { grid-template-columns: 1fr; gap: 20px }.chapter-grid article { display: grid; grid-template-columns: 40% 1fr; gap: 2px 12px; align-content: start }.chapter { align-self: start; grid-row: span 3 }.chapter-grid .eyebrow { margin:0 }
-  .demo-info { grid-template-columns: 1fr; gap: 12px }.scroll-grid { grid-template-columns: 1fr; min-height: 0; padding-block: 23px 28px }
+  .demo-info { grid-template-columns: 1fr; gap: 12px }
   .scroll-trailer { grid-template-columns: minmax(0,1fr) }
-  .scroll-head .lede { max-width: 90% }.traveler { position: absolute; z-index:-1; width: 28%; height: 135px; right: 0; top: 14px; transform:none }
-  .scroll-head::before {background:linear-gradient(90deg,#f8efdfef,#f8efdfd6 63%,#f8efdf70)}
+  .scroll-head .lede { max-width: 90% }.traveler { position: absolute; height: 100% }
+  .scroll-head::before { background: linear-gradient(180deg,#f8efdfef,#f8efdfd6 54%,#f8efdf30) }
   .page-juan-article .scroll-head::before { background: linear-gradient(90deg,#f8efdfef,#f8efdfeb 74%,#f8efdfc4) }
   .foot { gap: 10px }.foot>span { gap: 6px }
 }

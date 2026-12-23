@@ -18,6 +18,7 @@ const demoStore = 'https://apps.microsoft.com/detail/9PP3DX55C31F';
 const fullStore = 'https://apps.microsoft.com/detail/9P90QQRDPPMG';
 const ariStore = 'https://apps.microsoft.com/detail/9NGSS3X1HR6M';
 const ariName = 'Ari & Sam vs. the AI Apocalypse';
+const ariNameZh = 'Ari & Sam 决战 AI 末日';
 const fullPrice = '9.99';
 const scenes = [
   ['street', 'Tidewatch Tavern is open', '听潮酒馆开张了', 'The traveler stands outside the open gates of Tidewatch Tavern.', '听潮酒馆大门敞开，旅人站在门前。'],
@@ -90,7 +91,7 @@ for (const zh of [false,true]) {
   const url = id => href(id,zh);
   const pName = l('Fair &amp; Square Pickleball Tournament','公平对决：匹克球锦标赛');
   const jName = l('Guest of the Scroll · 卷中客','卷中客');
-  const ariTitle = l(ariName,'Ari & Sam 决战 AI 末日');
+  const ariTitle = l(ariName,ariNameZh);
   const gamePages = [
     {id:'pickleball',key:'pickleball',img:'court-thumb',name:pName,short:l('Fair &amp; Square','公平对决'),label:l('01 / Gameplay','01 / 实机演示')},
     {id:'juan-zhong-ke',key:'juan',img:'river-thumb',name:jName,short:l('Guest of the Scroll','卷中客'),label:l('02 / Inside the scroll','02 / 走进画卷')},
@@ -231,17 +232,17 @@ ${gamePages.map(({key,id,img,name,label})=>`<a class="pick" data-preview="${key}
     title:ariTitle,description:ariDescription,
     keywords:l([ariName,'pixel art','arcade adventure','Windows PC game'],[ariTitle,'像素游戏','街机冒险','PC游戏']),
     card:'ari-sam/share.jpg',alt:l('Ari and Sam above the game title against the city skyline.','城市天际线前的 Ari 和 Sam，下方是游戏标题。'),
-    schema:self => ({'@type':'VideoGame',name:ariName,url:self,description:ariDescription,image:`${ORIGIN}media/ari-sam/share.jpg`,genre:'Arcade adventure',gamePlatform:'PC',operatingSystem:'Windows',applicationCategory:'GameApplication',inLanguage:['en','zh-Hans'],author:organization,sameAs:ariStore})
+    schema:self => ({'@type':'VideoGame',name:ariName,alternateName:ariNameZh,url:self,description:ariDescription,image:`${ORIGIN}media/ari-sam/share.jpg`,genre:'Arcade adventure',gamePlatform:'PC',operatingSystem:'Windows',applicationCategory:'GameApplication',inLanguage:['en','zh-Hans'],author:organization,sameAs:ariStore})
   },`
-<section class="wrap shift-head" aria-labelledby="shift-title"><div>
+<section class="shift-head" aria-labelledby="shift-title"><div class="wrap game-hero">
 <a class="crumb" href="${url('home')}#show-ari-sam">← ${games}</a>
-<p class="eyebrow">${l('Single player · Windows PC','单人游戏 · Windows 电脑')}</p>
-<h1 id="shift-title"><img src="media/ari-sam/logo.webp" width="1500" height="330" alt="${escape(ariName)}">${zh ? '<small>决战 AI 末日</small>' : ''}</h1>
+<div><p class="eyebrow">03 / ${l('Single player · Windows PC','单人游戏 · Windows 电脑')}</p>
+<h1 id="shift-title"><img src="media/ari-sam/logo.webp" width="1500" height="330" alt="${escape(ariName)}" lang="en"><small lang="zh-CN">${escape(ariNameZh)}</small></h1>
 <p class="lede">${tagline}</p>${tryAri}
 <small class="play-note">${bilingual} · ${l('Switch languages in Options on the title screen.','在标题画面按 O（手柄按 Start），进入 Options 切换语言。')}</small></div>
-<div id="trailer"><figure class="player">${ariPlayer(false)}
+<div id="trailer" class="hero-media"><figure class="player">${ariPlayer(false)}
 <figcaption class="eyebrow"><span id="trailer-title">${l('Gameplay trailer','实机预告片')}</span>00:40</figcaption></figure>
-<p class="trailer-error" hidden role="status">${ariTrailerError}</p></div></section>
+<p class="trailer-error" hidden role="status">${ariTrailerError}</p></div></div></section>
 <section class="shift-story" aria-labelledby="story-title"><div class="wrap">
 <div><p class="eyebrow">${l('09:00 / All-hands','09:00 / 全员大会')}</p>
 <h2 id="story-title">${l('Running late.','要迟到了。')}</h2>
@@ -298,11 +299,11 @@ ${viewer}`);
       {'@type':'VideoObject','@id':`${self}#reel`,name:l('Fair & Square Pickleball Tournament gameplay reel','《公平对决：匹克球锦标赛》实机演示'),description:l('Watch Chairman Growl in Story, Sir Ribbit in Compete and Honkenstein in a Dojo exhibition.','看看熊主席、青蛙骑士和铁锅鹅在故事赛、竞技赛和道场表演赛里怎么打球。'),thumbnailUrl:`${ORIGIN}media/courtside.webp`,uploadDate:'2026-12-14T12:06:13-08:00',duration:'PT30S',contentUrl:`${ORIGIN}media/courtside.mp4`}
     ]})
   },`
-<section class="sport-head"><div class="wrap sport-grid"><div><a class="crumb" href="${url('home')}#games">← ${games}</a>
-<p class="eyebrow">01 / ${l('Sports comedy','运动喜剧')}</p><h1><img class="title-mark" src="media/fair-square-logo.webp" width="1100" height="624" alt="Fair &amp; Square Pickleball Tournament"${zh ? ' lang="en"' : ''}><small lang="zh-CN">公平对决：匹克球锦标赛</small></h1>
+<section class="sport-head"><div class="wrap game-hero"><a class="crumb" href="${url('home')}#games">← ${games}</a>
+<div><p class="eyebrow">01 / ${l('Sports comedy','运动喜剧')}</p><h1><img class="title-mark" src="media/fair-square-logo.webp" width="1100" height="624" alt="Fair &amp; Square Pickleball Tournament" lang="en"><small lang="zh-CN">公平对决：匹克球锦标赛</small></h1>
 <p class="lede">${l('Chairman Growl brought a folding chair. Sir Ribbit brought a nasty backspin. Who invited the monkeys?','熊主席抡起折叠椅，青蛙骑士回敬一记下旋球。等等，谁把猴子放进来的？')}</p>
 <div class="store-actions">${demo}${purchase}</div><small class="play-note">Microsoft Store · Windows x64 · ${bilingual}</small></div>
-<div class="rivals" aria-hidden="true"><img class="rival-growl" src="media/growl.webp" width="695" height="394" alt=""><img class="rival-ribbit" src="media/ribbit.webp" width="426" height="460" alt=""></div></div></section>
+<div class="hero-media rivals" aria-hidden="true"><img class="rival-growl" src="media/growl.webp" width="695" height="394" alt=""><img class="rival-ribbit" src="media/ribbit.webp" width="426" height="460" alt=""></div></div></section>
 <section class="wrap sport-section" aria-labelledby="features-title"><div class="section-title"><h2 id="features-title">${l('A court with character.','球场上，个个都有戏。')}</h2><span class="eyebrow">${l('Full-game features','完整版玩法')}</span></div>
 <div class="sport-features">${sportFeatures.map(([title,cnTitle,copy,cnCopy]) => `<article><h3>${l(title,cnTitle)}</h3><p>${l(copy,cnCopy)}</p></article>`).join('')}</div></section>
 <section class="wrap theater" aria-labelledby="reel-title"><div class="section-title"><h2 id="reel-title">${l('Courtside','场边放映室')}</h2><span class="eyebrow">00:30 / 720p</span></div>
@@ -345,11 +346,11 @@ ${viewer}`);
     alt:l('Guest of the Scroll: a young traveler before an ink-wash mountain landscape','《卷中客》：年轻旅人站在水墨山水前'),
     schema:self => ({'@type':'VideoGame',name:l('Guest of the Scroll','卷中客'),alternateName:[l('卷中客','Guest of the Scroll'),'Juan Zhong Ke'],url:self,description:scrollDescription,image:`${ORIGIN}media/share-juan.jpg`,genre:['Role-playing','Adventure'],gamePlatform:'Web browser',applicationCategory:'GameApplication',inLanguage:['en','zh-Hans','zh-Hant'],isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'USD',url:address(game)},screenshot:[...galleryScenes.map(([id]) => `${ORIGIN}media/scenes/${id}.webp`),`${ORIGIN}media/arena-lineup.webp`],author:organization})
   },`
-<section class="scroll-head"><div class="wrap scroll-grid"><div><a class="crumb" href="${url('home')}#games">← ${games}</a>
-<p class="eyebrow">02 / ${l('Ink-wash adventure','水墨冒险')}</p><h1>${l('Guest of the Scroll <small>· <span lang="zh-CN">卷中客</span></small>','<span class="brush-title" lang="zh-CN">卷中客</span><small lang="en">Guest of the Scroll</small>')}</h1>
+<section class="scroll-head"><div class="wrap game-hero"><a class="crumb" href="${url('home')}#games">← ${games}</a>
+<div><p class="eyebrow">02 / ${l('Ink-wash adventure','水墨冒险')}</p><h1>${l('Guest of the Scroll<small lang="zh-CN">卷中客</small>','<span class="brush-title" lang="zh-CN">卷中客</span><small lang="en">Guest of the Scroll</small>')}</h1>
 <p class="lede">${l('You wake up on a riverbank inside a painting. The Earth God doesn’t seem surprised to see you. “Another one.”','你在画里的河岸上醒来。土地公见了你，倒是一点儿也不意外：「……又来了一个。」')}</p>
 ${action(game,play)}<small class="play-note">${l('No account needed · Download game files to play offline','不用注册 · 下载游戏资源后可离线玩')}</small>
-<nav class="play-note" aria-label="${l('Play in a specific language','选择游戏语言')}">${gameLanguages.map(([code,name]) => `<a href="${game}?lang=${code}" lang="${code}">${name}</a>`).join(' · ')}</nav></div><img class="traveler" src="media/traveler-f-cut.webp" alt="" width="760" height="1140"></div></section>
+<nav class="play-note" aria-label="${l('Play in a specific language','选择游戏语言')}">${gameLanguages.map(([code,name]) => `<a href="${game}?lang=${code}" lang="${code}">${name}</a>`).join(' · ')}</nav></div><img class="hero-media traveler" src="media/traveler-f-cut.webp" alt="" width="760" height="1140"></div></section>
 <div class="wrap journal">
 <nav class="scroll-contents" aria-label="${l('Explore the game','游戏介绍目录')}"><a href="#trailer">${l('Trailer','预告片')}</a><a href="#story">${l('Story','画中故事')}</a><a href="#tavern">${l('Tavern &amp; combat','酒馆与战斗')}</a><a href="#characters">${l('Characters &amp; skills','人物与本领')}</a><a href="#arena">${l('Tournament','群英会')}</a><a href="#gallery-title">${l('Screenshots','游戏截图')}</a></nav>
 <section class="scroll-chapter scroll-trailer" id="trailer" aria-labelledby="trailer-title"><div>
