@@ -20,6 +20,10 @@ const ariStore = 'https://apps.microsoft.com/detail/9NGSS3X1HR6M';
 const ariName = 'Ari & Sam vs. the AI Apocalypse';
 const ariNameZh = 'Ari & Sam 决战 AI 末日';
 const fullPrice = '9.99';
+const ariPrice = '6.99';
+const youtube = 'https://www.youtube.com/@HelloMinibreaks';
+// Official studio profiles, published as the Organization's sameAs. Add the Microsoft Store publisher page here once it has a public URL.
+const profiles = [youtube];
 const scenes = [
   ['street', 'Tidewatch Tavern is open', '听潮酒馆开张了', 'The traveler stands outside the open gates of Tidewatch Tavern.', '听潮酒馆大门敞开，旅人站在门前。'],
   ['riverbank', '“Another one.”', '「……又来了一个。」', 'The Earth God greets a newcomer on the riverbank.', '土地公在河岸迎来一位新旅人。'],
@@ -64,7 +68,12 @@ const social = ({ url, title, description, card, alt, zh }) => [
 ].join('\n');
 // Baidu conventions: declare the responsive layout for every device and ask proxies not to transcode the page.
 const crawl = '<meta name="applicable-device" content="pc,mobile"><meta http-equiv="Cache-Control" content="no-transform">';
-const organization = { '@type': 'Organization', name: 'angGoGo Studio', url: ORIGIN };
+// Every page repeats the same identity and @id, so a crawler reading one page still resolves the studio and its official profiles.
+const organization = { '@type': 'Organization', '@id': `${ORIGIN}#organization`, name: 'angGoGo Studio', alternateName: '昂狗狗工作室', url: ORIGIN, logo: `${ORIGIN}media/logo-512.png`, sameAs: profiles };
+const soloPlay = 'https://schema.org/SinglePlayer';
+const video = ({ id, name, description, poster, uploaded, seconds, file }) => ({
+  '@type': 'VideoObject', '@id': id, name, description, thumbnailUrl: ORIGIN + poster, uploadDate: uploaded, duration: `PT${seconds}S`, contentUrl: ORIGIN + file
+});
 // Pet reactions: [EN bubbles, ZH bubbles, EN status, ZH status]. studio.js shuffles them; `zoom` is the combo reward.
 const moves = {
   flick: [['Arf!','Itchy ear!'],['汪！','耳朵好痒～'],'The dog flicks an ear.','狗狗抖了抖耳朵。'],
@@ -112,6 +121,15 @@ ${openAriTrailer}</video>`;
   const ariTrailerError = `${l('The trailer didn’t load.','预告片加载失败。')} ${openAriTrailer}`;
   const games = l('Our games','所有游戏');
   const studio = l('angGoGo Studio','昂狗狗工作室');
+  const studioSummary = l(`angGoGo Studio (昂狗狗工作室) is an independent game studio creating games for Windows and the web. Its games include Fair & Square Pickleball Tournament, Guest of the Scroll (卷中客), and ${ariName}.`,`昂狗狗工作室（angGoGo Studio）是一家独立游戏工作室，为 Windows 和网页制作游戏。作品有《公平对决：匹克球锦标赛》《卷中客》和《${ariNameZh}》。`);
+  // Each game page opens with the same two things: a plain-language answer to "what is this?" and a facts table that people and AI assistants can lift as is.
+  const facts = (name, intro, rows) => `
+<section class="wrap game-facts" aria-labelledby="facts-title"><div><p class="eyebrow">${l('At a glance','速览')}</p>
+<h2 id="facts-title">${l(`What is ${name}?`,`《${name}》是什么游戏？`)}</h2>
+<p class="game-intro">${escape(intro)}</p></div>
+<table class="facts"><caption>${l('Game information','游戏信息')}</caption><tbody>
+${[[l('Developer','开发者'),`<a href="${url('about')}">${studio}</a>`],...rows].map(([label,value]) => `<tr><th scope="row">${label}</th><td>${value}</td></tr>`).join('\n')}
+</tbody></table></section>`;
   const bilingual = l('English &amp; Chinese','中英双语');
   const play = l('Play free in your browser','免费在线玩');
   const action = (href,label,extra='') => `<a class="action" href="${href}" ${extra}>${label} ${arrow}</a>`;
@@ -160,7 +178,7 @@ ${id === 'home' ? `<span class="house-sign">${l('Independent game studio','独�
 <div class="language" role="group" aria-label="${l('Language','页面语言')}">${[false,true].map(c=>`<a href="${href(id === '404' ? 'home' : id,c,root)}" lang="${c?'zh-CN':'en'}" hreflang="${c?'zh-Hans':'en'}"${id !== '404' && c===zh?' aria-current="page"':''}>${c?'中文':'EN'}</a>`).join('')}</div>
 </div></header><main id="main">${content}</main>
 <footer><div class="wrap foot"><span><strong>angGoGo Studio</strong> <span lang="zh-CN">昂狗狗工作室</span></span>
-<nav class="footer-links" aria-label="${l('Footer links','页脚链接')}"><a href="https://minibreaks.io/" rel="noreferrer">minibreaks.io</a><a href="https://nearbygame.com/" rel="noreferrer">nearbygame.com</a>
+<nav class="footer-links" aria-label="${l('Footer links','页脚链接')}"><a href="${youtube}" rel="noreferrer">YouTube</a><a href="https://minibreaks.io/" rel="noreferrer">minibreaks.io</a><a href="https://nearbygame.com/" rel="noreferrer">nearbygame.com</a>
 <a href="${id === 'home' ? '#top' : go('home')+'#games'}">${id === 'home' ? l('Back to top ↑','回到顶部 ↑') : l('← Back to our games','← 看看其他游戏')}</a></nav></div></footer></body></html>`});
   }
   const back = `<button type="button" class="back-dog" data-home>← ${l('Back to the dog','回到狗狗身边')}</button>`;
@@ -174,13 +192,14 @@ ${id === 'home' ? `<span class="house-sign">${l('Independent game studio','独�
     keywords:l(['angGoGo Studio','indie games',ariTitle,'Fair & Square Pickleball Tournament','Guest of the Scroll','browser game'],['昂狗狗工作室','独立游戏',ariTitle,'公平对决：匹克球锦标赛','卷中客','网页游戏']),
     schema:() => ({'@graph':[
       {'@type':'WebSite','@id':`${ORIGIN}#website`,url:ORIGIN,name:'angGoGo Studio',alternateName:['昂狗狗工作室','angGoGo'],publisher:{'@id':`${ORIGIN}#organization`}},
-      {...organization,'@id':`${ORIGIN}#organization`,alternateName:'昂狗狗工作室',logo:`${ORIGIN}media/logo-512.png`,description:l(`Independent game studio behind Fair & Square Pickleball Tournament, Guest of the Scroll and ${ariTitle}.`,`独立游戏工作室，作品有《公平对决：匹克球锦标赛》《卷中客》和《${ariTitle}》。`)}
+      {...organization,description:studioSummary}
     ]})
   },`
 <section class="showcase" id="games" aria-label="${l('Studio dog and game previews','工作室的狗狗和游戏预览')}">
 <div class="arena" aria-hidden="true"><div class="arena-art palace"></div><div class="arena-art court"></div><div class="arena-art ink"></div><div class="arena-art office"></div><div class="rays"></div><canvas class="sky-fx"></canvas></div>
 <div class="show-layout"><div class="scene-menu">
 <p class="show-label"><i aria-hidden="true"></i>${l('On the bill','今日上演')}</p><h1>${l('Good dog.','乖狗狗，')}<em>${l('Odd games.','怪游戏。')}</em></h1>
+<p class="show-intro">${l('Independent games for Windows and the web. Play a free browser RPG, or try our Windows games with a free demo or trial.','独立游戏，覆盖 Windows 和网页。可以直接在浏览器里免费玩 RPG，也能免费试玩我们的 Windows 游戏。')}</p>
 <nav class="cues" aria-label="${l('Stage navigation','舞台导航')}">
 ${[['studio','home','00',l('Studio dog','狗狗登场')],['pickleball','pickleball','01',l('Courtside','球场边')],['juan','juan-zhong-ke','02',l('Inside the scroll','画卷中')],['ari-sam','ari-sam','03',l('At the office','办公室')]].map(([key,id,n,text])=>`<a href="${url(id)}" data-preview="${key}"><small>${n}</small>${text}<i aria-hidden="true">→</i></a>`).join('')}</nav></div>
 <div class="stage-window">
@@ -209,7 +228,7 @@ ${eyes}</span>
 <div class="scene-copy"><p class="show-label"><i aria-hidden="true"></i>${l('Arcade adventure','街机冒险')} · Windows · ${bilingual} <b aria-hidden="true">/ 03</b></p>
 <h2 id="office-head" tabindex="-1">Ari &amp; Sam <small>${l('vs. the AI Apocalypse','决战 AI 末日')}</small></h2>
 <p class="pitch">${tagline}</p>
-<div class="scene-actions"><a class="show-cta" href="${url('ari-sam')}">${l('Game details','游戏详情')} →</a>${back}</div></div>
+<div class="scene-actions"><a class="show-cta" href="${url('ari-sam')}">${l('Game details','游戏详情')} →</a><a class="show-secondary" href="${ariStore}" target="_blank" rel="noopener noreferrer" aria-label="${l('Try free on Microsoft Store (opens in a new tab)','在 Microsoft Store 免费试玩（在新标签页打开）')}">${l('Try free','免费试玩')} ${arrow}</a>${back}</div></div>
 <figure class="screen">${ariPlayer(true)}<figcaption><span id="trailer-title">${l('Gameplay trailer','实机预告片')}</span><b>00:40</b></figcaption><p class="preview-error" hidden role="status">${ariTrailerError}</p></figure></div></section>
 </div>
 <div class="pick-rail"><div class="pick-inner"><div class="pick-label"><h2 class="show-label">${l('Game previews','游戏预览')} <b>/ 03</b></h2></div>
@@ -218,7 +237,10 @@ ${gamePages.map(({key,id,img,name,label})=>`<a class="pick" data-preview="${key}
 </div></div></div></div></section>`);
 
   const viewer = `<dialog class="viewer" aria-labelledby="viewer-label"><header><strong id="viewer-label"></strong><button class="close" type="button">${l('Close','关闭')} ×</button></header><img class="enlarged" alt=""><div class="viewer-nav"><button type="button" data-step="-1">← ${l('Previous','上一张')}</button><a class="original-file">${l('Open original','打开原图')} ↗</a><button type="button" data-step="1">${l('Next','下一张')} →</button></div></dialog>`;
-  const ariDescription = l('Ari’s running late and the office chairs have turned on the staff. Try this single-player pixel-art adventure on Windows in English or Simplified Chinese.','Ari 快迟到了，Sam 还在报路况，办公室的转椅已经造反了。这款单人像素街机游戏支持简体中文和英文，Windows 版可免费试玩。');
+  const ariDescription = l('A single-player pixel-art arcade adventure for Windows. Race through traffic, fight machines and take to the skies across eight chapters. Free trial.','Windows 单人像素街机冒险游戏。在车流中飞驰，在街头对战机器人，再飞上天空，共八章。可免费试玩。');
+  const ariIntro = l(`${ariName} is a single-player pixel-art arcade adventure for Windows. Race through traffic, climb an office tower, fight machines in the streets and take to the skies across eight chapters. Play through Chapter 5’s second checkpoint for free.`,`《${ariNameZh}》是一款 Windows 单人像素街机冒险游戏。你要在车流中飞驰，爬上办公大楼，在街头与机器人交手，再驾机飞上天空，共八章。免费试玩可以玩到第五章的第二个检查点。`);
+  const ariTrial = l('Chapters 1–4 and the first two checkpoints of Chapter 5, with no time limit.','第 1 至 4 章，以及第 5 章的前两个检查点，不限时。');
+  const ariUnlock = l('Unlocks the rest of the story, chapter practice and all five challenges.','解锁后续剧情、各章练习和五项挑战。');
   const tryAri = action(ariStore,l('Try it free on Microsoft Store','去 Microsoft Store 免费试玩'));
   const duos = [
     ['A',l('Just wants to clock out on time.','只想准时下班。'),l('Heard a strange noise. Went to investigate.','哪儿有动静，就往哪儿跑。')],
@@ -234,11 +256,29 @@ ${gamePages.map(({key,id,img,name,label})=>`<a class="pick" data-preview="${key}
     ['perimeter',l('Access Denied','权限不足'),l('Ari fires at a robot outside the data center at night.','夜幕下，Ari 在数据中心外围向机器人开火。')],
     ['review',l('Final Review','终极绩效考核'),l('Ari and Sam face a towering computer terminal in the server room.','Ari 和 Sam 在机房里面对巨大的电脑终端。')]
   ];
+  const ariHeadline = l(`${ariName} – Pixel Art Arcade Adventure`,`${ariNameZh} – 像素街机冒险游戏`);
+  const ariFacts = facts(escape(ariTitle),ariIntro,[
+    [l('Genre','类型'),l('Pixel-art arcade adventure','像素风街机冒险')],
+    [l('Theme','主题'),l('Workplace comedy: corporate jargon, hostile office chairs and a runaway AI','职场喜剧：公司黑话、造反的转椅，还有失控的 AI')],
+    [l('Platform','平台'),l('Windows PC (Microsoft Store)','Windows 电脑（Microsoft Store）')],
+    [l('Players','玩家人数'),l('Single player','单人游戏')],
+    [l('Controls','操作方式'),l('Keyboard or gamepad','键盘或手柄')],
+    [l('Languages','语言'),l('English and Simplified Chinese','英文和简体中文')],
+    [l('Free trial','免费试玩'),l('Through Chapter 5, checkpoint 2, with no time limit','可玩到第 5 章第 2 个检查点，不限时')],
+    [l('Full game','完整版'),l(`US$${ariPrice}, one purchase. ${ariUnlock}`,`US$${ariPrice}，买一次即可。${ariUnlock}`)],
+    [l('Save system','存档'),l('Local saves. Your progress carries over when you buy the full game.','本地存档。购买完整版后，原来的存档可以接着用。')]
+  ]);
   shell('ari-sam',{
-    title:ariTitle,description:ariDescription,
-    keywords:l([ariName,'pixel art','arcade adventure','Windows PC game'],[ariTitle,'像素游戏','街机冒险','PC游戏']),
+    title:ariHeadline,searchTitle:ariHeadline,description:ariDescription,
+    keywords:l([ariName,'pixel art','arcade adventure','Windows PC game','office comedy'],[ariTitle,'像素游戏','街机冒险','PC游戏','职场喜剧']),
     card:'ari-sam/share.jpg',alt:l('Ari and Sam above the game title against the city skyline.','城市天际线前的 Ari 和 Sam，下方是游戏标题。'),
-    schema:self => ({'@type':'VideoGame',name:ariName,alternateName:ariNameZh,url:self,description:ariDescription,image:`${ORIGIN}media/ari-sam/share.jpg`,genre:'Arcade adventure',gamePlatform:'PC',operatingSystem:'Windows',applicationCategory:'GameApplication',inLanguage:['en','zh-Hans'],author:organization,sameAs:ariStore})
+    schema:self => ({'@graph':[
+      {'@type':'VideoGame',name:ariName,alternateName:ariNameZh,url:self,description:ariIntro,image:`${ORIGIN}media/ari-sam/share.jpg`,screenshot:ariScreenshots.map(([id]) => `${ORIGIN}media/ari-sam/${id}.webp`),genre:'Arcade adventure',gamePlatform:'PC',operatingSystem:'Windows',applicationCategory:'GameApplication',playMode:soloPlay,numberOfPlayers:{'@type':'QuantitativeValue',value:1},inLanguage:['en','zh-Hans'],offers:[
+        {'@type':'Offer',name:l('Free trial','免费试玩'),price:'0',priceCurrency:'USD',url:ariStore,description:ariTrial},
+        {'@type':'Offer',name:l('Full game','完整版'),price:ariPrice,priceCurrency:'USD',url:ariStore,description:ariUnlock}
+      ],author:organization,sameAs:ariStore,trailer:{'@id':`${self}#trailer`}},
+      video({id:`${self}#trailer`,name:l(`${ariName} gameplay trailer`,`《${ariNameZh}》实机预告片`),description:l('Watch Ari and Sam race through traffic, climb the office tower, fight machines in the streets and take to the skies.','看 Ari 和 Sam 在车流中飞驰，爬上办公大楼，在街头对战机器人，再飞上天空。'),poster:'media/ari-sam/poster.webp',uploaded:'2026-12-22T22:19:23-08:00',seconds:40,file:ariTrailer})
+    ]})
   },`
 <section class="shift-head" aria-labelledby="shift-title"><div class="wrap game-hero">
 <a class="crumb" href="${url('home')}#show-ari-sam">← ${games}</a>
@@ -248,7 +288,7 @@ ${gamePages.map(({key,id,img,name,label})=>`<a class="pick" data-preview="${key}
 <small class="play-note">${bilingual} · ${l('Switch languages in Options on the title screen.','在标题画面按 O（手柄按 Start），进入 Options 切换语言。')}</small></div>
 <div id="trailer" class="hero-media"><figure class="player">${ariPlayer(false)}
 <figcaption class="eyebrow"><span id="trailer-title">${l('Gameplay trailer','实机预告片')}</span>00:40</figcaption></figure>
-<p class="trailer-error" hidden role="status">${ariTrailerError}</p></div></div></section>
+<p class="trailer-error" hidden role="status">${ariTrailerError}</p></div></div></section>${ariFacts}
 <section class="shift-story" aria-labelledby="story-title"><div class="wrap">
 <div><p class="eyebrow">${l('09:00 / All-hands','09:00 / 全员大会')}</p>
 <h2 id="story-title">${l('Running late.','要迟到了。')}</h2>
@@ -273,11 +313,22 @@ ${[['Ari',ari],['Sam',sam]].map(([name,bio])=>`<article><h4><img src="media/ari-
 </ul></div></div></section>
 <section class="wrap demo-info" aria-labelledby="trial-title"><div><h2 id="trial-title">${l('How far can I play for free?','免费能玩到哪儿？')}</h2>
 <span class="play-note">${l('Windows PC · Keyboard or gamepad · Local saves','Windows 电脑 · 键盘或手柄 · 本地存档')}</span></div>
-<div><p>${l('Play through the second checkpoint in Chapter 5 with no time limit. A single purchase unlocks the rest of the story, chapter practice and all five challenges. You keep your save.','可以玩到第五章的第二个检查点，不限时。完整版只需买一次，原来的存档能接着用，还能单独练习各章、参加五项挑战。')}</p>${tryAri}</div></section>
+<div><p>${l(`Play through the second checkpoint in Chapter 5 with no time limit. A single US$${ariPrice} purchase unlocks the rest of the story, chapter practice and all five challenges. You keep your save.`,`可以玩到第五章的第二个检查点，不限时。完整版只需买一次（US$${ariPrice}），原来的存档能接着用，还能单独练习各章、参加五项挑战。`)}</p>${tryAri}</div></section>
 ${viewer}`);
 
   const note = l('Full game: Story, Compete, 2P Versus and Practice Dojo','完整版实机演示：故事模式、争霸赛、双人对战和练习道场');
-  const sportDescription = l(`Play pickleball with a folding chair in Fair & Square, available on Windows in English and Chinese. Try the free demo or get the full game for US$${fullPrice}.`,`《公平对决：匹克球锦标赛》里，折叠椅也能当球拍。可以跟电脑过招，也能和朋友共用一个键盘对打。Windows 版支持中文和英文，可免费试玩，完整版 US$${fullPrice}。`);
+  const sportDescription = l(`Swing a folding chair in this comedy pickleball game for Windows. Play solo or share one keyboard for 2-player matches. Free demo; full game US$${fullPrice}.`,`《公平对决：匹克球锦标赛》里，折叠椅也能当球拍。可以跟电脑过招，也能和朋友共用一个键盘对打。Windows 版支持中文和英文，可免费试玩，完整版 US$${fullPrice}。`);
+  const sportIntro = l(`Fair & Square Pickleball Tournament is a comedy pickleball game for Windows PC. Swing a folding chair against the computer in Story and Compete modes, or share one keyboard for a 2-player match with a friend. Try the free demo, or get the full game for US$${fullPrice}.`,`《公平对决：匹克球锦标赛》是一款 Windows 电脑上的喜剧匹克球游戏。可以在故事模式和争霸赛里挑战电脑，也能和朋友共用一个键盘，在同一台电脑上双人对打。可以免费试玩，完整版 US$${fullPrice}。`);
+  const sportFacts = facts(pName,sportIntro,[
+    [l('Genre','类型'),l('Comedy sports game (pickleball)','喜剧运动游戏（匹克球）')],
+    [l('Platform','平台'),l('Windows PC (Windows x64, Microsoft Store)','Windows 电脑（Windows x64，Microsoft Store）')],
+    [l('Players','玩家人数'),l('1 player, or 2 players on one PC (local 2P Versus, not online)','单人，或两人共用一台电脑（本地双人对战，不支持联网）')],
+    [l('Controls','操作方式'),l('Keyboard. In 2P Versus each player gets their own set of keys.','键盘。双人对战时，两人各用一套按键。')],
+    [l('Languages','语言'),l('English and Chinese','英文和中文')],
+    [l('Free demo','免费试玩版'),l('The first Story match for Chairman Growl and Sir Ribbit, the Practice Dojo and 2P Versus','熊主席和青蛙骑士各自的第一场故事赛、练习道场和双人对战')],
+    [l('Full game','完整版'),l(`US$${fullPrice}. All four stories, guest fighters, secret stories and Compete Mode`,`US$${fullPrice}。四位主角的故事、客串选手、隐藏故事和争霸赛`)],
+    [l('Save system','存档'),l('Progress and records stay on your PC','进度和记录保存在你的电脑上')]
+  ]);
   const sportFeatures = [
     ['Win the rally, not the brawl','撞倒对手不算得分','Lob it, drive it or smash it. If the ball bounces twice on their side, you score. Keep an eye out for rocks and dodgeballs from the monkeys.','高吊、平抽、扣杀都行，球在对面弹两下才算你得分。接球时还得留神，场边的猴子会扔石头和躲避球。'],
     ['Four roads to the Golden Cup','四位主角，四个结局','Each hero has eight Story matches and a different ending. Finish all four stories to unlock four guest fighters. Win in Compete with all eight fighters to uncover the secret stories of June and Grandmaster Chonk.','每位主角都有八场故事赛。打完四条故事线，就能解锁四位客串选手。再用这八位选手各赢一场争霸赛，就能看到 June 和宗师 Chonk 的隐藏故事。'],
@@ -301,15 +352,18 @@ ${viewer}`);
     card:'share-pickleball.jpg',
     alt:l('Fair & Square key art: Chairman Growl swings a folding chair at Sir Ribbit','《公平对决》主视觉：熊主席抡起折叠椅，对面是青蛙骑士'),
     schema:self => ({'@graph':[
-      {'@type':'VideoGame',name:'Fair & Square Pickleball Tournament',alternateName:'公平对决：匹克球锦标赛',url:self,description:sportDescription,image:`${ORIGIN}media/share-pickleball.jpg`,genre:['Sports','Comedy'],gamePlatform:'PC',operatingSystem:'Windows',applicationCategory:'GameApplication',inLanguage:['en','zh'],offers:{'@type':'Offer',price:fullPrice,priceCurrency:'USD',url:fullStore},author:organization,trailer:{'@id':`${self}#reel`}},
-      {'@type':'VideoObject','@id':`${self}#reel`,name:reelTitle,description:l('Watch Cluck’s Story opener, Puck’s Tray Slam in Compete and their 2P Versus match on one keyboard.','帕瓦罗鸡抡起流星锤，企鹅帕克用餐盘接招。喊上朋友，挤一把键盘就能开打。'),thumbnailUrl:ORIGIN+reel.poster,uploadDate:'2026-12-22T22:10:38-08:00',duration:`PT${reel.seconds}S`,contentUrl:ORIGIN+reel.src}
+      {'@type':'VideoGame',name:'Fair & Square Pickleball Tournament',alternateName:'公平对决：匹克球锦标赛',url:self,description:sportIntro,image:`${ORIGIN}media/share-pickleball.jpg`,genre:['Sports','Comedy'],gamePlatform:'PC',operatingSystem:'Windows',applicationCategory:'GameApplication',playMode:[soloPlay,'https://schema.org/MultiPlayer'],numberOfPlayers:{'@type':'QuantitativeValue',minValue:1,maxValue:2},inLanguage:['en','zh'],offers:[
+        {'@type':'Offer',name:l('Free demo','免费试玩版'),price:'0',priceCurrency:'USD',url:demoStore},
+        {'@type':'Offer',name:l('Full game','完整版'),price:fullPrice,priceCurrency:'USD',url:fullStore}
+      ],author:organization,trailer:{'@id':`${self}#reel`}},
+      video({id:`${self}#reel`,name:reelTitle,description:l('Watch Cluck’s Story opener, Puck’s Tray Slam in Compete and their 2P Versus match on one keyboard.','帕瓦罗鸡抡起流星锤，企鹅帕克用餐盘接招。喊上朋友，挤一把键盘就能开打。'),poster:reel.poster,uploaded:'2026-12-22T22:10:38-08:00',seconds:reel.seconds,file:reel.src})
     ]})
   },`
 <section class="sport-head"><div class="wrap game-hero"><a class="crumb" href="${url('home')}#games">← ${games}</a>
 <div><p class="eyebrow">01 / ${l('Sports comedy','运动喜剧')}</p><h1><img class="title-mark" src="media/fair-square-logo.webp" width="1100" height="624" alt="Fair &amp; Square Pickleball Tournament" lang="en"><small lang="zh-CN">公平对决：匹克球锦标赛</small></h1>
 <p class="lede">${l('Chairman Growl brought a folding chair. Sir Ribbit brought a nasty backspin. Who invited the monkeys?','熊主席抡起折叠椅，青蛙骑士回敬一记下旋球。等等，谁把猴子放进来的？')}</p>
 <div class="store-actions">${demo}${purchase}</div><small class="play-note">Microsoft Store · Windows x64 · ${bilingual}</small></div>
-<div class="hero-media rivals" aria-hidden="true"><img class="rival-growl" src="media/growl.webp" width="695" height="394" alt=""><img class="rival-ribbit" src="media/ribbit.webp" width="426" height="460" alt=""></div></div></section>
+<div class="hero-media rivals" aria-hidden="true"><img class="rival-growl" src="media/growl.webp" width="695" height="394" alt=""><img class="rival-ribbit" src="media/ribbit.webp" width="426" height="460" alt=""></div></div></section>${sportFacts}
 <section class="wrap sport-section" aria-labelledby="features-title"><div class="section-title"><h2 id="features-title">${l('A court with character.','球场上，个个都有戏。')}</h2><span class="eyebrow">${l('Full-game features','完整版玩法')}</span></div>
 <div class="sport-features">${sportFeatures.map(([title,cnTitle,copy,cnCopy]) => `<article><h3>${l(title,cnTitle)}</h3><p>${l(copy,cnCopy)}</p></article>`).join('')}</div></section>
 <section class="wrap theater" aria-labelledby="reel-title"><div class="section-title"><h2 id="reel-title">${l('Courtside','场边放映室')}</h2><span class="eyebrow">${time(reel.seconds)} / 720p60</span></div>
@@ -327,7 +381,19 @@ ${viewer}`);
 <article><h3>${l('Full game','完整版')}</h3><p>${l('Play all four stories, unlock guest fighters and secret stories, and take on Compete Mode. The Dojo and local 2P Versus are included too.','四位主角的故事都能玩，还能解锁客串选手和隐藏故事。除了道场和本地双人对战，完整版还能打争霸赛。')}</p>${purchase}</article></div></div>
 <p class="credit">${l('Trailer music: “Espelhar - LOUD Melodic EDM” by Fupi (CC0).','预告片配乐：《Espelhar - LOUD Melodic EDM》，Fupi 作曲（CC0）。')}</p></section>`);
 
-  const scrollDescription = l('Reopen a tavern inside a painting and follow the trail of six travelers. Play this free browser RPG in English, Simplified Chinese or Traditional Chinese.','你误入一幅水墨画，接手了歇业的听潮酒馆。来喝酒的人里，有谁知道六位前客的下落？《卷中客》是款免费的网页 RPG，不用注册，打开浏览器就能玩。');
+  const scrollDescription = l('Reopen a tavern inside a Chinese ink-wash painting and follow the trail of six travelers. Play this free browser RPG in English or Chinese.','你误入一幅水墨画，接手了歇业的听潮酒馆。来喝酒的人里，有谁知道六位前客的下落？《卷中客》是款免费的网页 RPG，不用注册，打开浏览器就能玩。');
+  const scrollIntro = l('Guest of the Scroll (卷中客) is a free single-player RPG you play in your web browser, set inside a Chinese ink-wash painting. Reopen Tidewatch Tavern, brew wine for passing travelers, fight turn-based battles alongside your companions and learn what happened to the six guests who came before you. No account or download is needed.','《卷中客》是一款在浏览器里就能玩的免费单人 RPG，故事发生在一幅中国水墨画里。你要重开听潮酒馆，酿酒招待路过的旅人，带着伙伴打回合制战斗，一路打听六位前客的下落。不用注册，也不用下载。');
+  const scrollFacts = facts(l('Guest of the Scroll','卷中客'),scrollIntro,[
+    [l('Genre','类型'),l('RPG with tavern management and turn-based combat','酒馆经营 + 回合制战斗的 RPG')],
+    [l('Art style','美术风格'),l('Chinese ink-wash painting (水墨)','中国水墨画')],
+    [l('Platform','平台'),l('Web browser, on a computer, phone or tablet','网页浏览器，电脑、手机和平板都能玩')],
+    [l('Players','玩家人数'),l('Single player','单人游戏')],
+    [l('Controls','操作方式'),l('Keyboard, or touch controls on a phone or tablet','键盘；手机和平板用触屏按键')],
+    [l('Languages','语言'),l('English, Simplified Chinese and Traditional Chinese','英文、简体中文和繁体中文')],
+    [l('Price','价格'),l('Free, with no account','免费，不用注册')],
+    [l('Save system','存档'),l('Automatic, in your browser. Saves don’t sync across browsers or devices.','自动存在浏览器里，不会跨浏览器或设备同步。')],
+    [l('Offline','离线'),`${l('Optional, after you download the game files.','下载游戏资源后即可离线玩。')} <a href="${href(offline,zh)}">${l('How to play offline','离线游玩指南')}</a>`]
+  ]);
   const gameLanguages = [['en','English'],['zh-CN','简体中文'],['zh-TW','繁體中文']];
   const trailer = 'media/juanzhongke-trailer.mp4';
   const openTrailer = `<a href="${trailer}">${l('Open the video file','打开视频文件')}</a>`;
@@ -343,18 +409,21 @@ ${viewer}`);
   shell('juan-zhong-ke',{
     title:l(`${jName} - Free ink-wash browser RPG`,'卷中客 - 免费水墨冒险网页游戏'),
     description:scrollDescription,
-    searchTitle:l(`${jName} - Free browser RPG`,'卷中客 - 在水墨画里开酒馆的免费网页 RPG'),
+    searchTitle:l(`${jName} - Free ink-wash browser RPG`,'卷中客 - 在水墨画里开酒馆的免费网页 RPG'),
     searchDescription:l(scrollDescription,'在《卷中客》里接手听潮酒馆，酿酒招待客人，打听六位前客的下落。遇到谈得来的客人，还能邀他们一起上路。不用注册，打开浏览器就能免费玩。'),
     keywords:l(['Guest of the Scroll','卷中客','ink-wash RPG','free browser game','tavern management','turn-based combat'],['卷中客','水墨冒险','免费网页游戏','群英会','群英谱','酒馆经营','回合制战斗']),
     card:'share-juan.jpg',
     alt:l('Guest of the Scroll: a young traveler before an ink-wash mountain landscape','《卷中客》：年轻旅人站在水墨山水前'),
-    schema:self => ({'@type':'VideoGame',name:l('Guest of the Scroll','卷中客'),alternateName:[l('卷中客','Guest of the Scroll'),'Juan Zhong Ke'],url:self,description:scrollDescription,image:`${ORIGIN}media/share-juan.jpg`,genre:['Role-playing','Adventure'],gamePlatform:'Web browser',applicationCategory:'GameApplication',inLanguage:['en','zh-Hans','zh-Hant'],isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'USD',url:address(game)},screenshot:[...galleryScenes.map(([id]) => `${ORIGIN}media/scenes/${id}.webp`),`${ORIGIN}media/arena-lineup.webp`],author:organization})
+    schema:self => ({'@graph':[
+      {'@type':'VideoGame',name:l('Guest of the Scroll','卷中客'),alternateName:[l('卷中客','Guest of the Scroll'),'Juan Zhong Ke'],url:self,description:scrollIntro,image:`${ORIGIN}media/share-juan.jpg`,genre:['Role-playing','Adventure'],gamePlatform:'Web browser',applicationCategory:'GameApplication',playMode:soloPlay,numberOfPlayers:{'@type':'QuantitativeValue',value:1},inLanguage:['en','zh-Hans','zh-Hant'],isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'USD',url:address(game)},screenshot:[...galleryScenes.map(([id]) => `${ORIGIN}media/scenes/${id}.webp`),`${ORIGIN}media/arena-lineup.webp`],author:organization,trailer:{'@id':`${self}#trailer`}},
+      video({id:`${self}#trailer`,name:l('Guest of the Scroll gameplay trailer','《卷中客》实机预告片'),description:l('See how the wine is made at Tidewatch Tavern and what an ultimate looks like in battle.','先去听潮酒馆看看怎么酿酒，再看伙伴们上阵放大招。'),poster:'media/juanzhongke-trailer.webp',uploaded:'2026-12-19T12:59:47-08:00',seconds:55,file:trailer})
+    ]})
   },`
 <section class="scroll-head"><div class="wrap game-hero"><a class="crumb" href="${url('home')}#games">← ${games}</a>
 <div><p class="eyebrow">02 / ${l('Ink-wash adventure','水墨冒险')}</p><h1>${l('Guest of the Scroll<small lang="zh-CN">卷中客</small>','<span class="brush-title" lang="zh-CN">卷中客</span><small lang="en">Guest of the Scroll</small>')}</h1>
 <p class="lede">${l('You wake up on a riverbank inside a painting. The Earth God doesn’t seem surprised to see you. “Another one.”','你在画里的河岸上醒来。土地公见了你，倒是一点儿也不意外：「……又来了一个。」')}</p>
 ${action(game,play)}<small class="play-note">${l('No account needed · Download game files to play offline','不用注册 · 下载游戏资源后可离线玩')}</small>
-<nav class="play-note" aria-label="${l('Play in a specific language','选择游戏语言')}">${gameLanguages.map(([code,name]) => `<a href="${game}?lang=${code}" lang="${code}">${name}</a>`).join(' · ')}</nav></div><img class="hero-media traveler" src="media/traveler-f-cut.webp" alt="" width="760" height="1140"></div></section>
+<nav class="play-note" aria-label="${l('Play in a specific language','选择游戏语言')}">${gameLanguages.map(([code,name]) => `<a href="${game}?lang=${code}" lang="${code}">${name}</a>`).join(' · ')}</nav></div><img class="hero-media traveler" src="media/traveler-f-cut.webp" alt="" width="760" height="1140"></div></section>${scrollFacts}
 <div class="wrap journal">
 <nav class="scroll-contents" aria-label="${l('Explore the game','游戏介绍目录')}"><a href="#trailer">${l('Trailer','预告片')}</a><a href="#story">${l('Story','画中故事')}</a><a href="#tavern">${l('Tavern &amp; combat','酒馆与战斗')}</a><a href="#characters">${l('Characters &amp; skills','人物与本领')}</a><a href="#arena">${l('Tournament','群英会')}</a><a href="#gallery-title">${l('Screenshots','游戏截图')}</a></nav>
 <section class="scroll-chapter scroll-trailer" id="trailer" aria-labelledby="trailer-title"><div>
@@ -640,15 +709,22 @@ ${clip('aoyi-sandie',480,270,'Three Refrains: A Ling plays, and white cranes swe
     }
   }
   shell('about',{
-    title:l('About angGoGo Studio','关于我们'),
-    description:l('Meet angGoGo Studio, the indie game studio that gave a goose a frying pan and let him play pickleball. Send us a question or tell us how your game went.','我们是昂狗狗工作室。让一只鹅拿平底锅打匹克球，就是我们的主意。想聊聊游戏，或是玩的时候遇到了问题，欢迎给我们留言。'),
-    keywords:l(['angGoGo Studio','昂狗狗工作室','indie game studio'],['昂狗狗工作室','独立游戏工作室','angGoGo Studio'])
+    title:l('About angGoGo Studio (昂狗狗工作室) - Indie game studio','关于昂狗狗工作室 - 独立游戏工作室'),
+    description:studioSummary,
+    searchDescription:l(`angGoGo Studio (昂狗狗工作室) is an indie studio making Windows and web games, including Fair & Square Pickleball Tournament and ${ariName}.`,studioSummary),
+    keywords:l(['angGoGo Studio','昂狗狗工作室','indie game studio'],['昂狗狗工作室','独立游戏工作室','angGoGo Studio']),
+    schema:self => ({'@graph':[
+      {'@type':'AboutPage',name:l('About angGoGo Studio','关于昂狗狗工作室'),url:self,mainEntity:{'@id':organization['@id']}},
+      {...organization,description:studioSummary}
+    ]})
   },`
 <section class="about-head"><div class="wrap about-grid"><div><a class="crumb" href="${url('home')}">← ${games}</a>
 <p class="eyebrow">${l('About the studio','关于工作室')}</p><h1>${l('angGoGo Studio','昂狗狗工作室')}<small lang="${zh ? 'en' : 'zh-CN'}">${l('昂狗狗工作室','angGoGo Studio')}</small></h1>
 <p class="lede">${l('We’re the indie game studio that gave a goose a frying pan and let him play pickleball.','我们是一家独立游戏工作室。让一只鹅拿平底锅打匹克球，就是我们的主意。')}</p>
+<p class="about-note">${escape(studioSummary)}</p>
 <p class="about-note">${l('We hope you’re in a better mood when you close the game than when you opened it.','希望你关掉游戏时，心情比打开前好一点。')}</p>
-<p class="about-next">${l('Our games:','我们的游戏：')} <a href="${url('pickleball')}">${l('Fair &amp; Square','公平对决')}</a> <span aria-hidden="true">·</span> <a href="${url('juan-zhong-ke')}">${l('Guest of the Scroll','卷中客')}</a> <span aria-hidden="true">·</span> <a href="${url('ari-sam')}">Ari &amp; Sam</a></p></div>
+<p class="about-next">${l('Our games:','我们的游戏：')} <a href="${url('pickleball')}">${l('Fair &amp; Square','公平对决')}</a> <span aria-hidden="true">·</span> <a href="${url('juan-zhong-ke')}">${l('Guest of the Scroll','卷中客')}</a> <span aria-hidden="true">·</span> <a href="${url('ari-sam')}">Ari &amp; Sam</a></p>
+<p class="about-next">${l('Official profiles:','官方频道：')} <a href="${youtube}" rel="noreferrer">YouTube</a></p></div>
 <div class="about-dog"><img src="media/bulldog-eyeless.webp" width="639" height="800" alt="${dogAlt}">${eyes}</div></div></section>
 <section class="wrap contact-section" aria-labelledby="contact-title">
 <div><p class="eyebrow">${l('Get in touch','联系我们')}</p><h2 id="contact-title">${l('Send us a note','给我们留言')}</h2>

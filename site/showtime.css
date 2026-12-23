@@ -58,6 +58,7 @@
 .scene-menu h1 { margin: 14px 0 24px; font: 600 clamp(28px,3vw,58px)/1.02 var(--display) }
 :lang(zh-CN) .scene-menu h1 { font-size: clamp(26px,3.2vw,58px); font-weight: 700; letter-spacing: .02em }
 .scene-menu h1 em { display: block; color: var(--apricot); font-style: normal }
+.show-intro { max-width: 34ch; margin: -8px 0 22px; color: #f2dccc; font-size: .98rem; line-height: 1.45; text-wrap: pretty }
 .cues { display: grid; max-width: 230px; border-top: 1px solid var(--rail); background: #1a0f149e }
 .cues :is(a,button),.pick { color: inherit; background: transparent; text-align: left; text-decoration: none; border: 0; border-radius: 0; padding: 0 }
 .cues :is(a,button) { display: flex; gap: 12px; align-items: center; width: 100%; min-height: 44px; border-bottom: 1px solid var(--rail); padding: 6px 12px; font-weight: bold }
@@ -264,7 +265,7 @@
 }
 @media(min-width:741px) and (max-height:600px) {
   .show-layout { --copy-room: 236px }
-  .scene-menu h1 { margin-block: 6px 12px }
+  .scene-menu h1 { margin-block: 6px 6px }.show-intro { margin: 0 0 8px; font-size: .88rem; line-height: 1.35 }
   .pick-list { gap: 10px }
   .screen { margin-bottom: 4px }.scene-copy h2 { font-size: clamp(26px,3vw,40px) }
   .pitch { font-size: .9rem; line-height: 1.35 }.scene-actions { margin-top: 6px }
@@ -277,6 +278,7 @@
   .scene-menu>.show-label { display: none }
   .scene-menu h1,:lang(zh-CN) .scene-menu h1 { margin: 0; font-size: clamp(20px,5.2vw,32px); line-height: 1.1 }
   .scene-menu h1 em { display: inline; margin-left: .15em }
+  .scene-menu { flex-wrap: wrap }.show-intro { order: 3; flex-basis: 100%; max-width: none; margin: 0; font-size: .82rem; line-height: 1.35 }
   .cues { border: 0; background: none }.cues [data-preview]:not([data-preview=studio]) { display: none }
   .cues [data-preview=studio] { gap: 4px; padding: 4px 8px; font-size: .75rem }.cues i,.cues small { display: none }
   .screen,.scene-copy { width: min(100%,64svh) }
