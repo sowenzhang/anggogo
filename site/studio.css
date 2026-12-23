@@ -180,6 +180,29 @@ nav.more-games h2 { font: 600 clamp(1.25rem,2vw,1.75rem)/1.15 var(--display) }
 .demo-info { display: grid; grid-template-columns: .85fr 1.15fr; gap: 25px; padding-block: clamp(28px,4.4vw,66px); border-top: 1px solid var(--rule) }.transcript+.demo-info { border: 0 }
 .demo-info .eyebrow { margin-bottom: 9px }.demo-info p:not(.eyebrow) { max-width: 65ch; margin-bottom: 12px }.demo-info .action { margin-top: 6px }.demo-info code { overflow-wrap: anywhere }.credit { font-size: .8rem; color: var(--muted) }
 .edition-grid>article { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; justify-items: start }
+.game-facts { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.45fr); gap: clamp(20px,4vw,56px); align-items: start; padding-block: clamp(28px,4vw,56px); border-bottom: 1px solid var(--rule) }
+.game-facts .eyebrow { margin-bottom: 9px }
+main .game-facts h2 { font: 600 clamp(26px,2.8vw,38px)/1.15 var(--display) }
+.game-intro { max-width: 52ch; margin-top: 14px; text-wrap: pretty }
+.facts { width: 100%; border-collapse: collapse }
+.facts caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.facts :is(th,td) { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; text-align: left; line-height: 1.45 }
+.facts tr:first-child :is(th,td) { border-top: 1px solid var(--rule) }
+.facts th { width: 8.5em; font: bold .76rem/1.7 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+.page-ari-sam .facts th { color: var(--mint) }
+.page-pickleball .game-facts .eyebrow,.page-pickleball .facts th { color: var(--court) }
+.page-juan-zhong-ke .game-facts .eyebrow,.page-juan-zhong-ke .facts th { color: #76352d }
+.page-juan-zhong-ke main .game-facts h2 { font-family: Georgia,KaiTi,STKaiti,serif; font-weight: 700 }
+.facts a { font-weight: bold }
+@media(max-width:860px) {
+  .game-facts { grid-template-columns: 1fr }
+  .facts th { width: 7.5em }
+}
+@media(max-width:480px) {
+  .facts :is(th,td) { display: block; width: auto; padding-right: 0 }
+  .facts th { padding-bottom: 0; border-bottom: 0 }
+  .facts td { padding-top: 2px }
+}
 @media(max-width:1200px) {
   .theater .demo-info { grid-template-columns: 1fr }
 }
