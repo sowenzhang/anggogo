@@ -1,6 +1,7 @@
 const topics = new Map([
   ['pickleball', 'Fair & Square Pickleball Tournament'],
   ['juan-zhong-ke', 'Juan Zhong Ke'],
+  ['ari-sam', 'Ari & Sam vs. the AI Apocalypse'],
   ['other', 'Other Topic'],
 ]);
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

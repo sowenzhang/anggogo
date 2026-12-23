@@ -438,8 +438,6 @@ function attachShowcase(stage) {
     link.replaceWith(button);
     return button;
   });
-  const reel = stage.querySelector('video');
-  const errorNote = stage.querySelector('.preview-error');
   let active, flight, reelTimer = 0;
 
   // The thumbnail lifts, arcs over to the stage, uncrops to the full frame, then hands over to the real preview.
@@ -491,13 +489,17 @@ function attachShowcase(stage) {
     motion.onfinish = land;
     return handle;
   }
-  function cueReel(delay) {
+  function pauseReel() {
+    clearTimeout(reelTimer);
+    scenes.get(active)?.querySelector('video')?.pause();
+  }
+  function cueReel(reel,delay) {
     reelTimer = setTimeout(() => {
-      if (active !== 'pickleball' || document.hidden) return;
+      if (document.hidden || reduced.matches || navigator.connection?.saveData || !reel.paused) return;
       reel.muted = true;
       reel.play().catch(error => {
         // Native controls remain usable if autoplay is blocked or another selection interrupted playback.
-        if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') errorNote.hidden = false;
+        if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') reel.closest('.screen').querySelector('.preview-error').hidden = false;
       });
     },delay);
   }
@@ -508,7 +510,7 @@ function attachShowcase(stage) {
     const pick = stage.querySelector(`.pick[data-preview="${key}"]`);
     const from = gesture && changing && !reduced.matches && pick?.querySelector('img').getBoundingClientRect();
     flight?.cancel();
-    clearTimeout(reelTimer);
+    if (changing) pauseReel();
     if (from) stage.dataset.flight = '';
     for (const scene of scenes.values()) {
       scene.inert = scene !== next;
@@ -522,8 +524,8 @@ function attachShowcase(stage) {
       flight = fly(pick,from,next.querySelector('.screen :is(video,img)'));
       if (!flight) delete stage.dataset.flight;
     }
-    if (key !== 'pickleball') reel.pause();
-    else if (gesture && changing && !reduced.matches && !navigator.connection?.saveData) cueReel(flight ? FLIGHT : 600);
+    const reel = next.querySelector('video');
+    if (reel && gesture && changing) cueReel(reel,flight ? FLIGHT : 600);
     if (gesture) history.replaceState(history.state,'',key === 'studio' ? location.pathname+location.search : `#show-${key}`);
     if (focus) (key === 'studio' ? stage.querySelector('.studio-dog') : next.querySelector('h2')).focus({preventScroll:true});
   }
@@ -536,10 +538,15 @@ function attachShowcase(stage) {
   stage.addEventListener('keydown',event => {
     if (event.key === 'Escape' && active !== 'studio' && !document.fullscreenElement) select('studio',{gesture:true,focus:true});
   });
-  reel.addEventListener('error',() => { errorNote.hidden = false; });
-  document.addEventListener('visibilitychange',() => { if (document.hidden) reel.pause(); });
-  addEventListener('pagehide',() => { reel.pause(); flight?.cancel(); });
-  reduced.addEventListener('change',() => { flight?.cancel(); if (reduced.matches) reel.pause(); });
+  for (const reel of stage.querySelectorAll('video')) {
+    const errorNote = reel.closest('.screen').querySelector('.preview-error');
+    reel.addEventListener('error',() => { errorNote.hidden = false; });
+    reel.addEventListener('playing',() => { errorNote.hidden = true; });
+    reel.addEventListener('play',() => clearTimeout(reelTimer));
+  }
+  document.addEventListener('visibilitychange',() => { if (document.hidden) pauseReel(); });
+  addEventListener('pagehide',() => { pauseReel(); flight?.cancel(); });
+  reduced.addEventListener('change',() => { flight?.cancel(); if (reduced.matches) pauseReel(); });
   addEventListener('hashchange',readHash);
   readHash();
 }
@@ -557,7 +564,7 @@ function attachReel(video) {
         else await player.requestFullscreen();
       } catch {
         output.textContent = document.documentElement.lang === 'en'
-          ? 'Fullscreen is unavailable in this window.' : '当前窗口无法使用全屏。';
+          ? 'You can’t switch to fullscreen in this window.' : '这个窗口没法切换到全屏。';
       }
     });
     document.addEventListener('fullscreenchange',()=>{
@@ -589,7 +596,7 @@ function attachReel(video) {
       try { await video.play(); }
       catch (error) {
         if (error.name !== 'AbortError') output.textContent = document.documentElement.lang === 'en'
-          ? 'Playback could not start. Use the player controls to try again.' : '视频未能开始播放，请使用播放器控件重试。';
+          ? 'The video didn’t start. Press play to try again.' : '视频没能播放，点一下播放键再试试。';
       }
     });
   }
@@ -692,7 +699,7 @@ if (contact) {
 }
 const video = document.querySelector('.page-pickleball .player video');
 if (video) attachReel(video);
-const trailer = document.querySelector('.scroll-trailer');
+const trailer = document.querySelector('#trailer');
 const trailerVideo = trailer?.querySelector('video');
 const trailerError = trailer?.querySelector('.trailer-error');
 if (trailerVideo && trailerError) {
