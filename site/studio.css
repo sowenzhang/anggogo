@@ -34,7 +34,8 @@ button,a { -webkit-tap-highlight-color: transparent }
 .brand small { display: block; margin-top: 4px; font: bold .56rem/.85 var(--mono); letter-spacing: .36em; text-align: right }
 .bar nav { margin-left: auto; gap: clamp(12px,1.8vw,26px) }
 .bar nav a,.language a,.crumb,.foot a { font: bold .84rem/1.3 var(--mono); text-decoration: none }
-.bar nav a { display: grid; place-items: center; min-height: 44px }
+.bar nav a,.game-switch span { display: grid; place-items: center; min-height: 44px }
+.bar .game-switch :is(a,span) { min-width: 44px; font: 600 1rem/1.25 var(--display); text-align: center; text-wrap: balance }
 .bar nav [aria-current] { color: var(--gold); box-shadow: inset 0 -2px currentColor }
 :is(.page-home,.page-about) :is(.bar nav,.language) [aria-current] { color: var(--apricot) }
 .bar nav a:hover,.crumb:hover,.foot a:hover { text-decoration: underline }
@@ -54,6 +55,12 @@ button,a { -webkit-tap-highlight-color: transparent }
 .foot>span { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap }.foot strong { font-style: italic }.foot>span span { font-size: .82rem; color: var(--muted) }
 .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px }
 .footer-links a { display: inline-flex; align-items: center; min-height: 44px }
+.more-games { display: grid; grid-template-columns: auto repeat(2,minmax(0,1fr)); align-items: center; gap: clamp(24px,4vw,56px); padding-block: 32px; border-top: 1px solid var(--rule) }
+nav.more-games h2 { font: 600 clamp(1.25rem,2vw,1.75rem)/1.15 var(--display) }
+.more-games a { display: flex; align-items: center; gap: 16px; min-height: 44px; font: 600 clamp(1rem,1.5vw,1.35rem)/1.25 var(--display); text-wrap: balance; text-decoration: none }
+.more-games a:hover { text-decoration: underline }
+.more-games img { flex: none; width: clamp(96px,10vw,152px); height: auto }
+.more-games a span:last-child { margin-left: auto }
 .crumb { display: inline-block; margin-bottom: 22px }
 .page-ari-sam { background: #101627; --mint: #91eddf; --rule: #40516c }
 .page-ari-sam main .wrap { max-width: 1280px }
@@ -150,7 +157,8 @@ button,a { -webkit-tap-highlight-color: transparent }
 .rivals img { position: absolute; height: auto; filter: drop-shadow(0 10px 8px #1f2b2440) }
 .rival-growl { left: 0; bottom: 0; width: 64% }.rival-ribbit { right: 2%; top: 0; width: 36%; scale: -1 1 }
 .play-note { display: block; font: .78rem/1.55 var(--mono); margin-top: 10px }
-.theater { max-width: 1280px; padding-block: 28px 42px }.theater .section-title h2 { font-size: clamp(28px,3vw,44px) }
+.theater,.page-pickleball .more-games { max-width: 1280px }
+.theater { padding-block: 28px 42px }.theater .section-title h2 { font-size: clamp(28px,3vw,44px) }
 .player { border: 1px solid var(--rule); background: #111017 }
 .player video { display: block; width: 100%; aspect-ratio: 16/9; background: #0e1010; object-fit: contain }
 .commentary { display: grid; grid-template-columns: auto 1fr auto; gap: clamp(12px,2.4vw,36px); align-items: center; padding: 12px 18px; border-top: 1px solid var(--rule); background: #242032; min-height: 4.5rem }
@@ -166,6 +174,10 @@ button,a { -webkit-tap-highlight-color: transparent }
 .transcript { border-block: 1px solid var(--rule); padding: 14px 0 }.transcript summary { cursor: pointer; font-weight: bold }.transcript ol { list-style: none; max-width: 75ch; padding: 0 }.transcript li { display: flex; gap: 14px; margin-block: 10px }.transcript time { font-family: var(--mono); color: var(--gold) }
 .demo-info { display: grid; grid-template-columns: .85fr 1.15fr; gap: 25px; padding-block: clamp(28px,4.4vw,66px); border-top: 1px solid var(--rule) }.transcript+.demo-info { border: 0 }
 .demo-info .eyebrow { margin-bottom: 9px }.demo-info p:not(.eyebrow) { max-width: 65ch; margin-bottom: 12px }.demo-info .action { margin-top: 6px }.demo-info code { overflow-wrap: anywhere }.credit { font-size: .8rem; color: var(--muted) }
+.edition-grid>article { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; justify-items: start }
+@media(max-width:1200px) {
+  .theater .demo-info { grid-template-columns: 1fr }
+}
 .page-juan-zhong-ke { color-scheme: light; background: #f4efe4; color: #292d26; --rule: #b8b2a1 }
 .scroll-head { position: relative; isolation: isolate; background: #e9e3d6 url("media/title.webp") 50% 54% / cover no-repeat; border-bottom: 3px solid #696851 }
 .scroll-head::before { content: ""; position: absolute; inset: 0; z-index:-1; background: linear-gradient(90deg,#f7eddbf5 4%,#f7eddbea 34%,#f7eddb61 65%,transparent) }
@@ -278,8 +290,15 @@ body:has(.viewer[open]) .floating-play { visibility: hidden }
 :is(.page-about,.page-404) .foot { color: var(--quiet); border-color: var(--rail) }
 @media(max-width:850px) {
   .bar { min-height: 59px }
+  .bar:has(.game-switch) { flex-wrap: wrap; row-gap: 0; padding-top: 6px }
+  .bar .game-switch { order: 1; flex-basis: 100%; justify-content: space-evenly; margin-top: 6px; border-top: 1px solid #494050 }
+  .bar .game-switch :is(a,span) { font-size: .9rem }
+  .more-games { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; padding-block: 24px }
+  .more-games h2 { grid-column: 1/-1 }
+  .more-games a { gap: 12px }
 }
 @media(max-width:760px) {
+  .edition-grid .action { padding-inline: 10px; gap: 8px }
   .plates { grid-template-columns: 1fr }.plate { grid-column: 1/-1 }
   .sport-features { grid-template-columns: repeat(2,minmax(0,1fr)) }
   .sport-fighters { grid-template-columns: 1fr }
@@ -290,7 +309,7 @@ body:has(.viewer[open]) .floating-play { visibility: hidden }
 }
 @media(max-width:630px) {
   .contact-section { grid-template-columns: minmax(0,1fr) }
-  .sport-features,.edition-grid { grid-template-columns: 1fr }
+  .sport-features,.edition-grid,.more-games { grid-template-columns: 1fr }
   .sport-fighter { grid-template-columns: 100px minmax(0,1fr); gap: 16px }
   .sport-fighter img { height: 140px }
   .wrap { width: 92% }.bar { gap: 8px }.brand { gap: 5px }.brand>span { font-size: 1.3rem }.brand img { width: 30px;height:35px }.bar nav a { font-size: .76rem }.language { padding-left: 6px }.language a { padding: 8px 5px }

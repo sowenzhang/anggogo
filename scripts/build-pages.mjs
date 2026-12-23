@@ -91,6 +91,11 @@ for (const zh of [false,true]) {
   const pName = l('Fair &amp; Square Pickleball Tournament','公平对决：匹克球锦标赛');
   const jName = l('Guest of the Scroll · 卷中客','卷中客');
   const ariTitle = l(ariName,'Ari & Sam 决战 AI 末日');
+  const gamePages = [
+    {id:'pickleball',key:'pickleball',img:'court-thumb',name:pName,short:l('Fair &amp; Square','公平对决'),label:l('01 / Gameplay','01 / 实机演示')},
+    {id:'juan-zhong-ke',key:'juan',img:'river-thumb',name:jName,short:l('Guest of the Scroll','卷中客'),label:l('02 / Inside the scroll','02 / 走进画卷')},
+    {id:'ari-sam',key:'ari-sam',img:'ari-sam/thumb',name:escape(ariTitle),short:'Ari &amp; Sam',label:l('03 / Arcade','03 / 街机冒险')}
+  ];
   const tagline = l('Save the world. It’s not even your job.','拯救世界？这可不在岗位职责里。');
   const ariTrailer = 'media/ari-sam/trailer.mp4';
   const openAriTrailer = `<a href="${ariTrailer}">${l('Open the video file','打开视频文件')}</a>`;
@@ -112,6 +117,15 @@ ${openAriTrailer}</video>`;
     const article = isJuanArticle(id);
     const root = id === '404' || article ? '/' : '';
     const go = target => href(target,zh,root);
+    const isGame = gamePages.some(page => page.id === id);
+    const gameNav = isGame ? `<nav class="game-switch" aria-label="${games}">${gamePages.map(page => page.id === id
+      ? `<span aria-current="page">${page.short}</span>`
+      : `<a href="${go(page.id)}">${page.short}</a>`).join('')}</nav>` : '';
+    if (isGame) content += `
+<nav class="wrap more-games" aria-labelledby="more-games-title">
+<h2 id="more-games-title">${l('More games','其他游戏')}</h2>
+${gamePages.filter(page => page.id !== id).map(({id,img,name})=>`<a href="${go(id)}"><img src="${root}media/${img}.webp" width="432" height="243" loading="lazy" alt=""><span>${name}</span><span aria-hidden="true">→</span></a>`).join('')}
+</nav>`;
     const held = id === 'about' && !ABOUT_READY;
     const index = id !== '404' && !held;
     const self = address(file);
@@ -134,7 +148,7 @@ ${openAriTrailer}</video>`;
 ${tagManager}
 ${head(stamp)}</head><body class="${article ? 'page-juan-zhong-ke page-juan-article' : `page-${id}`}" id="top">
 <a class="skip" href="#main">${l('Skip to content','跳到正文')}</a>
-<header class="mast"><div class="wrap bar"><a class="brand" href="${go('home')}" aria-label="${studio}"><img src="${root}media/brand-${dark(id) ? 'house' : 'night'}.jpg" width="200" height="250" alt=""><span>angGoGo<small>STUDIO</small></span></a>
+<header class="mast"><div class="wrap bar"><a class="brand" href="${go('home')}" aria-label="${studio}"><img src="${root}media/brand-${dark(id) ? 'house' : 'night'}.jpg" width="200" height="250" alt=""><span>angGoGo<small>STUDIO</small></span></a>${gameNav}
 ${id === 'home' ? `<span class="house-sign">${l('Independent game studio','独立游戏工作室')}</span>` : ''}<nav aria-label="${l('Studio navigation','工作室导航')}"><a href="${go('home')}"${id === 'home' ? ' aria-current="page"' : ''}>${l('Games','游戏')}</a><a href="${go('about')}"${id === 'about' ? ' aria-current="page"' : ''}>${l('About','关于我们')}</a></nav>
 <div class="language" role="group" aria-label="${l('Language','页面语言')}">${[false,true].map(c=>`<a href="${href(id === '404' ? 'home' : id,c,root)}" lang="${c?'zh-CN':'en'}" hreflang="${c?'zh-Hans':'en'}"${id !== '404' && c===zh?' aria-current="page"':''}>${c?'中文':'EN'}</a>`).join('')}</div>
 </div></header><main id="main">${content}</main>
@@ -193,7 +207,7 @@ ${eyes}</span>
 </div>
 <div class="pick-rail"><div class="pick-inner"><div class="pick-label"><h2 class="show-label">${l('Game previews','游戏预览')} <b>/ 03</b></h2></div>
 <div class="pick-list" role="group" aria-label="${l('Choose a game preview','选择要预览的游戏')}">
-${[['pickleball','pickleball','court-thumb',pName,l('01 / Gameplay','01 / 实机演示')],['juan','juan-zhong-ke','river-thumb',jName,l('02 / Inside the scroll','02 / 走进画卷')],['ari-sam','ari-sam','ari-sam/thumb',escape(ariTitle),l('03 / Arcade','03 / 街机冒险')]].map(([key,id,img,name,label])=>`<a class="pick" data-preview="${key}" href="${url(id)}"><img src="media/${img}.webp" width="432" height="243" alt=""><span><small>${label}</small><strong>${name}</strong></span><i aria-hidden="true">↗</i></a>`).join('')}
+${gamePages.map(({key,id,img,name,label})=>`<a class="pick" data-preview="${key}" href="${url(id)}"><img src="media/${img}.webp" width="432" height="243" alt=""><span><small>${label}</small><strong>${name}</strong></span><i aria-hidden="true">↗</i></a>`).join('')}
 </div></div></div></div></section>`);
 
   const viewer = `<dialog class="viewer" aria-labelledby="viewer-label"><header><strong id="viewer-label"></strong><button class="close" type="button">${l('Close','关闭')} ×</button></header><img class="enlarged" alt=""><div class="viewer-nav"><button type="button" data-step="-1">← ${l('Previous','上一张')}</button><a class="original-file">${l('Open original','打开原图')} ↗</a><button type="button" data-step="1">${l('Next','下一张')} →</button></div></dialog>`;
