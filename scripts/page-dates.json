@@ -1,77 +1,87 @@
 {
   "index.html": {
-    "hash": "41eea8cedc731cd0",
+    "hash": "ec173bc0f257ab14",
     "published": "2026-12-14T20:06:13Z",
-    "updated": "2026-12-20T19:53:15Z"
+    "updated": "2026-12-23T05:11:00Z"
   },
   "pickleball.html": {
-    "hash": "b85036c6ce4e5b98",
+    "hash": "514d1c46fca07a91",
     "published": "2026-12-14T20:06:13Z",
-    "updated": "2026-12-15T18:07:53Z"
+    "updated": "2026-12-23T05:11:00Z"
   },
   "juan-zhong-ke.html": {
-    "hash": "25cef7e238792d8e",
+    "hash": "6c92e18590ab8d07",
     "published": "2026-12-14T20:06:13Z",
-    "updated": "2026-12-20T20:49:41Z"
+    "updated": "2026-12-23T05:11:00Z"
   },
   "about.html": {
-    "hash": "3bc355993a725a13",
+    "hash": "6a1736d64dd38552",
     "published": "2026-12-14T20:06:13Z",
-    "updated": "2026-12-20T19:53:15Z"
+    "updated": "2026-12-23T05:11:00Z"
   },
   "zh.html": {
-    "hash": "2e65c1345608c786",
+    "hash": "3b661ae4a7ee8c18",
     "published": "2026-12-14T20:06:13Z",
-    "updated": "2026-12-20T19:53:15Z"
+    "updated": "2026-12-23T05:11:00Z"
   },
   "pickleball-zh.html": {
-    "hash": "368d71b4152236e5",
+    "hash": "a4a3820a8d826bbd",
     "published": "2026-12-14T20:06:13Z",
-    "updated": "2026-12-15T18:07:53Z"
+    "updated": "2026-12-23T05:11:00Z"
   },
   "juan-zhong-ke-zh.html": {
-    "hash": "6ffaf1a6b07f4bb4",
+    "hash": "eb4f6c6484c05d78",
     "published": "2026-12-14T20:06:13Z",
-    "updated": "2026-12-20T19:53:15Z"
+    "updated": "2026-12-23T05:11:00Z"
   },
   "about-zh.html": {
-    "hash": "1b47e08a783e55c0",
+    "hash": "261512f2231aeb98",
     "published": "2026-12-14T20:06:13Z",
-    "updated": "2026-12-16T19:11:53Z"
+    "updated": "2026-12-23T05:11:00Z"
   },
   "404.html": {
-    "hash": "28d5d92f787be38e",
+    "hash": "09bf69a57c9049d4",
     "published": "2026-12-14T23:07:16Z",
-    "updated": "2026-12-14T23:07:16Z"
+    "updated": "2026-12-23T05:11:00Z"
   },
   "juanzhongke-guide/index.html": {
-    "hash": "389a720d266acf7d",
+    "hash": "ecfda5c971adde67",
     "published": "2026-12-17T03:36:23Z",
-    "updated": "2026-12-20T23:14:52Z"
+    "updated": "2026-12-23T05:11:00Z"
   },
   "juanzhongke-offline/index.html": {
-    "hash": "22b79299f0adb7fc",
+    "hash": "ca122e38dc52f468",
     "published": "2026-12-17T03:36:23Z",
-    "updated": "2026-12-20T23:14:52Z"
+    "updated": "2026-12-23T05:11:00Z"
   },
   "juanzhongke-aoyi/index.html": {
-    "hash": "ded03e7dbc394e6d",
+    "hash": "a88df04f006528ff",
     "published": "2026-12-19T19:30:18Z",
-    "updated": "2026-12-20T23:14:52Z"
+    "updated": "2026-12-23T05:11:00Z"
   },
   "juanzhongke-guide/en/index.html": {
-    "hash": "f60ec8e0654b9613",
+    "hash": "7ebc7ba1e82253a5",
     "published": "2026-12-20T20:49:41Z",
-    "updated": "2026-12-20T23:14:52Z"
+    "updated": "2026-12-23T05:11:00Z"
   },
   "juanzhongke-offline/en/index.html": {
-    "hash": "b94b50f22a3b1b71",
+    "hash": "b1e81802561bcd99",
     "published": "2026-12-20T20:49:41Z",
-    "updated": "2026-12-20T23:14:52Z"
+    "updated": "2026-12-23T05:11:00Z"
   },
   "juanzhongke-aoyi/en/index.html": {
-    "hash": "309131677dac0eba",
+    "hash": "15968239f0f24240",
     "published": "2026-12-20T20:49:41Z",
-    "updated": "2026-12-20T23:14:52Z"
+    "updated": "2026-12-23T05:11:00Z"
+  },
+  "ari-sam.html": {
+    "hash": "1f78419eb9d8aed0",
+    "published": "2026-12-23T04:20:26Z",
+    "updated": "2026-12-23T05:11:00Z"
+  },
+  "ari-sam-zh.html": {
+    "hash": "f5d0f028a0f55b7c",
+    "published": "2026-12-23T04:20:26Z",
+    "updated": "2026-12-23T05:17:02Z"
   }
 }

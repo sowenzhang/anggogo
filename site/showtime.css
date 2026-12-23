@@ -25,10 +25,11 @@
     linear-gradient(#1a0f14f0,#1a0f1470 20%,#1a0f1414 50%,#1a0f1440 76%,#1a0f14e6),
     #2b1318 url("media/arena-palace.webp") 50% 86% / cover no-repeat;
 }
-.court,.ink { opacity: 0 }
+.court,.ink,.office { opacity: 0 }
+.office { background: #34344f url("media/ari-sam/city.webp") center / cover no-repeat; background-blend-mode: multiply }
 .court { background: linear-gradient(90deg,#0d1a15f5,#10211ac9 32%,#10211abd 50%,#10211ac9 68%,#0d1a15f5),#173226 url("media/bamboo-court.webp") 50% 60% / cover no-repeat }
 .ink { background: linear-gradient(90deg,#191514f5,#211c1acc 32%,#211c1ac0 50%,#211c1acc 68%,#191514f5),#2a2523 url("media/title.webp") 50% 45% / cover no-repeat }
-[data-scene=pickleball] .court,[data-scene=juan] .ink { opacity: 1 }
+[data-scene=pickleball] .court,[data-scene=juan] .ink,[data-scene=ari-sam] .office { opacity: 1 }
 .rays {
   inset: 0 0 16%; opacity: .75; transform-origin: 50% 0; transition: opacity .9s ease;
   background: repeating-conic-gradient(from 0deg at 50% -8%,#ffd9a000 0deg,#ffd9a024 2.4deg,#ffd9a000 4.8deg 11deg);
@@ -36,7 +37,7 @@
 }
 .sky-fx { inset: 0; width: 100%; height: 100% }
 .sky-fx { transition: opacity .9s ease }
-:is([data-scene=pickleball],[data-scene=juan]) :is(.rays,.sky-fx) { opacity: 0 }
+.showcase[data-scene]:not([data-scene=studio]) :is(.rays,.sky-fx) { opacity: 0 }
 
 /* Layout: one screen tall. Everything hangs from the top of the stage so the dog sits high. */
 .show-layout {
@@ -240,6 +241,8 @@
 .scene-copy>* { opacity: 0; translate: 0 16px; transition: opacity .4s ease,translate .4s ease }
 .on-air .scene-copy>* { opacity: 1; translate: 0 0; transition: opacity .5s ease var(--in),translate .7s cubic-bezier(.2,.8,.2,1) var(--in) }
 .scene-copy>:nth-child(1) { --in: .5s }.scene-copy>:nth-child(2) { --in: .6s }.scene-copy>:nth-child(3) { --in: .7s }.scene-copy>:nth-child(4) { --in: .8s }
+.scene-copy>.show-label { text-wrap: balance }
+.scene-copy>.show-label b { white-space: nowrap }
 .scene-copy h2 { margin: 6px 0; font: 600 clamp(30px,3.4vw,58px)/1.05 var(--display) }
 .scene-copy h2 small { display: block; margin-top: 2px; color: var(--apricot); font: 600 clamp(16px,1.4vw,24px)/1.2 var(--display) }
 .ink-scene h2 span { font-family: KaiTi,STKaiti,FangSong,serif; font-weight: 900; letter-spacing: .12em }
@@ -256,10 +259,13 @@
 .scene-actions :is(.play-direct,.back-dog):hover { text-decoration: underline }
 .in-flight { position: fixed; z-index: 3; margin: 0; object-fit: cover; transform-origin: 0 0; border-radius: 4px; box-shadow: 0 22px 50px #0a0407a6; pointer-events: none }
 
+@media(min-width:741px) {
+  .pick img { max-height: max(50px,calc((var(--stage-h) - 340px)/3)) }
+}
 @media(min-width:741px) and (max-height:600px) {
   .show-layout { --copy-room: 236px }
   .scene-menu h1 { margin-block: 6px 12px }
-  .pick-list { gap: 10px }.pick img { max-height: 12svh }
+  .pick-list { gap: 10px }
   .screen { margin-bottom: 4px }.scene-copy h2 { font-size: clamp(26px,3vw,40px) }
   .pitch { font-size: .9rem; line-height: 1.35 }.scene-actions { margin-top: 6px }
 }
@@ -274,10 +280,11 @@
   .cues { border: 0; background: none }.cues [data-preview]:not([data-preview=studio]) { display: none }
   .cues [data-preview=studio] { gap: 4px; padding: 4px 8px; font-size: .75rem }.cues i,.cues small { display: none }
   .screen,.scene-copy { width: min(100%,64svh) }
-  .pick-rail { width: 100% }.pick-list { grid-template-columns: 1fr 1fr; gap: 12px }
+  .pick-rail { width: 100% }.pick-list { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px }
   .pick-label { padding-block: 6px }.pick { padding-bottom: 6px }.pick img { max-height: 12svh }
   .pick strong { font-size: .9rem }.pick small { margin: 4px 0 2px; font-size: .58rem; letter-spacing: .04em }.pick i { display: none }
   .show-label { font-size: .63rem }.screen { margin-bottom: 6px }
+  .scene-copy>.show-label { letter-spacing: .04em }.scene-copy>.show-label b { display: none }
   .scene-copy h2 { margin-block: 4px; font-size: clamp(24px,6vw,36px) }.scene-copy h2 small { font-size: .95rem }
   .pitch { font-size: .9rem }.scene-actions { margin-top: 6px; gap: 0 12px }.scene-actions :is(a,button) { font-size: .82rem }
   .scene-actions .back-dog { display: none }
@@ -285,7 +292,7 @@
 }
 @media(max-width:740px) and (max-height:650px) {
   .show-layout { --pool: min(92vw,50svh); --dog: min(52vw,27svh); gap: 8px; padding-top: 4px }
-  .scene-copy>.show-label,.screen figcaption,.pick small { display: none }.pick strong { margin-top: 4px }
+  .screen figcaption,.pick small { display: none }.pick strong { margin-top: 4px }
   .screen,.scene-copy { width: min(100%,48svh) }.scene-copy h2 { margin: 2px 0 5px }
   .scene-actions { margin-top: 4px }.pitch { line-height: 1.3 }
 }

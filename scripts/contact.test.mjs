@@ -32,6 +32,7 @@ test('sends each topic through Brevo to the shared inbox, with reply-to and opti
   for (const [topic, label] of [
     ['pickleball', 'Fair & Square Pickleball Tournament'],
     ['juan-zhong-ke', 'Juan Zhong Ke'],
+    ['ari-sam', 'Ari & Sam vs. the AI Apocalypse'],
     ['other', 'Other Topic'],
   ]) {
     const response = await post({ ...form, topic, message: '你好 <script>plain text</script>' });

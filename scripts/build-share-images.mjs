@@ -41,11 +41,10 @@ const cards = {
 h1 { font: 700 96px/.95 Fredoka, sans-serif; letter-spacing: -.02em }
 .cn { font: 700 54px/1 "Microsoft YaHei", sans-serif; color: #ffba68 }
 .tag { font-size: 32px } .tag span { font-family: "Microsoft YaHei", sans-serif; margin-left: 12px; color: #dcc5b4 }
-.games { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 18px; padding-top: 20px; border-top: 2px solid #6e4d47; color: #dcc5b4; font-size: 23px }
-.games span { white-space: nowrap }
+.games { display: grid; gap: 6px; margin-top: 18px; padding-top: 20px; border-top: 2px solid #6e4d47; color: #dcc5b4; font-size: 23px }
 </style><div class="art"></div><div class="shade"></div><img class="dog" src="media/bulldog.webp" alt="">
 <div class="copy"><p class="kicker">INDEPENDENT GAME STUDIO · 独立游戏工作室</p><h1>angGoGo Studio</h1><p class="cn">昂狗狗工作室</p>
-<p class="tag">Good dog. Odd games.<span>乖狗狗，怪游戏。</span></p><p class="games"><span>Fair &amp; Square Pickleball Tournament</span><span>卷中客 Juan Zhong Ke</span></p></div>`,
+<p class="tag">Good dog. Odd games.<span>乖狗狗，怪游戏。</span></p><p class="games"><span>Fair &amp; Square Pickleball Tournament</span><span>Guest of the Scroll · 卷中客</span><span>Ari &amp; Sam vs. the AI Apocalypse</span></p></div>`,
   'share-pickleball.jpg': `
 body { background: #171622 }
 .art { background-image: url(media/dojo.webp); background-position: center 72% }
@@ -70,7 +69,7 @@ h1 { font: 400 168px/1 "Ma Shan Zheng", serif; letter-spacing: .04em; color: #1d
 .kicker { color: #a33a22 }
 .chip span { color: #5d5046 }
 </style><div class="art"></div><div class="shade"></div><img class="traveler" src="juanzhongke/art/traveler-f-cut.webp" alt="">
-<div class="copy"><p class="kicker">FREE · BROWSER RPG · 免费网页游戏</p><h1>卷中客</h1><p class="en">Juan Zhong Ke</p><p class="cn">免费水墨冒险网页游戏</p><p class="line">Free ink-wash RPG in your browser<br>No account · Progress saved on your device</p></div>${chip}`
+<div class="copy"><p class="kicker">FREE BROWSER RPG · 免费网页游戏</p><h1>卷中客</h1><p class="en">Guest of the Scroll</p><p class="cn">在画里开间酒馆</p><p class="line">Run a tavern inside a painting.<br>No account needed · Saves in your browser</p></div>${chip}`
 };
 
 const origin = 'http://card.local/';
